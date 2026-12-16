@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
 <link rel="preload" as="image" href="img/hero.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"AD NAT","parentOrganization":{"@type":"Organization","name":"Grupo Fanast"},"description":"Importación y distribución de productos automotrices en Centroamérica.","areaServed":["CR","NI","GT","PA"],"logo":"img/logo-adnat.svg"}
+{"@context":"https://schema.org","@type":"Organization","name":"AD NAT","parentOrganization":{"@type":"Organization","name":"Grupo Fanast"},"description":"Importación y distribución de productos automotrices en Centroamérica.","areaServed":["CR","NI","GT","PA"],"logo":"img/logo-adnat.svg","email":"ventas@fanast.com","telephone":"+506 6057-2989"}
 </script>
 <style>
 :root{
@@ -245,6 +245,10 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .off small{display:block;opacity:.9;font-size:14px}
 .off .btn{min-height:44px;font-size:14px;padding:0 18px}
 
+.mail{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.mail svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:50%;background:#fff;color:var(--red)}
+.mail span{font-weight:900;font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
+.mail small{font-size:14px;opacity:.9}
 .dist{margin-top:28px;background:var(--deep);border-radius:24px;padding:clamp(22px,3vw,32px)}
 .dist p{opacity:.92;margin:10px 0 18px}
 footer{background:var(--black);color:#fff;padding-block:48px 32px}
@@ -445,6 +449,7 @@ footer nav a:hover{color:#fff}
     </div>
     <div>
       <span class="kick" style="color:#fff">Atención por país</span>
+      <a class="mail" id="mail" href="mailto:ventas@fanast.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>ventas@fanast.com</span><small>Correo de ventas para todos los países</small></a>
       <div class="offs" id="offs"></div>
       <div class="dist">
         <h3>¿Quiere ser distribuidor?</h3>
@@ -465,6 +470,7 @@ footer nav a:hover{color:#fff}
     </div>
     <div class="bot">
       <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast · Costa Rica · Nicaragua · Guatemala · Panamá</span>
+      <span><a href="mailto:ventas@fanast.com">ventas@fanast.com</a> · <a href="tel:+50660572989">AD NAT CR +506 6057-2989</a></span>
       <nav aria-label="Pie"><a href="#productos">Productos</a><a href="#marcas">Marcas</a><a href="#asesoria">Asesoría</a><a href="#contacto">Contacto</a></nav>
     </div>
   </div>
@@ -479,7 +485,9 @@ footer nav a:hover{color:#fff}
 const CONFIG = {
   // WhatsApp comercial por país, sin "+" ni espacios. Ej: "50688887777".
   // Vacío = se usa el de Costa Rica; si todos están vacíos, WhatsApp abre sin destinatario.
-  whatsapp: { cr: "", ni: "", gt: "", pa: "" },
+  whatsapp: { cr: "50660572989", ni: "", gt: "", pa: "" },
+  // Correo de ventas para todos los países.
+  email: "ventas@fanast.com",
   // Ciudad o dirección que se muestra en Contacto (vacío = solo el nombre del país).
   city: { cr: "", ni: "", gt: "", pa: "" }
 };
@@ -515,7 +523,7 @@ try{const s=localStorage.getItem('adnat-country');if(C[s])cty=s}catch(e){}
 
 const num=c=>(CONFIG.whatsapp[c]||CONFIG.whatsapp.cr||'').replace(/\D/g,'');
 const wa=(c,msg)=>{const n=num(c);return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)};
-const fmt=n=>n?'+'+n.slice(0,3)+' '+n.slice(3,7)+' '+n.slice(7):'';
+const fmt=n=>n?'+'+n.slice(0,3)+' '+n.slice(3,7)+'-'+n.slice(7):'';
 
 /* selects */
 const opts=CK.map(c=>`<option value="${c}">${C[c]}</option>`).join('');
