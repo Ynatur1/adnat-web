@@ -7,6 +7,7 @@ const AD = (() => {
   let cty = 'cr';
   try { const s = localStorage.getItem('adnat-country'); if (C[s]) cty = s; } catch (e) {}
   const num = c => (CONFIG.whatsapp[c] || CONFIG.whatsapp.cr || '').replace(/\D/g, '');
+  const fmt = n => n ? '+' + n.slice(0, 3) + ' ' + n.slice(3, 7) + '-' + n.slice(7) : '';
   const wa = (msg, c = cty) => 'https://wa.me/' + num(c) + '?text=' + encodeURIComponent(msg);
   const paint = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg + ' (' + C[cty] + ')'));
   $('country').innerHTML = Object.entries(C).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
@@ -19,6 +20,8 @@ const AD = (() => {
   $('burger').addEventListener('click', () => menu(!document.body.classList.contains('open')));
   $('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
   if ($('yr')) $('yr').textContent = new Date().getFullYear();
+  // pie de página: un WhatsApp por país, según js/config.js
+  if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
   paint();
-  return {C, WA, $, esc, num, wa, paint, get cty() { return cty; }};
+  return {C, WA, $, esc, num, fmt, wa, paint, get cty() { return cty; }};
 })();
