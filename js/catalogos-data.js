@@ -2,7 +2,7 @@
    CATÁLOGOS · lista que alimenta catalogos.html y los botones de index.html
 
    Para reemplazar un catálogo: suba el PDF nuevo a catalogos/pdf/ con el
-   mismo nombre y la portada a catalogos/portadas/ (webp, unos 480 px de alto).
+   mismo nombre y la portada a catalogos/portadas/ (webp de 480 x 679 px, siempre vertical).
    Para agregar uno: copie una línea y cambie los datos.
      id   nombre del archivo, sin .pdf
      b    marca (clave de BRANDS)      div  división de index.html

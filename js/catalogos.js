@@ -120,7 +120,7 @@ for (const [el, key] of [['fDiv', 'div'], ['fUse', 'uso'], ['fBrand', 'marca']])
 });
 
 const metaLine = c => [c.y && 'Edición ' + c.y, c.l, c.n + ' páginas'].filter(Boolean).join(' · ');
-const cover = c => `<img src="catalogos/portadas/${c.id}.webp" alt="" loading="lazy">`;
+const cover = c => `<img src="catalogos/portadas/${c.id}.webp" alt="" width="480" height="679" loading="lazy">`;
 const open = (c, p) => esc(url({c: c.id, p: p > 1 ? p : ''}));
 const card = c => `<article class="cc"><div class="cv">${cover(c)}</div><span class="br">${CAT_BRANDS[c.b]}</span><h3><a href="${open(c)}" data-c="${c.id}">${esc(c.t)}</a></h3><p>${esc(c.d)}</p><span class="mt">${metaLine(c)}</span></article>`;
 const MAX = 10;
