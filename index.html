@@ -162,9 +162,10 @@
       <p class="tag">Una empresa, cuatro mercados, una misma identidad.</p>
       <img class="fan" src="img/logo-fanast.webp" alt="Grupo Fanast">
     </div>
+    <div class="tels" id="tels"></div>
     <div class="bot">
       <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast · Costa Rica · Nicaragua · Guatemala · Panamá</span>
-      <span><a href="mailto:ventas@fanast.com">ventas@fanast.com</a> · <a href="tel:+50660572989">AD NAT CR +506 6057-2989</a></span>
+      <a href="mailto:ventas@fanast.com">ventas@fanast.com</a>
       <nav aria-label="Pie"><a href="#productos">Productos</a><a href="catalogos.html">Catálogos</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a><a href="#contacto">Contacto</a></nav>
     </div>
   </div>
@@ -177,8 +178,7 @@
 <script src="js/catalogos-data.js"></script>
 <script>
 {
-const {C,WA,$,esc,num,wa}=AD,CK=Object.keys(C);
-const fmt=n=>n?'+'+n.slice(0,3)+' '+n.slice(3,7)+'-'+n.slice(7):'';
+const {C,WA,$,esc,num,fmt,wa}=AD,CK=Object.keys(C);
 const DIVISIONS=[
   {id:'llantas',n:'Llantas',img:'div-llantas.webp',d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR'],b:['dunlop','falken','roadx','maxxis','sumitomo','bkt','maxam','aplus','chaoyang']},
   {id:'lubricantes',n:'Lubricantes',img:'div-lubricantes.webp',d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados'],b:['mannol','repsol','pemco','supers']},
