@@ -2,12 +2,13 @@
 <!--
   AD NAT · sitio web
   ------------------------------------------------------------
-  CÓMO PERSONALIZARLO (busque "CONFIG" más abajo, en el <script>):
+  CÓMO PERSONALIZARLO (CONFIG está en js/config.js):
    1. whatsapp: número de WhatsApp comercial de cada país, sin "+" ni espacios
       (ej. "50688887777"). Si un país queda vacío se usa el de Costa Rica;
       si todos están vacíos, WhatsApp se abre para que el cliente elija el chat.
    2. email / phone: correo y teléfono que se muestran en Contacto y en el pie.
-   3. Productos y marcas: listas DIVISIONS y BRANDS en el <script>.
+   3. Productos y marcas: listas DIVISIONS y BN en el <script> de abajo.
+      Catálogos: js/catalogos-data.js explica cómo agregar o reemplazar uno.
    4. Imágenes: carpeta img/. Para cambiar una foto, reemplace el archivo
       con el mismo nombre.
 -->
@@ -34,241 +35,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AD NAT","url":"https://adnat.fanast.com/","parentOrganization":{"@type":"Organization","name":"Grupo Fanast"},"description":"Importación y distribución de productos automotrices en Centroamérica.","areaServed":["CR","NI","GT","PA"],"logo":"https://adnat.fanast.com/img/logo-adnat.svg","email":"ventas@fanast.com","telephone":"+506 6057-2989"}
 </script>
-<style>
-:root{
-  --red:#CF2028;--deep:#AF272C;--black:#191414;--white:#fff;
-  --fog:#F6F3F3;--line:#E8E1E1;--steel:#5F5757;
-  --f:"Montserrat","Segoe UI",Arial,sans-serif;
-  --max:1280px;--g:clamp(16px,4.5vw,56px);--hd:72px;
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--black);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3{margin:0;font-weight:900;text-transform:uppercase;line-height:1.04;letter-spacing:-.005em}
-h1{font-size:clamp(32px,4vw,56px)}
-h2{font-size:clamp(30px,4.2vw,50px)}
-h3{font-size:18px;font-weight:800}
-p{margin:0 0 1em;max-width:66ch}
-button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
-.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
-.sec{padding-block:clamp(56px,8vw,112px)}
-.kick{display:block;font-weight:800;color:var(--red);font-size:14px;margin-bottom:14px}
-.lead{font-size:clamp(16px,1.5vw,19px);color:var(--steel);max-width:60ch}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
-.head p{margin:0}
-@media(max-width:860px){.head{grid-template-columns:1fr}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid transparent;background:var(--black);color:#fff;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.red{background:var(--red)}.btn.red:hover{background:var(--deep)}
-.btn.wh{background:#fff;color:var(--black)}
-.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
-.btn svg{width:20px;height:20px;flex:none}
-.note{font-size:13px;color:var(--steel)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-
-/* header */
-.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.hd .in{display:flex;align-items:center;gap:22px;height:var(--hd)}
-.hd .logo{height:38px;width:auto;flex:none}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14.5px}
-.nav a:hover{background:var(--fog);color:var(--red)}
-.cty{position:relative;flex:none}
-.cty select{appearance:none;min-height:44px;border:2px solid var(--black);border-radius:999px;padding:0 38px 0 16px;background:#fff;font-weight:800;font-size:14.5px;cursor:pointer}
-.cty::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.hd .btn{min-height:44px;padding:0 18px;font-size:14px}
-.burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
-.burger span{display:block;height:2px;background:var(--black);margin:6px 0;transition:transform .2s,opacity .2s}
-@media(max-width:1120px){.hd .btn{display:none}}
-@media(max-width:1100px){
-  .burger{display:block}
-  .nav{position:fixed;inset:var(--hd) 0 auto 0;flex-direction:column;background:#fff;padding:12px var(--g) 24px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.08);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s}
-  .nav a{font-size:18px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line)}
-  body.open .nav{transform:none;opacity:1;visibility:visible}
-  body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  body.open .burger span:nth-child(2){opacity:0}
-  body.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  .cty{margin-left:auto}
-}
-@media(max-width:420px){.hd .in{gap:10px}.hd .logo{height:32px}.cty select{padding:0 32px 0 12px;font-size:14px}}
-
-/* hero */
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-12%;top:-30%;width:70%;height:160%;background:var(--deep);transform:skewX(-14deg);opacity:.55}
-.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
-.hero .kick{color:#fff;opacity:.9}
-.hero p{font-size:clamp(17px,1.6vw,20px);opacity:.95;margin:22px 0 0}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.ph{position:relative}
-.ph img.prods{width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(60,0,0,.35))}
-.hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.hb span{background:#fff;border-radius:10px;height:42px;padding:8px 12px;display:grid;place-items:center}
-.hb img{height:24px;width:auto;max-width:96px;object-fit:contain}
-.ph .badge{position:absolute;left:-10px;top:4%;background:#fff;color:var(--black);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px}
-.ph .badge b{font-size:34px;font-weight:900;color:var(--red);line-height:1}
-.ph .badge span{font-size:13px;font-weight:700;line-height:1.3}
-@media(max-width:980px){.hero .in{grid-template-columns:1fr}.ph .badge{left:12px}}
-.stats{position:relative;background:var(--black);color:#fff}
-.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{padding:26px 20px 26px 0;border-right:1px solid #3a3131}
-.stat+.stat{padding-left:24px}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1}
-.stat b i{color:var(--red);font-style:normal}
-.stat span{font-size:14px;color:#cfc4c4;font-weight:600}
-@media(max-width:700px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:0;border-bottom:1px solid #3a3131;padding-left:0!important}.stat:nth-last-child(-n+2){border-bottom:0}}
-
-/* countries */
-.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.cbt{position:relative;text-align:left;border:2px solid var(--line);background:#fff;border-radius:20px;padding:22px;cursor:pointer;min-height:120px;transition:border-color .15s,transform .15s}
-.cbt:hover{border-color:var(--black)}
-.cbt b{display:block;font-size:clamp(18px,2vw,24px);font-weight:900;text-transform:uppercase;line-height:1.1}
-.cbt small{display:block;margin-top:8px;color:var(--steel);font-size:14px;font-weight:600}
-.cbt svg{position:absolute;right:18px;top:18px;width:26px;height:26px;color:var(--line)}
-.cbt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.cbt[aria-pressed=true] small{color:#fff;opacity:.9}
-.cbt[aria-pressed=true] svg{color:#fff}
-@media(max-width:760px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cbt{padding:18px 16px;min-height:96px}.cbt b{font-size:16px}.cbt svg{display:none}}
-
-/* products */
-.prod{background:var(--fog)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;margin-bottom:22px}
-.tab{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--black);background:transparent;font-weight:800;font-size:14px;cursor:pointer;text-transform:uppercase}
-.tab[aria-selected=true]{background:var(--black);color:#fff}
-.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#fff;border-radius:28px;overflow:hidden;min-height:440px}
-.panel .pic{background:linear-gradient(150deg,#fff 0%,#f1ecec 100%);display:grid;place-items:center;padding:clamp(20px,3vw,44px);position:relative}
-.panel .pic img{max-height:380px;width:auto;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(0,0,0,.18))}
-.panel .pic .alt2{position:absolute;right:20px;bottom:20px;width:28%;max-width:170px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
-.panel .txt{padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:18px}
-.panel .txt p{color:var(--steel);margin:0}
-.lines{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.lines li{padding:7px 14px;border-radius:999px;background:var(--fog);font-weight:700;font-size:14px}
-.blogos{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
-.blogos img{height:30px;width:auto;max-width:130px;object-fit:contain}
-.panel .btn{align-self:flex-start;margin-top:auto}
-@media(max-width:860px){.panel{grid-template-columns:1fr}.panel .pic img{max-height:260px}}
-
-/* about */
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
-@media(max-width:860px){.ab{grid-template-columns:1fr}}
-.tl{list-style:none;margin:30px 0 0;padding:0}
-.tl li{position:relative;padding:0 0 26px 34px}
-.tl li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fbe3e4}
-.tl li::after{content:"";position:absolute;left:7px;top:26px;bottom:0;width:2px;background:var(--line)}
-.tl li:last-child::after{display:none}
-.tl b{display:block;font-weight:800;margin-bottom:2px}
-.tl span{color:var(--steel)}
-.mv{display:grid;gap:16px}
-.mv>div{border-radius:24px;padding:clamp(22px,3vw,34px);background:var(--fog)}
-.mv>div:first-child{background:var(--deep);color:#fff}
-.mv h3{margin-bottom:10px}
-.mv p{margin:0}
-.vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.vals span{padding:8px 14px;border-radius:999px;background:var(--black);color:#fff;font-weight:700;font-size:14px}
-
-/* advice */
-.adv{background:var(--black);color:#fff}
-.adv .lead{color:#cfc4c4}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(28px,4vw,44px)}
-.svc div{border:1px solid #3a3131;border-radius:22px;padding:24px}
-.svc svg{width:40px;height:40px;color:var(--red);margin-bottom:14px}
-.svc p{color:#cfc4c4;font-size:15px;margin:6px 0 0}
-@media(max-width:760px){.svc{grid-template-columns:1fr}}
-.ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:900px){.ag{grid-template-columns:1fr}}
-.dec{background:#241d1d;border-radius:24px;padding:clamp(20px,3vw,34px)}
-.dec label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
-.dec input{width:100%;min-height:56px;border-radius:14px;border:2px solid #4a3f3f;background:var(--black);color:#fff;padding:0 18px;font-size:21px;font-weight:800;letter-spacing:.03em}
-.dec input:focus{border-color:var(--red);outline:none}
-.tire{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px;font-size:clamp(26px,4.6vw,44px);font-weight:900}
-.tire span{padding:2px 10px;border-radius:10px;background:#362d2d}
-.tire span.k{background:var(--red)}
-.parts{display:grid;gap:0;margin-top:14px}
-.parts div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;font-size:15px;border-top:1px solid #3a3131;padding:10px 0}
-.parts span{color:#cfc4c4}
-.tips{display:grid;gap:22px}
-.tip{border-top:3px solid var(--red);padding-top:16px}
-.tip h3{margin-bottom:6px;font-size:16px}
-.tip p{color:#cfc4c4;font-size:15px;margin:0}
-
-/* brands */
-.bw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.bw div{background:#fff;border:1px solid var(--line);border-radius:18px;height:104px;display:grid;place-items:center;padding:18px 22px;transition:border-color .15s,box-shadow .15s}
-.bw div:hover{border-color:var(--black);box-shadow:0 10px 24px rgba(0,0,0,.06)}
-.bw img{max-height:46px;width:auto;object-fit:contain}
-.bf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-
-/* clients */
-.cl{background:var(--fog)}
-.seg{columns:3 300px;column-gap:14px}
-.seg>div{break-inside:avoid;margin-bottom:14px;background:#fff;border-radius:22px;padding:22px}
-.seg h3{font-size:15px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px}
-.seg h3 small{font-weight:700;color:var(--steel);text-transform:none}
-.lg{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
-.lg img{height:40px;width:auto;max-width:120px;object-fit:contain}
-
-/* group */
-.grp .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.grp .cards{grid-template-columns:1fr}}
-.gc{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
-.gc>img{height:92px;width:auto;align-self:flex-start;object-fit:contain}
-.gc p{margin:0;color:var(--steel)}
-.gc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.gc li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--fog)}
-.shops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
-.shops figure{margin:0}
-.shops img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.shops figcaption{font-weight:800;font-size:14px;margin-top:8px;text-transform:uppercase}
-@media(max-width:900px){.shops{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* contact */
-.ct{background:var(--red);color:#fff}
-.ct .lead{color:#fff;opacity:.92}
-.cg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-@media(max-width:900px){.cg{grid-template-columns:1fr}}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;color:var(--black);border-radius:26px;padding:clamp(20px,3vw,34px)}
-.form .full{grid-column:1/-1}
-.form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-.form input,.form select,.form textarea{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:10px 14px}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--black);outline:none}
-.form textarea{min-height:110px;resize:vertical}
-.kind{display:flex;flex-wrap:wrap;gap:8px}
-.kind label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;cursor:pointer;margin:0}
-.kind input{width:auto;min-height:0;accent-color:var(--red)}
-.kind label:has(input:checked){border-color:var(--red);color:var(--red)}
-@media(max-width:560px){.form{grid-template-columns:1fr}}
-.out{font-size:14px;margin:4px 0 0}
-.offs{display:grid;gap:0;margin-top:8px}
-.off{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.3)}
-.off b{text-transform:uppercase;font-weight:900;font-size:18px}
-.off small{display:block;opacity:.9;font-size:14px}
-.off .btn{min-height:44px;font-size:14px;padding:0 18px}
-
-.mail{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3)}
-.mail svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:50%;background:#fff;color:var(--red)}
-.mail span{font-weight:900;font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
-.mail small{font-size:14px;opacity:.9}
-.dist{margin-top:28px;background:var(--deep);border-radius:24px;padding:clamp(22px,3vw,32px)}
-.dist p{opacity:.92;margin:10px 0 18px}
-footer{background:var(--black);color:#fff;padding-block:48px 32px}
-footer .top{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid #3a3131}
-footer .logo{height:46px;width:auto}
-footer .fan{height:30px;width:auto;background:#fff;border-radius:8px;padding:5px 10px}
-footer .tag{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(16px,2vw,22px);margin:0;max-width:none}
-footer .bot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-top:22px;font-size:14px;color:#cfc4c4}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-footer nav a{text-decoration:none}
-footer nav a:hover{color:#fff}
-
-.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-.fab svg{width:30px;height:30px}
-</style>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/catalogos.css">
 </head>
 <body>
 
@@ -276,7 +44,7 @@ footer nav a:hover{color:#fff}
   <div class="in">
     <a href="#inicio" aria-label="AD NAT, inicio"><img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="148" height="40"></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#productos">Productos</a><a href="#nosotros">Nosotros</a><a href="#asesoria">Asesoría</a><a href="#marcas">Marcas</a><a href="#clientes">Clientes</a><a href="#grupo">Grupo Fanast</a><a href="#contacto">Contacto</a>
+      <a href="#productos">Productos</a><a href="catalogos.html">Catálogos</a><a href="#nosotros">Nosotros</a><a href="#asesoria">Asesoría</a><a href="#marcas">Marcas</a><a href="#clientes">Clientes</a><a href="#grupo">Grupo Fanast</a><a href="#contacto">Contacto</a>
     </nav>
     <label class="cty"><span class="sr" hidden>País</span>
       <select id="country" aria-label="País"></select>
@@ -295,7 +63,7 @@ footer nav a:hover{color:#fff}
       <p>Llantas, lubricantes, baterías, filtros, partes de moto, equipo de taller y mangueras para clientes, distribuidores y flotas en <b id="heroCty">Costa Rica</b>, con asesoría técnica y respaldo comercial.</p>
       <div class="acts">
         <a class="btn wh wa-link" href="#contacto" target="_blank" rel="noopener" data-msg="Hola AD NAT, quisiera una cotización."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn ghost" href="#productos">Ver productos</a>
+        <a class="btn ghost" href="catalogos.html">Ver catálogos</a>
       </div>
       <div class="hb" aria-label="Algunas de nuestras marcas"><span><img src="img/b-dunlop.webp" alt="Dunlop"></span><span><img src="img/b-falken.webp" alt="Falken"></span><span><img src="img/b-roadx.webp" alt="RoadX"></span><span><img src="img/b-maxxis.webp" alt="Maxxis"></span><span><img src="img/b-bkt.webp" alt="BKT"></span><span><img src="img/b-repsol.webp" alt="Repsol"></span><span><img src="img/b-mannol.webp" alt="Mannol"></span><span><img src="img/b-turman.webp" alt="Turman"></span></div>
     </div>
@@ -311,7 +79,7 @@ footer nav a:hover{color:#fff}
     <div class="stat"><b>62<i>+</i></b><span>años de trayectoria</span></div>
     <div class="stat"><b>4</b><span>países en Centroamérica</span></div>
     <div class="stat"><b id="nDiv">7</b><span>divisiones de producto</span></div>
-    <div class="stat"><b id="nBr">22</b><span>marcas representadas</span></div>
+    <div class="stat"><b id="nBr">25</b><span>marcas representadas</span></div>
   </div>
 </section>
 
@@ -333,6 +101,22 @@ footer nav a:hover{color:#fff}
     </div>
     <div class="tabs" role="tablist" id="tabs" aria-label="Divisiones"></div>
     <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec hcat" id="catalogos" aria-labelledby="hcT">
+  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
+  <div class="in">
+    <div>
+      <h2 id="hcT">Encuentre su medida o producto</h2>
+      <p>Busque en nuestros <span id="hcN">41</span> catálogos de llantas y lubricantes. Le mostramos la página exacta y cotiza desde ahí.</p>
+      <form class="find" action="catalogos.html" role="search">
+        <input type="search" name="q" placeholder="Ej.: 205/55R16" aria-label="Buscar en los catálogos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button class="btn red" type="submit">Buscar</button>
+      </form>
+      <div class="try" id="hcU" aria-label="Catálogos por vehículo o uso"></div>
+    </div>
+    <div class="fan5" id="hcF"></div>
   </div>
 </section>
 
@@ -423,7 +207,7 @@ footer nav a:hover{color:#fff}
     </div>
     <div class="cards">
       <div class="gc"><img src="img/logo-automecanix.webp" alt="Auto Mecanix" loading="lazy"><h3>Centros de servicio</h3><p>Talleres multiservicio Auto Mecanix en cinco puntos de Costa Rica.</p><ul><li>Aguas Zarcas</li><li>San Sebastián</li><li>Pavas</li><li>Ciudad Quesada</li><li>Liberia</li></ul></div>
-      <div class="gc"><img src="img/logo-tiredepot.webp" alt="Reencauchadora Tire Depot" loading="lazy"><h3>Reencauche</h3><p>Reencauchadora Tire Depot, con servicio técnico, inspección de flotas y servicio móvil.</p><ul><li>Camión</li><li>Bus</li><li>Agrícola</li><li>Montacarga</li><li>Industrial</li></ul></div>
+      <div class="gc"><img src="img/logo-tiredepot.webp" alt="Reencauchadora Tire Depot" loading="lazy"><h3>Reencauche</h3><p>Reencauchadora Tire Depot, con servicio técnico, inspección de flotas y servicio móvil.</p><ul><li>Camión</li><li>Bus</li><li>Agrícola</li><li>Montacarga</li><li>Industrial</li></ul><a class="btn ghost" style="align-self:flex-start" href="catalogos.html?c=tiredepot-bandas">Catálogo de bandas</a></div>
       <div class="gc"><img src="img/logo-naturalrecycle.webp" alt="Natural Recycle" loading="lazy"><h3>División ambiental</h3><p>Natural Recycle gestiona la disposición responsable de llantas, baterías y aceites usados junto con gestores autorizados.</p><ul><li>Llantas</li><li>Baterías</li><li>Aceites</li></ul></div>
     </div>
     <div class="shops" id="shops"></div>
@@ -477,40 +261,29 @@ footer nav a:hover{color:#fff}
     <div class="bot">
       <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast · Costa Rica · Nicaragua · Guatemala · Panamá</span>
       <span><a href="mailto:ventas@fanast.com">ventas@fanast.com</a> · <a href="tel:+50660572989">AD NAT CR +506 6057-2989</a></span>
-      <nav aria-label="Pie"><a href="#productos">Productos</a><a href="#marcas">Marcas</a><a href="#asesoria">Asesoría</a><a href="#contacto">Contacto</a></nav>
+      <nav aria-label="Pie"><a href="#productos">Productos</a><a href="catalogos.html">Catálogos</a><a href="#marcas">Marcas</a><a href="#asesoria">Asesoría</a><a href="#contacto">Contacto</a></nav>
     </div>
   </div>
 </footer>
 
 <a class="fab wa-link" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-msg="Hola AD NAT, quisiera información."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
+<script src="js/config.js"></script>
+<script src="js/catalogos-data.js"></script>
 <script>
-/* =========================================================
-   CONFIG · edite estos valores
-   ========================================================= */
-const CONFIG = {
-  // WhatsApp comercial por país, sin "+" ni espacios. Ej: "50688887777".
-  // Vacío = se usa el de Costa Rica; si todos están vacíos, WhatsApp abre sin destinatario.
-  whatsapp: { cr: "50660572989", ni: "", gt: "50243866260", pa: "50760822274" },
-  // Correo de ventas para todos los países.
-  email: "ventas@fanast.com",
-  // Ciudad o dirección que se muestra en Contacto (vacío = solo el nombre del país).
-  city: { cr: "", ni: "", gt: "", pa: "" }
-};
-
 {
 const C={cr:'Costa Rica',ni:'Nicaragua',gt:'Guatemala',pa:'Panamá'};
 const CK=Object.keys(C);
 const DIVISIONS=[
-  {id:'llantas',n:'Llantas',img:'div-llantas.webp',d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR'],b:['dunlop','falken','roadx','maxxis','sumitomo','bkt','aplus','chaoyang']},
-  {id:'lubricantes',n:'Lubricantes',img:'div-lubricantes.webp',d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados'],b:['mannol','repsol']},
+  {id:'llantas',n:'Llantas',img:'div-llantas.webp',d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR'],b:['dunlop','falken','roadx','maxxis','sumitomo','bkt','maxam','aplus','chaoyang']},
+  {id:'lubricantes',n:'Lubricantes',img:'div-lubricantes.webp',d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados'],b:['mannol','repsol','pemco','supers']},
   {id:'baterias',n:'Baterías',img:'div-baterias.webp',img2:'div-baterias2.webp',d:'Baterías libres de mantenimiento con tecnología para alta demanda eléctrica.',l:['Automóvil, SUV y pickup','Camión, bus y maquinaria','Tecnología AGM'],b:['turman','powermax']},
   {id:'filtros',n:'Filtros y escobillas',img:'div-filtros.webp',img2:'div-escobillas.webp',d:'Filtros de aceite, aire, combustible y cabina, y escobillas limpiaparabrisas para todo el parque vehicular.',l:['Filtros de aceite','Aire','Combustible','Cabina','Escobillas'],b:['millard','larsson']},
   {id:'moto',n:'Partes de moto',img:'div-moto.webp',d:'Kits de arrastre, cadenas, llantas y repuestos para motocicletas de uso urbano, reparto y trabajo.',l:['Kits de arrastre','Cadenas','Llantas','Repuestos'],b:['crevon','dunlop','maxxis','chaoyang']},
   {id:'equipo',n:'Equipo de taller',img:'div-elevador.webp',img2:'div-equipo.webp',d:'Maquinaria automotriz y equipo neumático para talleres y centros de servicio.',l:['Elevadores','Balanceadoras','Desmontadoras','Alineadoras','Equipo neumático'],b:['cemb','peak','samoa']},
   {id:'mangueras',n:'Mangueras y fajas',img:'div-mangueras.webp',img2:'div-fajas.webp',d:'Mangueras automotrices e industriales con sus acoples, y fajas para múltiples aplicaciones.',l:['Mangueras','Acoples rápidos','Acoples de aluminio y cobre','Acoples prensados','Uniones','Fajas automotrices e industriales'],b:['falko','jason','goodyear','megadyne']}
 ];
-const BN={dunlop:'Dunlop',falken:'Falken',roadx:'RoadX',maxxis:'Maxxis',sumitomo:'Sumitomo',bkt:'BKT',aplus:'Aplus',chaoyang:'Chaoyang',mannol:'Mannol',repsol:'Repsol',turman:'Turman',powermax:'Powermax',millard:'Millard',larsson:'Larsson',crevon:'Crevon',cemb:'CEMB',peak:'Peak',samoa:'Samoa',falko:'Falko',jason:'Jason',goodyear:'Goodyear',megadyne:'Megadyne'};
+const BN={dunlop:'Dunlop',falken:'Falken',roadx:'RoadX',maxxis:'Maxxis',sumitomo:'Sumitomo',bkt:'BKT',maxam:'Maxam',aplus:'Aplus',chaoyang:'Chaoyang',mannol:'Mannol',repsol:'Repsol',pemco:'Pemco',supers:'Super S',turman:'Turman',powermax:'Powermax',millard:'Millard',larsson:'Larsson',crevon:'Crevon',cemb:'CEMB',peak:'Peak',samoa:'Samoa',falko:'Falko',jason:'Jason',goodyear:'Goodyear',megadyne:'Megadyne'};
 const CLIENTS=[
   ['Agencias de vehículos y motos',[['00','Toyota'],['01','Veinsa'],['02','BMW Motorrad, Kawasaki, Polaris'],['03','Grupo Motores Británicos'],['04','FACO'],['05','Yamaha'],['06','Moto Apex']]],
   ['Agricultura',[['07','Fyffes'],['08','Transunión'],['09','Piñera Parismina']]],
@@ -553,6 +326,7 @@ function setCty(c){
 }
 
 /* products */
+const CATL={llantas:'tipo=llantas',lubricantes:'tipo=lubricantes',moto:'uso=moto'};
 let div=DIVISIONS[0].id;
 $('tabs').innerHTML=DIVISIONS.map(d=>`<button class="tab" role="tab" id="t-${d.id}" data-d="${d.id}" aria-controls="panel">${d.n}</button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){div=b.dataset.d;renderDiv()}});
@@ -565,7 +339,7 @@ function renderDiv(){
   <div class="txt"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:900">${d.n}</h3><p>${d.d}</p>
   <ul class="lines">${d.l.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="blogos">${d.b.map(b=>`<img src="img/b-${b}.webp" alt="${BN[b]}" loading="lazy">`).join('')}</div>
-  <a class="btn red" target="_blank" rel="noopener" href="${wa(cty,'Hola AD NAT, quisiera cotizar '+d.n.toLowerCase()+' ('+C[cty]+').')}">${WA}Cotizar ${d.n.toLowerCase()}</a></div>`;
+  <div class="acts" style="margin-top:auto"><a class="btn red" target="_blank" rel="noopener" href="${wa(cty,'Hola AD NAT, quisiera cotizar '+d.n.toLowerCase()+' ('+C[cty]+').')}">${WA}Cotizar ${d.n.toLowerCase()}</a>${CATL[div]?`<a class="btn ghost" href="catalogos.html?${CATL[div]}">Ver catálogos</a>`:''}</div></div>`;
 }
 
 /* brands */
@@ -575,8 +349,13 @@ $('bf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){bfi
 function renderBrands(){
   document.querySelectorAll('#bf .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===bfil));
   const list=bfil?DIVISIONS.find(d=>d.id===bfil).b:Object.keys(BN);
-  $('bw').innerHTML=list.map(b=>`<div title="${BN[b]}"><img src="img/b-${b}.webp" alt="${BN[b]}" loading="lazy"></div>`).join('');
+  $('bw').innerHTML=list.map(b=>{const img=`<img src="img/b-${b}.webp" alt="${BN[b]}" loading="lazy">`;return CAT_BRANDS[b]?`<a href="catalogos.html?marca=${b}">${img}<span>Ver catálogos</span></a>`:`<div title="${BN[b]}">${img}</div>`}).join('');
 }
+
+/* catálogos */
+$('hcN').textContent=CATALOGS.length;
+$('hcU').innerHTML=['auto','camion','moto','agro','otr'].map(u=>`<a href="catalogos.html?uso=${u}">${USES[u]}</a>`).join('');
+$('hcF').innerHTML=['bkt-agricola','repsol-ligeros','falken-auto-2025','maxxis-moto','roadx-camion-2025'].map(i=>{const c=CATALOGS.find(x=>x.id===i),n=CAT_BRANDS[c.b]+', '+c.t;return `<a href="catalogos.html?c=${i}" title="${n}"><img src="catalogos/portadas/${i}.webp" alt="${n}" loading="lazy"></a>`}).join('');
 
 /* clients & shops */
 $('seg').innerHTML=CLIENTS.map(([t,l])=>`<div><h3>${t}</h3><div class="lg">${l.map(([i,n])=>`<img src="img/c-${i}.webp" alt="${n}" title="${n}" loading="lazy">`).join('')}</div></div>`).join('');
