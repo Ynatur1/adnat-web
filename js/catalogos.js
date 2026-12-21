@@ -1,23 +1,11 @@
 /* AD NAT · página de catálogos: filtros, buscador por página y visor de PDF */
 {
-const $ = i => document.getElementById(i);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COUNTRIES = {cr:'Costa Rica', ni:'Nicaragua', gt:'Guatemala', pa:'Panamá'};
+const {$, esc, C: COUNTRIES, WA, paint: paintWa} = AD;
 const DIVS = {llantas:'Llantas', lubricantes:'Lubricantes'};
-const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 const logo = b => b === 'tiredepot' ? 'img/logo-tiredepot.webp' : `img/b-${b}.webp`;
 const byId = Object.fromEntries(CATALOGS.map(c => [c.id, c]));
 
-/* ---------- país y WhatsApp ---------- */
-let cty = 'cr';
-try { const s = localStorage.getItem('adnat-country'); if (COUNTRIES[s]) cty = s; } catch (e) {}
-const wa = msg => 'https://wa.me/' + (CONFIG.whatsapp[cty] || CONFIG.whatsapp.cr || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg + ' (' + COUNTRIES[cty] + ')');
-const paintWa = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg));
-$('country').innerHTML = Object.entries(COUNTRIES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-$('country').value = cty;
-$('country').addEventListener('change', e => { cty = e.target.value; try { localStorage.setItem('adnat-country', cty); } catch (x) {} paintWa(); });
-$('yr').textContent = new Date().getFullYear();
-$('burger').addEventListener('click', () => $('burger').setAttribute('aria-expanded', document.body.classList.toggle('open')));
+const wa = msg => AD.wa(msg + ' (' + COUNTRIES[AD.cty] + ')');
 
 /* ---------- buscador ----------
    norm y SIZES deben coincidir con herramientas/indexar.py */
@@ -265,5 +253,5 @@ let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() 
 
 function route() { const o = readUrl(); sync(false); if (o.c) show(o.c, o.p); else if (V.c) hide(); }
 addEventListener('popstate', route);
-paintWa(); route();
+route();
 }

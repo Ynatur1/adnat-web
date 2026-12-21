@@ -235,3 +235,18 @@ footer nav a:hover{color:#fff}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25)}
 .fab svg{width:30px;height:30px}
+
+/* inicio: franjas de logos y resumen */
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:26px}
+.ls>*{height:76px;display:grid;place-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ls a:hover{border-color:var(--black)}
+.ls img{max-height:36px;width:auto;object-fit:contain}
+.cls>*{border-color:transparent;height:64px;padding:6px 10px}
+.cls img{max-height:44px}
+.h2b{margin-top:clamp(44px,6vw,76px)}
+@media(max-width:760px){.ls{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:122px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);padding-bottom:8px;scrollbar-width:thin}}
+.abs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 56px}
+.abs .lead{margin:0}
+.abs .acts{margin-top:26px}
+@media(max-width:860px){.abs{grid-template-columns:1fr}}
+.advp{border-top:1px solid #3a3131}
