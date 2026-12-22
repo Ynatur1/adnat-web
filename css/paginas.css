@@ -1,0 +1,26 @@
+/* AD NAT · páginas por medida (llantas/) y por marca (marcas/) */
+.migas{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:14px;font-weight:700;font-size:14.5px}
+.migas a{padding:8px 0}
+.migas a+a::before{content:"/";display:inline-block;margin-right:10px;opacity:.6}
+.blq{margin-top:clamp(36px,5vw,60px)}
+.blq:first-of-type,.otro+.bar{margin-top:0}
+.blq>h2{font-size:clamp(21px,2.4vw,30px);font-weight:800;text-transform:none;margin-bottom:18px}
+.blq>p{max-width:66ch;color:var(--steel)}
+.blq .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-template-rows:none;grid-auto-flow:row;margin:0;padding:0;overflow:visible}
+.blq .ls a{text-decoration:none}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.dims div{background:var(--fog);border-radius:16px;padding:14px 16px}
+.dims dt{font-size:13px;font-weight:700;color:var(--steel)}
+.dims dd{margin:4px 0 0;font-size:20px;font-weight:900;line-height:1.2}
+.rin+.rin{margin-top:20px}
+.rin h3{font-size:16px;text-transform:none;margin-bottom:10px}
+.mod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.mod>img{width:96px;height:96px;object-fit:contain}
+.mod>div:only-child{grid-column:1/-1}
+.mod h3{font-size:19px;text-transform:none;overflow-wrap:anywhere}
+.mod h3 a{text-decoration:none}
+.mod h3 a:hover{color:var(--red)}
+.mod p{margin:4px 0 12px;color:var(--steel);max-width:70ch}
+.otro{background:var(--fog);border-radius:20px;padding:20px 24px;margin-bottom:30px}
+.otro p{margin:0 0 10px;font-weight:700}
+@media(max-width:560px){.mod{grid-template-columns:64px minmax(0,1fr);gap:14px}.mod>img{width:64px;height:64px}}
