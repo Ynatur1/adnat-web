@@ -29,7 +29,7 @@ const CONFIG = {
 const MARCAS_PAIS = {
   cr: {
     auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt"],
-    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt", "maxxis"],
+    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
     lubricantes: ["repsol", "mannol", "supers", "optimus", "vpracing", "worldwide", "crown", "evolution", "autog", "autoguard", "xtremefuel", "bluchem", "loctite", "rainx", "wurth", "castrol", "ate"], baterias: ["turman", "powermax", "fullpower", "etna"],
     filtros: ["millard", "tecservice", "baldwin", "luberfiner"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
     mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["jason", "dunlop", "gates"], repuestos: ["narva", "gabriel"], movilidad: ["honbike", "xplova"],
