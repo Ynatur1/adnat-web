@@ -57,5 +57,5 @@ button{font-family:inherit}
 .fan5>:nth-child(-n+2){grid-column:span 3;aspect-ratio:4/3}
 .fan5 a:hover,.fan5 a:focus-visible{transform:translateY(-4px)}
 .fan5 img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
-.chero .porv,.hcat .porv{margin:14px 0 0;font-size:17px}
-.porv a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:800;text-underline-offset:4px}
+.chero .porv,.hcat .porv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0;font-size:17px;font-weight:700}
+.hcat .porv .btn{margin:0}
