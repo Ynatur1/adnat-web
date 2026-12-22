@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- AD NAT · productos y fichas técnicas. Los productos están en js/productos-data.js, los WhatsApp en js/config.js -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productos y fichas técnicas · AD NAT</title>
+<meta name="description" content="Llantas, lubricantes, baterías, filtros, neumáticos, partes de moto y equipo de taller disponibles por país, cada uno con su ficha técnica. Cotice por WhatsApp.">
+<meta property="og:title" content="Productos y fichas técnicas · AD NAT">
+<meta property="og:description" content="Busque por medida, modelo o producto, vea la ficha técnica y cotice por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:url" content="https://adnat.fanast.com/productos.html">
+<meta property="og:image" content="https://adnat.fanast.com/img/hero-productos.webp">
+<link rel="canonical" href="https://adnat.fanast.com/productos.html">
+<meta name="theme-color" content="#CF2028">
+<link rel="icon" href="img/logo-adnat.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/catalogos.css">
+<link rel="stylesheet" href="css/productos.css">
+</head>
+<body>
+
+<header class="hd">
+  <div class="in">
+    <a href="index.html" aria-label="AD NAT, inicio"><img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="148" height="40"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="productos.html" aria-current="page">Productos</a><a href="catalogos.html">Catálogos</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a>
+    </nav>
+    <label class="cty"><select id="country" aria-label="País"></select></label>
+    <a class="btn red wa-link" href="index.html#contacto" target="_blank" rel="noopener" data-msg="Hola AD NAT, quisiera una cotización.">Cotizar</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<div id="lista">
+<section class="chero" aria-labelledby="cT">
+  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
+  <div class="in">
+    <h1 id="cT">Productos</h1>
+    <p id="cP"></p>
+    <form class="find" id="find" role="search" action="catalogos.html">
+      <input id="q" type="search" name="q" placeholder="Ej.: 205/55R16" aria-label="Buscar productos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button class="btn red" type="submit">Buscar</button>
+    </form>
+    <div class="try" id="try" aria-label="Búsquedas de ejemplo"></div>
+  </div>
+</section>
+<section class="lib" aria-label="Productos">
+  <div class="in">
+    <div class="filters" id="filters">
+      <div class="cats" id="fCat" role="group" aria-label="Categoría"></div>
+      <div class="chips" id="fUse" role="group" aria-label="Vehículo o uso"></div>
+      <div class="sels" id="fSel"></div>
+    </div>
+    <div class="bar"><h2 id="count" aria-live="polite"></h2><button class="lnk" id="clear" type="button" hidden>Quitar filtros</button></div>
+    <div id="list"></div>
+    <button class="btn ghost more" id="more" type="button" hidden>Ver más productos</button>
+    <noscript><p>Active JavaScript para ver los productos o escríbanos a ventas@fanast.com.</p></noscript>
+  </div>
+</section>
+</div>
+<div id="ficha" hidden></div>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="top">
+      <img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="170" height="46">
+      <p class="tag">Una empresa, cuatro mercados, una misma identidad.</p>
+      <img class="fan" src="img/logo-fanast.webp" alt="Grupo Fanast">
+    </div>
+    <div class="tels" id="tels"></div>
+    <div class="bot">
+      <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast</span>
+      <span>La disponibilidad de marcas y medidas varía según el país. Las fotos y las marcas pertenecen a cada fabricante.</span>
+      <a href="mailto:ventas@fanast.com">ventas@fanast.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/catalogos-data.js"></script>
+<script src="js/productos-data.js"></script>
+<script src="js/productos.js"></script>
+</body>
+</html>

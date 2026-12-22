@@ -1,0 +1,186 @@
+/* AD NAT · productos: buscador, filtros y ficha técnica. Los datos están en js/productos-data.js */
+{
+const {$, esc, C, WA} = AD;
+const {k: DATO, m: MODELOS, p: TODOS} = PRODUCTOS;
+const svg = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CATS = {
+  llantas: {n: 'Llantas', s: 'llanta', i: svg('<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><path d="M24 14v7M24 27v7M14 24h7M27 24h7M24 5v4M24 39v4M5 24h4M39 24h4M10.6 10.6l2.8 2.8M34.6 34.6l2.8 2.8M37.4 10.6l-2.8 2.8M13.4 34.6l-2.8 2.8"/>')},
+  lubricantes: {n: 'Lubricantes', s: 'lubricante aceite', i: svg('<path d="M18 5h9v6l8 7v22a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V17l6-6z"/><path d="M27 11h4l4 4v3M17 24h13v12H17z"/>')},
+  baterias: {n: 'Baterías', s: 'bateria', i: svg('<path d="M5 15h38v24H5zM10 15v-5h7v5M31 15v-5h7v5M11 25h8M30 25h8M34 21v8"/>')},
+  filtros: {n: 'Filtros', s: 'filtro', i: svg('<path d="M12 12h24v26a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4zM10 6h28v6H10zM18 18v18M24 18v18M30 18v18"/>')},
+  neumaticos: {n: 'Neumáticos y protectores', s: 'neumatico camara protector flap', i: svg('<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><path d="M24 13v6M22 19h4M8.5 16a17 17 0 0 1 6-6"/>')},
+  motopartes: {n: 'Partes de moto', s: 'moto repuesto', i: svg('<rect x="4" y="16" width="19" height="16" rx="8"/><rect x="25" y="16" width="19" height="16" rx="8"/><circle cx="12" cy="24" r="2.5"/><circle cx="36" cy="24" r="2.5"/><path d="M19 24h10"/>')},
+  taller: {n: 'Equipo de taller', s: 'taller herramienta', i: svg('<path d="M29 8a10 10 0 0 0-9 14L6 36a4.5 4.5 0 0 0 6 6l14-14a10 10 0 0 0 13-13l-6 6-6-2-2-6z"/>')}
+};
+const USOS = {
+  auto: 'Automóvil', suv: 'SUV y pickup', carga: 'Carga ligera y van', camion: 'Camión y bus', moto: 'Motocicleta', atv: 'ATV y UTV', agro: 'Agrícola',
+  otr: 'Industrial y construcción', kart: 'Karting', bici: 'Bicicleta', trans: 'Transmisión y dirección', hidra: 'Hidráulicos y engranajes',
+  refri: 'Refrigerantes', frenos: 'Frenos', grasa: 'Grasas', aditivo: 'Aditivos y cuidado'
+};
+const PAIS = {ni: 'n', pa: 'p'};
+/* selector propio de cada categoría: dato de la ficha con el que se filtra */
+const EXTRA = {llantas: ['Rin', 'Todos los rines'], lubricantes: ['Viscosidad', 'Todas las viscosidades'], baterias: ['Grupo', 'Todos los grupos'], filtros: ['Tipo', 'Todos los tipos']};
+const PASO = 48;
+
+/* ---------- buscador ---------- */
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/×/g, 'X').replace(/[–−]/g, '-').replace(/,/g, '.');
+/* 205/55R16, 205 55 16 y 31x10.50R15 quedan como "205 55 16" y "31 10.5 15" */
+const nums = s => s.replace(/(\d)\s*(?:\/|X|-|Z?R(?:F)?-?|B-?)\s*(?=\d)/g, '$1 ').replace(/(\d+\.\d*?)0+(?!\d)/g, '$1').replace(/\.(?!\d)/g, ' ');
+const visc = s => s.replace(/\b(\d{1,2})W[\s/-]?(\d{2})\b/g, '$1W$2');
+const stem = w => w.length > 4 && /[A-Z]S$/.test(w) ? w.replace(/([BCDFGJLNRZ])ES$|S$/, '$1') : w;
+const toks = s => (nums(visc(s)).match(/[A-Z0-9.]+/g) || []);
+const STOP = new Set('DE LA EL LOS LAS UN UNA Y O EN CON PARA POR DEL AL A'.split(' '));
+const nombre = m => (m.b && !m.n.toUpperCase().includes(MARCAS[m.b].toUpperCase()) ? MARCAS[m.b] + ' ' : '') + m.n;
+for (const p of TODOS) {
+  p.m = MODELOS[p.m]; p.f = Object.fromEntries(p.e.map(([k, v]) => [DATO[k], v]));
+  const t = plain([p.t || '', nombre(p.m), CATS[p.m.c].s, USOS[p.m.u] || '', /trasero/.test(p.m.n) ? 'corona' : '', p.m.u === 'refri' ? 'coolant anticongelante' : '', ...p.e.map(e => e[1]).filter(v => !/neumático|LT/.test(v))].join(' '));
+  p.w = toks(t).map(stem); p.j = plain(nombre(p.m) + ' ' + (p.t || '')).replace(/[^A-Z0-9]/g, '');
+  p.s = ' ' + toks(plain((p.t || '') + ' ' + p.m.n + ' ' + (p.f.Medida || ''))).join(' ') + ' ';
+}
+const porId = Object.fromEntries(TODOS.map(p => [p.i, p]));
+function buscar(q, list) {
+  let s = plain(q); const med = [];
+  /* las medidas se buscan completas y en orden */
+  s = s.replace(/(^|[^\d.A-Z])(\d+(?:\.\d+)?(?:\s*(?:\/|X|-|Z?R|B)\s*-?\s*\d+(?:\.\d+)?)+|\d{3} \d{2} \d{2}(?:\.5)?)(?![\dA-Z])/g, (m, a, x) => { med.push(' ' + nums(x).trim().replace(/\s+/g, ' ')); return a; });
+  s = s.replace(/(^|\s)(\d{3})(\d{2})(\d{2})(?=\s|$)/g, (_, a, x, y, z) => { med.push(` ${x} ${y} ${z}`); return a; });
+  const ws = toks(s).filter(w => !STOP.has(w)).map(stem);
+  if (!med.length && !ws.length) return list;
+  let r = list.filter(p => med.every(m => p.s.includes(m + ' ') || p.s.includes(m + '.')) && ws.every(w => p.w.some(x => /^[\d.]+$/.test(w) && w.length < 3 ? x === w : x.startsWith(w))));
+  if (!r.length) { const j = plain(q).replace(/[^A-Z0-9]/g, ''); if (j.length > 2) r = list.filter(p => p.j.includes(j)); }
+  return r;
+}
+
+/* ---------- estado: vive en la dirección, para poder compartirla ---------- */
+const st = {q: '', cat: '', uso: '', marca: '', x: '', p: ''}; let ver = PASO;
+const leer = () => {
+  const u = new URLSearchParams(location.search);
+  for (const k in st) st[k] = u.get(k) || '';
+  if (!CATS[st.cat]) st.cat = st.x = ''; if (!USOS[st.uso]) st.uso = ''; if (!MARCAS[st.marca]) st.marca = '';
+};
+const dir = o => { const u = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v) u.set(k, v); const s = u.toString(); return 'productos.html' + (s ? '?' + s : ''); };
+const hay = () => CON_PRODUCTOS.includes(AD.cty);
+const delPais = () => TODOS.filter(p => p.p.includes(PAIS[AD.cty]));
+const pasa = (p, no) => (no === 'cat' || !st.cat || p.m.c === st.cat) && (no === 'uso' || !st.uso || p.m.u === st.uso) && (no === 'marca' || !st.marca || p.m.b === st.marca) && (no === 'x' || !st.x || p.f[EXTRA[st.cat]?.[0]] === st.x);
+
+const foto = m => m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : `<span class="sin">${CATS[m.c].i}${m.b && CON_LOGO.includes(m.b) ? AD.logo(m.b) : m.b ? `<b>${MARCAS[m.b]}</b>` : ''}</span>`;
+const CLAVE = {llantas: ['Índice de carga', 'Capas (PR)', 'Posición', 'Posición y uso', 'Terreno', 'Compuesto', 'Costado'], lubricantes: ['Base', 'API', 'Tipo'], baterias: ['Arranque en frío', 'Capacidad', 'Polaridad'], neumaticos: ['Válvula'], motopartes: ['Huecos', 'Sello']};
+const corto = p => (CLAVE[p.m.c] || []).filter(k => p.f[k]).slice(0, 2).map(k => k === 'Capas (PR)' ? p.f[k] + ' capas' : k === 'Índice de carga' ? 'Carga ' + p.f[k].split(' (')[0] + (p.f['Código de velocidad'] || '').charAt(0) : k === 'API' ? 'API ' + p.f[k] : k === 'Huecos' ? p.f[k] + ' huecos' : k === 'Válvula' ? 'Válvula ' + p.f[k] : p.f[k]).join(' · ');
+const tarjeta = p => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span></article>`;
+const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
+
+/* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
+const variados = a => { const n = new Map(), v = a.map(p => { const i = n.get(p.m) || 0; n.set(p.m, i + 1); return [i + (p.m.g ? 0 : 4), p]; }); const c = Object.keys(CATS); return v.sort((x, y) => c.indexOf(x[1].m.c) - c.indexOf(y[1].m.c) || x[0] - y[0]).map(x => x[1]); };
+let hallados = [];
+function filtros(base) {
+  const cats = Object.keys(CATS).filter(c => base.some(p => p.m.c === c));
+  $('fCat').hidden = cats.length < 2 && !st.cat;
+  $('fCat').innerHTML = cats.map(c => `<button type="button" data-k="${c}" aria-pressed="${c === st.cat}">${CATS[c].i}<span>${CATS[c].n}</span></button>`).join('');
+  const us = st.cat ? Object.keys(USOS).filter(u => base.some(p => p.m.u === u && pasa(p, 'uso'))) : [];
+  $('fUse').innerHTML = us.length > 1 || st.uso ? us.map(u => `<button type="button" data-k="${u}" aria-pressed="${u === st.uso}">${USOS[u]}</button>`).join('') : '';
+  const op = (v, sel) => v.map(([k, n]) => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const bs = [...new Set(base.filter(p => pasa(p, 'marca') && p.m.b).map(p => p.m.b))].sort((a, b) => MARCAS[a].localeCompare(MARCAS[b]));
+  let h = bs.length > 1 || st.marca ? `<label class="sel"><select data-s="marca" aria-label="Marca"><option value="">Todas las marcas</option>${op(bs.map(b => [b, MARCAS[b]]), st.marca)}</select></label>` : '';
+  if (EXTRA[st.cat]) { const [k, t] = EXTRA[st.cat], v = orden(new Set(base.filter(p => pasa(p, 'x') && p.f[k]).map(p => p.f[k]))); if (v.length > 1 || st.x) h += `<label class="sel"><select data-s="x" aria-label="${k}"><option value="">${t}</option>${op(v.map(x => [x, k === 'Rin' ? 'Rin ' + x.replace(' pulgadas', '') : x]), st.x)}</select></label>`; }
+  $('fSel').innerHTML = h;
+}
+const EJEMPLOS = {ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
+function lista() {
+  const n = C[AD.cty]; $('find').toggleAttribute('data-cat', !hay());
+  if (!hay()) {
+    $('cP').textContent = `En ${n} puede buscar por ahora en los catálogos de cada marca.`;
+    $('try').innerHTML = $('fCat').innerHTML = $('fUse').innerHTML = $('fSel').innerHTML = ''; $('filters').hidden = $('clear').hidden = $('more').hidden = true;
+    $('count').textContent = 'Productos en ' + n;
+    $('list').innerHTML = `<div class="none"><h3>Estamos preparando las fichas de ${n}</h3><p>Mientras tanto, busque su medida o producto en los catálogos o escríbanos y le confirmamos qué tenemos.</p><div class="acts"><a class="btn red" href="catalogos.html">Ver catálogos</a><a class="btn ghost" target="_blank" rel="noopener" href="${AD.wa('Hola AD NAT, quisiera consultar por un producto (' + n + ').')}">${WA}Preguntar por WhatsApp</a></div></div>`;
+    return;
+  }
+  $('filters').hidden = false;
+  $('cP').textContent = `Lo que tenemos en ${n}, cada producto con su ficha técnica.`;
+  $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
+  const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
+  document.body.classList.toggle('conf', !!(st.q || st.cat || st.marca));
+  filtros(base); hallados = base.filter(p => pasa(p));
+  if (!st.q && !st.uso && !st.marca && !st.x) hallados = variados(hallados);
+  $('count').textContent = (hallados.length === 1 ? '1 producto' : hallados.length + ' productos') + (st.q.trim() ? ` para “${st.q.trim()}”` : '') + ' en ' + n;
+  $('clear').hidden = !(st.q || st.cat || st.uso || st.marca || st.x); $('clear').textContent = st.q ? 'Quitar búsqueda y filtros' : 'Quitar filtros';
+  $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(tarjeta).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a><a class="btn ghost" href="catalogos.html${st.q.trim() ? '?q=' + encodeURIComponent(st.q.trim()) : ''}">Buscar en los catálogos</a></div></div>`;
+  $('more').hidden = hallados.length <= ver;
+}
+
+/* ---------- ficha técnica ---------- */
+const DESTACA = {llantas: ['Índice de carga', 'Código de velocidad', 'Capas (PR)', 'Diámetro total aproximado', 'Rin'], lubricantes: ['Viscosidad', 'Grado', 'Tipo', 'API', 'ACEA', 'JASO', 'Base'], baterias: ['Arranque en frío', 'Capacidad', 'Reserva de capacidad', 'Voltaje'], motopartes: ['Dientes', 'Huecos', 'Piñón trasero', 'Piñón delantero', 'Paso', 'Eslabones'], neumaticos: ['Medida', 'Válvula'], filtros: ['Tipo', 'Referencia']};
+const partir = v => { const i = v.indexOf(' ('); return i > 0 ? [v.slice(0, i), v.slice(i + 2, -1)] : [v, '']; };
+function ficha(p) {
+  const m = p.m, n = nombre(m), aqui = p.p.includes(PAIS[AD.cty]), pais = C[AD.cty], tit = n + (p.t ? ' ' + p.t : '');
+  const tiles = (DESTACA[m.c] || []).filter(k => p.f[k] && !(k === 'Medida' && p.t)).slice(0, 3);
+  const filas = p.e.filter(([k]) => !(DATO[k] === 'Medida' && p.t));
+  const otras = TODOS.filter(x => x.m === m && x !== p && x.p.includes(PAIS[AD.cty]));
+  const rep = new Set(otras.map(x => x.t).concat(p.t).filter((t, i, a) => a.indexOf(t) !== i));
+  const otra = x => { const d = rep.has(x.t) ? x.e.filter(([k, v]) => p.f[DATO[k]] !== v && DATO[k] !== 'Medida').map(e => partir(e[1])[0])[0] : ''; return `<a href="${esc(dir({p: x.i}))}" data-p="${x.i}">${esc(x.t)}${d ? ` <small>${esc(d)}</small>` : ''}</a>`; };
+  const pres = (p.v || []).filter(v => !aqui || v[1].includes(PAIS[AD.cty])).map(v => v[0]);
+  const cat = m.k && catsHere().find(c => c.id === m.k[0]);
+  const otroPais = Object.keys(PAIS).find(c => p.p.includes(PAIS[c]));
+  $('ficha').innerHTML = `<article class="fx"><div class="in">
+  <a class="lnk vol" href="${esc(dir({...st, p: ''}))}" id="volver">Volver a productos</a>
+  <div class="hoja">
+    <header class="fh"><img src="img/logo-adnat.svg" alt="AD NAT" width="118" height="32"><span>Ficha técnica</span></header>
+    <div class="fg">
+      <figure class="ff${m.g ? '' : ' vac'}">${foto(m).replace(' loading="lazy"', '')}${m.r ? '<figcaption>Imagen de referencia de la línea.</figcaption>' : ''}</figure>
+      <div class="fi">
+        <div class="fb">${m.b && CON_LOGO.includes(m.b) && m.g ? AD.logo(m.b) : `<b>${m.b ? MARCAS[m.b] : CATS[m.c].n}</b>`}<span>${[m.b ? CATS[m.c].n : '', USOS[m.u]].filter(Boolean).join(' · ')}</span></div>
+        <h1>${esc(m.n)}</h1>${p.t ? `<p class="med">${esc(p.t)}</p>` : ''}
+        <p class="fd">${esc(m.d)}</p>
+        ${tiles.length ? `<dl class="ft">${tiles.map(k => { const [a, b] = partir(p.f[k]); return `<div><dt>${k}</dt><dd>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd></div>`; }).join('')}</dl>` : ''}
+        ${pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
+        <div class="acts">${aqui ? `<a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, quisiera cotizar: ${tit} (${pais}).`))}">${WA}Cotizar este producto</a>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
+        ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo tenemos en ${C[otroPais]}.</p>`}
+      </div>
+    </div>
+    <div class="fg2">
+      ${filas.length ? `<section><h2>Especificaciones</h2><table>${filas.map(([k, v]) => `<tr><th scope="row">${DATO[k]}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>` : ''}
+      ${m.f ? `<section><h2>Características</h2><ul class="car">${m.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+    </div>
+    <footer class="fp"><span>Consulte disponibilidad y precio en ${pais}. ${aqui ? 'WhatsApp ' + AD.fmt(AD.num(AD.cty)) + ' · ' : ''}${CONFIG.email}</span><span>Confirme la medida o el grado con el manual de su vehículo.</span></footer>
+  </div>
+  ${cat ? `<p class="fc"><a class="lnk" href="catalogos.html?c=${m.k[0]}&p=${m.k[1]}">Ver en el catálogo de ${MARCAS[m.b]}, página ${m.k[1]}</a></p>` : ''}
+  ${otras.length ? `<section class="ot"><h2>Otras medidas de ${esc(m.n)} en ${pais}</h2><div class="pgs">${otras.map(otra).join('')}</div></section>` : ''}
+  </div></article>`;
+  document.title = tit + ' · Ficha técnica · AD NAT';
+}
+
+function pintar() {
+  const p = porId[st.p]; $('lista').hidden = !!p; $('ficha').hidden = !p; $('q').value = st.q;
+  if (p) ficha(p); else { document.title = 'Productos y fichas técnicas · AD NAT'; lista(); }
+}
+/* cambia el estado, lo guarda en la dirección y vuelve a dibujar */
+let scroll = 0, dentro = false;
+function ir(o, nueva) {
+  Object.assign(st, o); if (!('p' in o)) ver = PASO;
+  history[nueva ? 'pushState' : 'replaceState'](null, '', dir(st)); pintar();
+}
+const abrir = id => { if (!st.p) scroll = scrollY; dentro = true; ir({p: id}, true); scrollTo({top: 0, behavior: 'instant'}); };
+$('find').addEventListener('submit', e => { if (!hay()) return; e.preventDefault(); clearTimeout(t); ir({q: $('q').value}); $('q').blur(); $('count').scrollIntoView({block: 'center'}); });
+let t; $('q').addEventListener('input', () => { if (!hay()) return; clearTimeout(t); t = setTimeout(() => ir({q: $('q').value}), 180); });
+$('try').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir({q: b.textContent, cat: '', uso: '', marca: '', x: ''}); });
+for (const [el, k] of [['fCat', 'cat'], ['fUse', 'uso']]) $(el).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const v = b.dataset.k, x = $(el).scrollLeft; ir(k === 'cat' ? {cat: st.cat === v ? '' : v, uso: '', x: '', marca: ''} : {uso: st.uso === v ? '' : v, x: ''});
+  $(el).scrollLeft = x; $(el).querySelector(`[data-k="${v}"]`)?.focus({preventScroll: true});
+});
+$('fSel').addEventListener('change', e => { const k = e.target.dataset.s; ir({[k]: e.target.value}); $('fSel').querySelector(`[data-s="${k}"]`)?.focus({preventScroll: true}); });
+$('clear').addEventListener('click', () => ir({q: '', cat: '', uso: '', marca: '', x: ''}));
+$('more').addEventListener('click', () => { const d = ver; ver += PASO; lista(); $('list').querySelectorAll('.pc a')[d]?.focus({preventScroll: true}); });
+document.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); abrir(a.dataset.p); return; }
+  if (e.target.closest('#volver')) { e.preventDefault(); ir({p: ''}, true); scrollTo({top: dentro ? scroll : 0, behavior: 'instant'}); return; }
+  if (e.target.closest('#imp')) print();
+  const c = e.target.closest('[data-ir]'); if (c) { $('country').value = c.dataset.ir; $('country').dispatchEvent(new Event('change')); }
+});
+addEventListener('popstate', () => { const f = st.p; leer(); pintar(); if (f && !st.p) scrollTo({top: scroll, behavior: 'instant'}); });
+/* al cambiar de país se quitan los filtros que allá no existen */
+document.addEventListener('pais', () => {
+  if (hay() && !st.p) { const b = delPais(); if (st.cat && !b.some(p => p.m.c === st.cat)) Object.assign(st, {cat: '', uso: '', x: ''}); if (st.marca && !b.some(p => p.m.b === st.marca)) st.marca = ''; if (!b.some(p => pasa(p))) st.uso = st.x = ''; }
+  ver = PASO; history.replaceState(null, '', dir(st)); pintar();
+});
+leer(); pintar();
+}
