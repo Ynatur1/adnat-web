@@ -32,7 +32,7 @@ const AD = (() => {
   paint();
   /* estadísticas: medir('Evento', {dato: 'valor'}) agrega solo el país elegido. Nunca enviar nombres, teléfonos ni el texto de los mensajes.
      Cada evento y cada dato cuentan para el límite mensual del plan gratis de Umami. */
-  const mide = CONFIG.estadisticas.id && CONFIG.estadisticas.sitios.includes(location.hostname), cola = [], ruta = location.pathname.replace(/index\.html$/, '');
+  const mide = CONFIG.estadisticas?.id && CONFIG.estadisticas.sitios.includes(location.hostname), cola = [], ruta = location.pathname.replace(/index\.html$/, '');
   const enviar = f => { if (window.umami) f(); else cola.push(f); };
   const medir = (evento, datos) => { if (!mide) return; const d = {...datos, pais: C[cty]}; enviar(() => umami.track(p => ({...p, url: ruta, name: evento, data: d}))); };
   if (mide) {

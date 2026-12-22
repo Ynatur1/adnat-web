@@ -64,7 +64,7 @@ const COT = (() => {
   function agregar(r, s = '', c = 1) {
     const ya = ls.find(x => x.i === r.i && x.s === s);
     if (!ya && ls.length >= MAX) { voz.textContent = `La lista admite ${MAX} productos. Envíela y empiece otra.`; voz.classList.add('ver'); setTimeout(() => voz.classList.remove('ver'), 5000); return false; }
-    if (ya) ya.c = cant(ya.c + cant(c)); else { ls = [...ls, {...r, s, c: cant(c)}]; AD.medir('Agregar a la lista', {producto: r.n + (r.t ? ' ' + r.t : '')}); }
+    if (ya) ya.c = cant(ya.c + cant(c)); else { ls = [...ls, {...r, s, c: cant(c)}]; AD.medir?.('Agregar a la lista', {producto: r.n + (r.t ? ' ' + r.t : '')}); }
     antes = null; cambio(); voz.textContent = `${r.n} ${r.t || ''} agregado a la lista de cotización.`; return true;
   }
   /* pone al día los datos guardados con los de la página de productos; lo que ya no se vende queda sin país */
