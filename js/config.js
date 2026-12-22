@@ -23,19 +23,21 @@ const CONFIG = {
      mangueras, fajas    mangueras y acoples, fajas
      partesmoto, repuestos, taller, neumaticos, movilidad    las demás líneas
    En todos los países van las marcas del inventario, más las otras que vende AD NAT.
+   No van las marcas de llantas que quedan en inventario pero AD NAT no representa (Goodyear, Michelin, Ohtsu y otras):
+   sus productos sí aparecen en productos.html.
    ========================================================= */
 const MARCAS_PAIS = {
   cr: {
-    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt", "ohtsu", "laufenn", "hankook", "bridgestone", "goodyear", "michelin", "yokohama", "nexen", "chengshan", "presa", "hilo", "annaite", "anchee", "royalblack", "lanvigator", "mirage", "compasal", "sailun", "fortune", "austone", "border", "chengshin"],
-    moto: ["dunlop", "maxxis", "chaoyang", "chengshin"], agro: ["bkt", "alliance", "titan", "aaapro", "magna", "solideal", "maxxis"],
+    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt"],
+    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt", "maxxis"],
     lubricantes: ["repsol", "mannol", "supers", "optimus", "vpracing", "worldwide", "crown", "evolution", "autog", "autoguard", "xtremefuel", "bluchem", "loctite", "rainx", "wurth", "castrol", "ate"], baterias: ["turman", "powermax", "fullpower", "etna"],
     filtros: ["millard", "tecservice", "baldwin", "luberfiner"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
-    mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["goodyear", "jason", "dunlop", "gates"], repuestos: ["narva", "gabriel"], movilidad: ["honbike", "xplova"],
+    mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["jason", "dunlop", "gates"], repuestos: ["narva", "gabriel"], movilidad: ["honbike", "xplova"],
     taller: ["cemb", "samoa", "peak", "mts", "myers", "coats", "midtronics", "autometer", "piusi", "ammco", "ingersollrand", "bosch", "kentool", "vulkatek", "vipal", "patchrubber", "italmatic", "salisbury", "vermar", "zak"]
   },
   ni: {
-    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt", "ohtsu", "chengshan", "presa", "hilo", "annaite", "anchee", "mirage", "laufenn", "yokohama", "austone", "fortune", "aeolus", "agate", "sonix", "chengshin", "cst"],
-    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt", "michelin", "nexen"],
+    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt"],
+    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
     lubricantes: ["repsol", "pemco", "supers", "mannol", "eurol", "abro", "autog", "worldwide"], baterias: ["turman", "nationwide"],
     filtros: ["millard", "tecservice"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
     taller: ["cemb", "samoa", "midtronics", "autool", "myers", "tiptop", "vipal", "vulkatek", "wd40"]
