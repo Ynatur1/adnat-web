@@ -3,14 +3,14 @@
 const {$, esc, C, WA} = AD;
 const {k: DATO, m: MODELOS, p: TODOS} = PRODUCTOS;
 const PAIS = {cr: 'c', ni: 'n', gt: 'g', pa: 'p'};
-const VERSION = {cr: 'Versión de agencia en Costa Rica', us: 'Versión de Estados Unidos', mx: 'Versión de México', eu: 'Versión de Europa', reg: 'Versión de Centroamérica'};
+const VERSION = {cr: 'Versión de agencia en Costa Rica', us: 'Versión de Estados Unidos', mx: 'Versión de México', cam: 'Versión de Centroamérica', co: 'Versión de Colombia', pe: 'Versión de Perú', ot: 'Versiones de otros países'};
 const nombre = m => (m.b && !m.n.toUpperCase().includes(MARCAS[m.b].toUpperCase()) ? MARCAS[m.b] + ' ' : '') + m.n;
 const dato = (p, k) => (p.e.find(e => DATO[e[0]] === k) || [])[1] || '';
 const mod = p => MODELOS[p.m];
 const delPais = () => TODOS.filter(p => p.p.includes(PAIS[AD.cty]));
 const llantas = t => delPais().filter(p => p.t === t && mod(p).c === 'llantas' && ['auto', 'suv', 'carga'].includes(mod(p).u)).sort((a, b) => !!mod(b).g - !!mod(a).g);
 /* grupos BCI con el borne positivo a la derecha: solo entran las baterías con esa polaridad */
-const GRUPO = {'35': /^35\b/, '24F': /^24F|N50ZL/};
+const GRUPO = {'35': /^35\b/, '24F': /^24F|N50ZL/, '47': /^47\b/};
 const baterias = g => delPais().filter(p => mod(p).c === 'baterias' && GRUPO[g].test(dato(p, 'Grupo')) && dato(p, 'Polaridad') === '−/+').sort((a, b) => !!mod(b).g - !!mod(a).g);
 
 const st = {m: '', n: '', a: ''};
