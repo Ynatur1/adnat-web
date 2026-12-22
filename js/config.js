@@ -22,8 +22,7 @@ const CONFIG = {
      agro    llantas agrícolas e industriales
      mangueras, fajas    mangueras y acoples, fajas
      partesmoto, taller    las demás líneas
-   Solo van las marcas que AD NAT representa. Las demás marcas del inventario (Goodyear, Michelin, Optimus, Gates y otras)
-   no se anuncian en el inicio, pero sus productos sí aparecen en productos.html.
+   Solo van las marcas que AD NAT representa. productos.html también muestra solo productos de estas marcas.
    ========================================================= */
 const MARCAS_PAIS = {
   cr: {
