@@ -266,3 +266,5 @@ footer nav a:hover{color:#fff}
 .bsegs{display:grid;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
 .bsegs b{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
 .bsegs .blogos{border-top:0;padding-top:0}
+.mas{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--steel);max-width:90ch}
+.panel .txt .mas{margin-top:12px;font-size:14px}

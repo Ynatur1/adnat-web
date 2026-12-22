@@ -13,7 +13,9 @@ const AD = (() => {
   const wa = (msg, c = cty) => 'https://wa.me/' + num(c) + '?text=' + encodeURIComponent(msg);
   // marcas del país elegido (js/config.js): de una o varias líneas, o todas
   const marcas = (...seg) => { const m = MARCAS_PAIS[cty]; return [...new Set((seg.length ? seg : Object.keys(m)).flatMap(s => m[s] || []))]; };
-  const logo = b => SIN_LOGO.includes(b) ? `<span class="nom">${MARCAS[b]}</span>` : `<img src="img/b-${b}.webp" alt="${MARCAS[b]}" loading="lazy">`;
+  const logo = b => !CON_LOGO.includes(b) ? `<span class="nom">${MARCAS[b]}</span>` : `<img src="img/b-${b}.webp" alt="${MARCAS[b]}" loading="lazy">`;
+  // logos primero; las marcas sin logo van en una sola línea de texto
+  const marcasLn = (list, f = logo) => { const n = list.filter(b => !CON_LOGO.includes(b)); return n.length < 3 ? [list.map(f).join(''), ''] : [list.filter(b => CON_LOGO.includes(b)).map(f).join(''), n.map(b => MARCAS[b]).join(', ')]; };
   const paint = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg + ' (' + C[cty] + ')'));
   $('country').innerHTML = Object.entries(C).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('country').value = cty;
@@ -28,5 +30,5 @@ const AD = (() => {
   // pie de página: un WhatsApp por país, según js/config.js
   if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
   paint();
-  return {C, WA, $, esc, num, fmt, wa, paint, marcas, logo, get cty() { return cty; }};
+  return {C, WA, $, esc, num, fmt, wa, paint, marcas, logo, marcasLn, get cty() { return cty; }};
 })();
