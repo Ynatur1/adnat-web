@@ -1,5 +1,5 @@
 /* =========================================================
-   CONFIG · edite estos valores (los usan index.html y catalogos.html)
+   CONFIG · edite estos valores (los usan todas las páginas)
    ========================================================= */
 const CONFIG = {
   // WhatsApp comercial por país, sin "+" ni espacios. Ej: "50688887777".
@@ -19,7 +19,6 @@ const CONFIG = {
      agro    llantas agrícolas e industriales
      partesmoto, taller, neumaticos    repuestos de moto, equipo de taller, neumáticos y protectores
    En Nicaragua y Panamá van todas las marcas del inventario.
-   Los catálogos se filtran con estas mismas listas.
    ========================================================= */
 const MARCAS_PAIS = {
   cr: {
@@ -54,7 +53,7 @@ const MARCAS = {
 };
 // Marcas con archivo de logo en img/. Las demás se muestran con su nombre; al subir un logo, agregue la marca aquí.
 const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "powermax", "millard", "larsson", "crevon", "cemb", "samoa"];
-// Países con productos y fichas técnicas en productos.html (js/productos-data.js). En los demás, el buscador lleva a los catálogos.
+// Países con productos y fichas técnicas en productos.html (js/productos-data.js). En los demás, esa página muestra las marcas y pide cotizar por WhatsApp.
 const CON_PRODUCTOS = ["ni", "pa"];
 // Marcas de esos países que todavía no tienen productos en línea: su logo no lleva a productos.html.
 const SIN_PRODUCTOS = { ni: ["larsson"], pa: ["roadx", "aplus", "maxam"] };

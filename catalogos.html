@@ -1,101 +1,13 @@
 <!DOCTYPE html>
-<!-- AD NAT · catálogos. La lista está en js/catalogos-data.js, los WhatsApp en js/config.js -->
+<!-- Los catálogos completos ya no se publican. Esta página solo lleva los enlaces viejos a los productos. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogos de llantas y lubricantes · AD NAT</title>
-<meta name="description" content="Catálogos de Dunlop, Falken, RoadX, Maxxis, BKT, Maxam, Chaoyang, Repsol, Mannol, Pemco y Super S. Busque por medida, modelo o producto y cotice por WhatsApp.">
-<meta property="og:title" content="Catálogos · AD NAT">
-<meta property="og:description" content="Busque por medida, modelo o producto en todos nuestros catálogos y cotice por WhatsApp.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CR">
-<meta property="og:url" content="https://adnat.fanast.com/catalogos.html">
-<meta property="og:image" content="https://adnat.fanast.com/img/hero-productos.webp">
-<link rel="canonical" href="https://adnat.fanast.com/catalogos.html">
-<meta name="theme-color" content="#CF2028">
-<link rel="icon" href="img/logo-adnat.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/catalogos.css">
+<title>AD NAT · Productos</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://adnat.fanast.com/productos.html">
+<script>const q = new URLSearchParams(location.search).get('q'); location.replace('productos.html' + (q ? '?q=' + encodeURIComponent(q) : ''));</script>
+<meta http-equiv="refresh" content="1;url=productos.html">
 </head>
-<body>
-
-<header class="hd">
-  <div class="in">
-    <a href="index.html" aria-label="AD NAT, inicio"><img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="148" height="40"></a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="productos.html">Productos</a><a href="catalogos.html" aria-current="page">Catálogos</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a>
-    </nav>
-    <label class="cty"><select id="country" aria-label="País"></select></label>
-    <a class="btn red wa-link" href="index.html#contacto" target="_blank" rel="noopener" data-msg="Hola AD NAT, quisiera una cotización.">Cotizar</a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<main>
-<section class="chero" aria-labelledby="cT">
-  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
-  <div class="in">
-    <h1 id="cT">Catálogos</h1>
-    <p>Escriba una medida, un modelo o un producto y le mostramos en qué página está.</p>
-    <form class="find" id="find" role="search">
-      <input id="q" type="search" name="q" placeholder="Ej.: 205/55R16" aria-label="Buscar en los catálogos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-      <button class="btn red" type="submit">Buscar</button>
-    </form>
-    <div class="try" id="try" aria-label="Búsquedas de ejemplo"></div>
-  </div>
-</section>
-
-<section class="lib" aria-label="Biblioteca de catálogos">
-  <div class="in">
-    <div class="filters" id="filters">
-      <div class="seg3" id="fDiv" role="group" aria-label="Tipo de producto"></div>
-      <div class="chips" id="fUse" role="group" aria-label="Vehículo o uso"></div>
-      <div class="blg" id="fBrand" role="group" aria-label="Marca"></div>
-    </div>
-    <div class="bar"><h2 id="count" aria-live="polite"></h2><button class="lnk" id="clear" type="button" hidden>Quitar filtros</button></div>
-    <div id="list"></div>
-    <noscript><p>Active JavaScript para ver los catálogos o escríbanos a ventas@fanast.com.</p></noscript>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="in">
-    <div class="top">
-      <img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="170" height="46">
-      <p class="tag">Una empresa, cuatro mercados, una misma identidad.</p>
-      <img class="fan" src="img/logo-fanast.webp" alt="Grupo Fanast">
-    </div>
-    <div class="tels" id="tels"></div>
-    <div class="bot">
-      <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast</span>
-      <span>La disponibilidad de marcas y medidas varía según el país. Los catálogos pertenecen a cada fabricante.</span>
-      <a href="mailto:ventas@fanast.com">ventas@fanast.com</a>
-    </div>
-  </div>
-</footer>
-
-<dialog class="vw" id="vw" aria-labelledby="vT">
-  <div class="vh">
-    <button class="ib" id="vClose" type="button" aria-label="Cerrar catálogo"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <div class="vt"><b id="vT"></b><small id="vS"></small></div>
-    <div class="vz"><button class="ib" id="vOut" type="button" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="vIn" type="button" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
-    <a class="ib" id="vDown" download aria-label="Descargar PDF" title="Descargar PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg></a>
-  </div>
-  <div class="vb" id="vB" tabindex="0"><canvas id="vC"></canvas><div class="vm" id="vM" role="status"></div></div>
-  <div class="vf">
-    <div class="vp"><button class="ib" id="vPrev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><label><input id="vN" inputmode="numeric" aria-label="Página"> <span id="vOf"></span></label><button class="ib" id="vNext" type="button" aria-label="Página siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <a class="btn red" id="vWa" target="_blank" rel="noopener"></a>
-  </div>
-</dialog>
-
-<script src="js/config.js"></script>
-<script src="js/comun.js"></script>
-<script src="js/catalogos-data.js"></script>
-<script src="js/catalogos.js"></script>
-</body>
+<body><a href="productos.html">Ver los productos</a></body>
 </html>

@@ -71,7 +71,6 @@
 .car li{position:relative;padding:11px 0 11px 26px;border-top:1px solid var(--line);font-size:15.5px;font-weight:600;line-height:1.4}
 .car li::before{content:"";position:absolute;left:2px;top:18px;width:10px;height:10px;background:var(--red);transform:skewX(-14deg)}
 .fp{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;background:var(--fog);color:var(--steel);border-top:1px solid var(--line);padding:14px clamp(18px,3.5vw,44px);font-size:13px;font-weight:600}
-.fc{margin:16px 0 0}
 .ot{margin-top:30px}
 .ot .pgs a{background:#fff}
 .ot .pgs small{font-weight:600;font-size:13px;margin-left:4px}
@@ -82,7 +81,7 @@
 @media print{
   @page{size:A4;margin:10mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .hd,body>footer,.fab,.vol,.fi .acts,.fc,.ot{display:none!important}
+  .hd,body>footer,.fab,.vol,.fi .acts,.ot{display:none!important}
   body,.fx{background:#fff;padding:0}
   .in{padding:0;max-width:none}
   .hoja{box-shadow:none;border:1px solid var(--line);border-radius:12px;break-inside:avoid}
@@ -95,3 +94,11 @@
 
 /* con una búsqueda o categoría activa, el encabezado se achica para dejar los resultados a la vista */
 @media screen{.conf .chero .in{padding-block:clamp(22px,2.4vw,32px)}.conf .chero h1{font-size:clamp(26px,3vw,38px)}.conf .chero p,.conf .try{display:none}.conf .find{margin-top:14px}}
+
+/* países sin productos en línea: marcas por línea */
+.lin{margin-bottom:30px}
+.lin h3{text-transform:none;font-size:17px}
+.lin .ls{margin-top:12px}
+.pide{margin-bottom:34px}
+.lin a{text-decoration:none}
+@media(max-width:760px){.lin .ls{display:flex;flex-wrap:wrap;margin-inline:0;padding-inline:0}.lin .ls>*{width:112px}}
