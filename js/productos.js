@@ -95,7 +95,7 @@ function filtros(base) {
 const EJEMPLOS = {cr: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Filtro Hilux', 'Escobilla 20', 'K060880'], gt: ['265/70R16', 'RXQuest', '15W-40', 'ATF'], ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
 function lista() {
   const n = C[AD.cty];
-  $('cP').textContent = `Lo que tenemos en ${n}, cada producto con su ficha técnica.`;
+  $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica.`;
   $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
   const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
   document.body.classList.toggle('conf', !!(st.q || st.cat || st.marca));
@@ -133,7 +133,7 @@ function ficha(p) {
         ${tiles.length ? `<dl class="ft">${tiles.map(k => { const [a, b] = partir(p.f[k]); return `<div><dt>${k}</dt><dd>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd></div>`; }).join('')}</dl>` : ''}
         ${pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
         <div class="acts">${aqui ? `<a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, quisiera cotizar: ${tit} (${pais}).`))}">${WA}Cotizar este producto</a>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
-        ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo tenemos en ${C[otroPais]}.</p>`}
+        ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo vendemos en ${C[otroPais]}.</p>`}
       </div>
     </div>
     <div class="fg2">

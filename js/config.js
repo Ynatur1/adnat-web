@@ -19,15 +19,15 @@ const CONFIG = {
      agro    llantas agrícolas e industriales
      mangueras, fajas    mangueras y acoples, fajas
      partesmoto, repuestos, taller, neumaticos, movilidad    las demás líneas
-   En todos los países van las marcas del inventario, más las que se traen por pedido.
+   En todos los países van las marcas del inventario, más las otras que vende AD NAT.
    ========================================================= */
 const MARCAS_PAIS = {
   cr: {
     auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt", "ohtsu", "laufenn", "hankook", "bridgestone", "goodyear", "michelin", "yokohama", "nexen", "chengshan", "presa", "hilo", "annaite", "anchee", "royalblack", "lanvigator", "mirage", "compasal", "sailun", "fortune", "austone", "border", "chengshin"],
     moto: ["dunlop", "maxxis", "chaoyang", "chengshin"], agro: ["bkt", "alliance", "titan", "aaapro", "magna", "solideal", "maxxis"],
-    lubricantes: ["repsol", "mannol", "supers", "optimus", "vpracing", "worldwide", "crown", "evolution", "autog", "autoguard", "xtremefuel", "bluchem", "loctite", "rainx", "wurth"], baterias: ["turman", "powermax", "fullpower", "etna"],
+    lubricantes: ["repsol", "mannol", "supers", "optimus", "vpracing", "worldwide", "crown", "evolution", "autog", "autoguard", "xtremefuel", "bluchem", "loctite", "rainx", "wurth", "castrol", "ate"], baterias: ["turman", "powermax", "fullpower", "etna"],
     filtros: ["millard", "tecservice", "baldwin", "luberfiner"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
-    mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["goodyear", "jason", "dunlop"], repuestos: ["narva"], movilidad: ["honbike", "xplova"],
+    mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["goodyear", "jason", "dunlop", "gates"], repuestos: ["narva", "gabriel"], movilidad: ["honbike", "xplova"],
     taller: ["cemb", "samoa", "peak", "mts", "myers", "coats", "midtronics", "autometer", "piusi", "ammco", "ingersollrand", "bosch", "kentool", "vulkatek", "vipal", "patchrubber", "italmatic", "salisbury", "vermar", "zak"]
   },
   ni: {
@@ -39,7 +39,7 @@ const MARCAS_PAIS = {
   },
   gt: {
     auto: ["roadx", "aplus"], moto: ["chaoyang"], agro: ["maxam"],
-    lubricantes: ["pemco", "supers", "fanfaro"], baterias: ["turman"], filtros: [], escobillas: []
+    lubricantes: ["pemco", "supers", "fanfaro", "worldwide"], baterias: ["turman"], filtros: [], escobillas: []
   },
   pa: {
     auto: ["roadx", "aplus", "maxxis"], moto: ["dunlop", "maxxis"], agro: ["maxam"],
@@ -58,9 +58,10 @@ const MARCAS = {
   bridgestone: "Bridgestone", goodyear: "Goodyear", hankook: "Hankook", royalblack: "Royal Black", lanvigator: "Lanvigator", compasal: "Compasal", sailun: "Sailun", alliance: "Alliance", titan: "Titan", magna: "Magna", border: "Border", aaapro: "AAA Pro", solideal: "Solideal",
   optimus: "Optimus", vpracing: "VP Racing", crown: "Crown", evolution: "Evolution", autoguard: "Autoguard", xtremefuel: "Xtreme Fuel", fanfaro: "Fanfaro", bluchem: "Bluchem", loctite: "Loctite", rainx: "Rain-X", wurth: "Würth", etna: "Etna",
   baldwin: "Baldwin", luberfiner: "Luber-finer", falko: "Falko", jason: "Jason", werk: "Werk", powerstone: "Power Stone", sinoplus: "Sinoplus", genebre: "Genebre", narva: "Narva", honbike: "Honbike", xplova: "Xplova",
-  peak: "Peak", mts: "MTS", coats: "Coats", autometer: "AutoMeter", piusi: "Piusi", ammco: "Ammco", ingersollrand: "Ingersoll Rand", bosch: "Bosch", kentool: "Ken-Tool", patchrubber: "Patch Rubber", italmatic: "Italmatic", salisbury: "Salisbury", vermar: "Vermar", zak: "Zak"
+  peak: "Peak", mts: "MTS", coats: "Coats", autometer: "AutoMeter", piusi: "Piusi", ammco: "Ammco", ingersollrand: "Ingersoll Rand", bosch: "Bosch", kentool: "Ken-Tool", patchrubber: "Patch Rubber", italmatic: "Italmatic", salisbury: "Salisbury", vermar: "Vermar", zak: "Zak",
+  castrol: "Castrol", ate: "ATE", gates: "Gates", gabriel: "Gabriel"
 };
 // Marcas con archivo de logo en img/. Las demás se muestran con su nombre; al subir un logo, agregue la marca aquí.
 const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "powermax", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
-// Marcas que se traen por pedido y no tienen productos en línea en ese país: su logo no lleva a productos.html.
-const SIN_PRODUCTOS = { cr: [], ni: ["larsson"], gt: ["chaoyang", "maxam", "turman"], pa: ["roadx", "aplus", "maxam"] };
+// Marcas sin productos en línea en ese país: su logo no lleva a productos.html.
+const SIN_PRODUCTOS = { cr: [], ni: ["larsson"], gt: ["maxam", "turman"], pa: ["roadx", "maxam"] };
