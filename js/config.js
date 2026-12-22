@@ -8,7 +8,10 @@ const CONFIG = {
   // Correo de ventas para todos los países.
   email: "ventas@fanast.com",
   // Ciudad o dirección que se muestra en Contacto (vacío = solo el nombre del país).
-  city: { cr: "", ni: "", gt: "", pa: "" }
+  city: { cr: "", ni: "", gt: "", pa: "" },
+  // Estadísticas (Umami, sin cookies): "Website ID" que da cloud.umami.is. Vacío = no se mide nada.
+  // Solo se mide en estas direcciones, para no contar las pruebas.
+  estadisticas: { id: "c5f7d3f6-1694-439d-8683-48022b51f200", sitios: ["ynatur1.github.io", "adnat.fanast.com"] }
 };
 
 /* =========================================================
