@@ -14,8 +14,6 @@ const AD = (() => {
   // marcas del país elegido (js/config.js): de una o varias líneas, o todas
   const marcas = (...seg) => { const m = MARCAS_PAIS[cty]; return [...new Set((seg.length ? seg : Object.keys(m)).flatMap(s => m[s] || []))]; };
   const logo = b => !CON_LOGO.includes(b) ? `<span class="nom">${MARCAS[b]}</span>` : `<img src="img/b-${b}.webp" alt="${MARCAS[b]}" loading="lazy">`;
-  // logos primero; las marcas sin logo van en una sola línea de texto
-  const marcasLn = (list, f = logo) => { const n = list.filter(b => !CON_LOGO.includes(b)); return n.length < 3 ? [list.map(f).join(''), ''] : [list.filter(b => CON_LOGO.includes(b)).map(f).join(''), n.map(b => MARCAS[b]).join(', ')]; };
   const paint = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg + ' (' + C[cty] + ')'));
   $('country').innerHTML = Object.entries(C).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('country').value = cty;
@@ -45,5 +43,5 @@ const AD = (() => {
   }
   // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (a) medir('WhatsApp', {desde: a.id === 'cotW' ? 'Lista de cotización' : document.title.replace(/ · AD NAT$/, '')}); });
-  return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, marcasLn, get cty() { return cty; }};
+  return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, get cty() { return cty; }};
 })();
