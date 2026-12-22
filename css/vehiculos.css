@@ -1,0 +1,28 @@
+/* AD NAT · búsqueda por vehículo */
+.vh h1{font-size:clamp(32px,4.6vw,58px);max-width:16ch}
+.vsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:820px}
+.vsel label{position:relative;display:grid;gap:6px}
+.vsel span{font-weight:700;font-size:14px}
+.vsel select{appearance:none;width:100%;min-height:56px;border:0;border-radius:16px;padding:0 42px 0 18px;background:#fff;color:var(--black);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.vsel select:disabled{background:#cfc8c8;color:#5d5353;cursor:default}
+.vsel select:focus-visible{outline:0;box-shadow:0 0 0 4px var(--red)}
+.vsel label::after{content:"";position:absolute;right:19px;bottom:26px;width:8px;height:8px;border-right:2px solid var(--black);border-bottom:2px solid var(--black);transform:rotate(45deg);pointer-events:none}
+@media(max-width:640px){.vsel{grid-template-columns:1fr}}
+.vh2{text-transform:none;font-weight:900;font-size:clamp(26px,3.2vw,40px);margin:0 0 6px}
+.vin{max-width:66ch;margin:0 0 26px}
+.ver{margin:0 0 18px;font-size:clamp(19px,2vw,24px);font-weight:800;text-transform:none}
+.vmed{border-top:2px solid var(--line);padding:26px 0 34px}
+.vmed header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-bottom:18px}
+.vmed h4{margin:0;font-size:clamp(26px,3vw,38px);font-weight:900;color:var(--red);line-height:1.1}
+.vmed header p{margin:0;font-weight:600;color:var(--steel)}
+.vmed .acts{margin-top:22px}
+.vmed .pgr{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.vmed .pgr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vlee{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--fog);border-radius:24px;padding:clamp(20px,3vw,36px);margin:0 0 36px}
+.vlee h3,.vnone h3{text-transform:none;font-size:clamp(20px,2.2vw,26px);margin:0 0 8px}
+.vlee p,.vnone p{margin:0;max-width:60ch}
+.vlee svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.vlee{grid-template-columns:1fr}.vlee svg{max-width:260px;margin:auto}}
+.vfte{font-size:14px;color:var(--steel);margin:0 0 30px}
+.vnone{background:var(--fog);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.vnone .acts{margin-top:18px}
