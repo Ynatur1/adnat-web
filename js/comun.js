@@ -30,5 +30,20 @@ const AD = (() => {
   // pie de página: un WhatsApp por país, según js/config.js
   if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
   paint();
-  return {C, WA, $, esc, num, fmt, wa, paint, marcas, logo, marcasLn, get cty() { return cty; }};
+  /* estadísticas: medir('Evento', {dato: 'valor'}) agrega solo el país elegido. Nunca enviar nombres, teléfonos ni el texto de los mensajes.
+     Cada evento y cada dato cuentan para el límite mensual del plan gratis de Umami. */
+  const mide = CONFIG.estadisticas.id && CONFIG.estadisticas.sitios.includes(location.hostname), cola = [], ruta = location.pathname.replace(/index\.html$/, '');
+  const enviar = f => { if (window.umami) f(); else cola.push(f); };
+  const medir = (evento, datos) => { if (!mide) return; const d = {...datos, pais: C[cty]}; enviar(() => umami.track(p => ({...p, url: ruta, name: evento, data: d}))); };
+  if (mide) {
+    // la visita se envía a mano: el buscador cambia la dirección con cada letra y contaría visitas de más
+    enviar(() => umami.track(p => ({...p, url: ruta})));
+    const s = document.createElement('script');
+    s.src = 'https://cloud.umami.is/script.js'; s.async = true; s.dataset.websiteId = CONFIG.estadisticas.id; s.dataset.autoTrack = 'false';
+    s.onload = () => { if (window.umami) cola.splice(0).forEach(f => f()); };
+    document.head.append(s);
+  }
+  // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="https://wa.me/"]')) medir('WhatsApp', {desde: document.title.replace(/ · AD NAT$/, '')}); });
+  return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, marcasLn, get cty() { return cty; }};
 })();

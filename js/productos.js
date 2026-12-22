@@ -144,7 +144,20 @@ function lista() {
   $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(p => tarjeta(p)).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a></div></div>`;
   $('more').hidden = hallados.length <= ver;
   otrasMedidas(n);
+  clearTimeout(tb); tb = setTimeout(contarBusqueda, 2000);
 }
+/* estadísticas: cuenta la búsqueda cuando la persona deja de escribir, abre un producto o sale. Sin resultado = nada en ese país, aun sin filtros */
+let tb, contada = '';
+function contarBusqueda() {
+  clearTimeout(tb);
+  const q = st.q.trim(); if (q.length < 2 || q.includes('@')) return;
+  const r = buscar(q, delPais()), {med, ws} = separar(q); let texto = plain(q).replace(/\s+/g, ' ').slice(0, 80);
+  /* 205/55R16, 205 55 16 y 2055516 se cuentan como la misma medida */
+  if (med.length === 1 && !ws.length) { const k = med[0].trim(); texto = r.find(p => p.t && clave(p.t) === k)?.t || k.replace(/^(\d{3}) (\d{2}) (\S+)$/, '$1/$2-$3'); }
+  const id = AD.cty + texto; if (id === contada) return; contada = id;
+  AD.medir(r.length ? 'Búsqueda' : 'Búsqueda sin resultado', {busqueda: texto});
+}
+addEventListener('pagehide', contarBusqueda);
 /* bloque aparte, debajo de las medidas exactas */
 let verAlt = 8;
 function otrasMedidas(n) {
@@ -202,8 +215,9 @@ function ficha(p) {
   document.title = tit + ' · Ficha técnica · AD NAT';
 }
 
+let vista = '';
 function pintar() {
-  const p = porId[st.p]; $('lista').hidden = !!p; $('ficha').hidden = !p; $('q').value = st.q;
+  const p = porId[st.p]; if (p && vista !== p.i) AD.medir('Ver producto', {producto: nombre(p.m) + (p.t ? ' ' + p.t : '')}); vista = p ? p.i : ''; $('lista').hidden = !!p; $('ficha').hidden = !p; $('q').value = st.q;
   if (p) ficha(p); else { document.title = 'Productos y fichas técnicas · AD NAT'; lista(); }
 }
 /* cambia el estado, lo guarda en la dirección y vuelve a dibujar */
@@ -212,7 +226,7 @@ function ir(o, nueva) {
   Object.assign(st, o); if (!('p' in o)) { ver = PASO; verAlt = 8; }
   history[nueva ? 'pushState' : 'replaceState'](null, '', dir(st)); pintar();
 }
-const abrir = id => { if (!st.p) scroll = scrollY; dentro = true; ir({p: id}, true); scrollTo({top: 0, behavior: 'instant'}); };
+const abrir = id => { contarBusqueda(); if (!st.p) scroll = scrollY; dentro = true; ir({p: id}, true); scrollTo({top: 0, behavior: 'instant'}); };
 $('find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); ir({q: $('q').value}); $('q').blur(); $('count').scrollIntoView({block: 'center'}); });
 let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => ir({q: $('q').value}), 180); });
 $('try').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir({q: b.textContent, cat: '', uso: '', marca: '', x: ''}); });
