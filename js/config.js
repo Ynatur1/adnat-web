@@ -8,7 +8,10 @@ const CONFIG = {
   // Correo de ventas para todos los países.
   email: "ventas@fanast.com",
   // Ciudad o dirección que se muestra en Contacto (vacío = solo el nombre del país).
-  city: { cr: "", ni: "", gt: "", pa: "" }
+  city: { cr: "", ni: "", gt: "", pa: "" },
+  // Estadísticas (Umami, sin cookies): "Website ID" que da cloud.umami.is. Vacío = no se mide nada.
+  // Solo se mide en estas direcciones, para no contar las pruebas.
+  estadisticas: { id: "c5f7d3f6-1694-439d-8683-48022b51f200", sitios: ["ynatur1.github.io", "adnat.fanast.com"] }
 };
 
 /* =========================================================
@@ -18,32 +21,33 @@ const CONFIG = {
      moto    llantas de motocicleta
      agro    llantas agrícolas e industriales
      mangueras, fajas    mangueras y acoples, fajas
-     partesmoto, repuestos, taller, neumaticos, movilidad    las demás líneas
-   En todos los países van las marcas del inventario, más las otras que vende AD NAT.
+     partesmoto, taller    las demás líneas
+   Solo van las marcas que AD NAT representa. Las demás marcas del inventario (Goodyear, Michelin, Optimus, Gates y otras)
+   no se anuncian en el inicio, pero sus productos sí aparecen en productos.html.
    ========================================================= */
 const MARCAS_PAIS = {
   cr: {
-    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt", "ohtsu", "laufenn", "hankook", "bridgestone", "goodyear", "michelin", "yokohama", "nexen", "chengshan", "presa", "hilo", "annaite", "anchee", "royalblack", "lanvigator", "mirage", "compasal", "sailun", "fortune", "austone", "border", "chengshin"],
-    moto: ["dunlop", "maxxis", "chaoyang", "chengshin"], agro: ["bkt", "alliance", "titan", "aaapro", "magna", "solideal", "maxxis"],
-    lubricantes: ["repsol", "mannol", "supers", "optimus", "vpracing", "worldwide", "crown", "evolution", "autog", "autoguard", "xtremefuel", "bluchem", "loctite", "rainx", "wurth", "castrol", "ate"], baterias: ["turman", "powermax", "fullpower", "etna"],
-    filtros: ["millard", "tecservice", "baldwin", "luberfiner"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
-    mangueras: ["falko", "jason", "turman", "werk", "powerstone", "sinoplus", "genebre"], fajas: ["goodyear", "jason", "dunlop", "gates"], repuestos: ["narva", "gabriel"], movilidad: ["honbike", "xplova"],
-    taller: ["cemb", "samoa", "peak", "mts", "myers", "coats", "midtronics", "autometer", "piusi", "ammco", "ingersollrand", "bosch", "kentool", "vulkatek", "vipal", "patchrubber", "italmatic", "salisbury", "vermar", "zak"]
+    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt"],
+    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
+    lubricantes: ["repsol", "mannol", "supers"], baterias: ["turman", "powermax", "fullpower"],
+    filtros: ["millard"], escobillas: ["larsson"], partesmoto: ["crevon"],
+    mangueras: ["falko", "jason", "turman"], fajas: ["jason", "dunlop"],
+    taller: ["cemb", "samoa", "peak"]
   },
   ni: {
-    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt", "ohtsu", "chengshan", "presa", "hilo", "annaite", "anchee", "mirage", "laufenn", "yokohama", "austone", "fortune", "aeolus", "agate", "sonix", "chengshin", "cst"],
-    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt", "michelin", "nexen"],
-    lubricantes: ["repsol", "pemco", "supers", "mannol", "eurol", "abro", "autog", "worldwide"], baterias: ["turman", "nationwide"],
-    filtros: ["millard", "tecservice"], escobillas: ["larsson"], partesmoto: ["crevon"], neumaticos: ["supertubes"],
-    taller: ["cemb", "samoa", "midtronics", "autool", "myers", "tiptop", "vipal", "vulkatek", "wd40"]
+    auto: ["dunlop", "falken", "roadx", "aplus", "maxxis", "sumitomo", "bkt"],
+    moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
+    lubricantes: ["repsol", "pemco", "supers", "mannol"], baterias: ["turman", "nationwide"],
+    filtros: ["millard"], escobillas: ["larsson"], partesmoto: ["crevon"],
+    taller: ["cemb", "samoa"]
   },
   gt: {
     auto: ["roadx", "aplus"], moto: ["chaoyang"], agro: ["maxam"],
-    lubricantes: ["pemco", "supers", "fanfaro", "worldwide"], baterias: ["turman"], filtros: [], escobillas: []
+    lubricantes: ["pemco", "supers"], baterias: ["turman"], filtros: [], escobillas: []
   },
   pa: {
     auto: ["roadx", "aplus", "maxxis"], moto: ["dunlop", "maxxis"], agro: ["maxam"],
-    lubricantes: ["mannol", "worldwide"], baterias: ["turman"], filtros: [], escobillas: []
+    lubricantes: ["mannol"], baterias: ["turman"], filtros: [], escobillas: []
   }
 };
 // Nombre de cada marca. Su logo es img/b-<clave>.webp
