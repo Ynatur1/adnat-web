@@ -260,3 +260,9 @@ footer nav a:hover{color:#fff}
 @media(max-width:860px){.tels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.tels{gap:12px}.tels a{gap:9px;font-size:14px}.tels svg{width:22px;height:22px}}
 @media(max-width:860px){footer{padding-bottom:96px}} /* deja libre el botón flotante */
+
+/* marcas por país */
+.nom{font-weight:800;font-size:15px;line-height:1.15;text-align:center;color:var(--black)}
+.bsegs{display:grid;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
+.bsegs b{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.bsegs .blogos{border-top:0;padding-top:0}

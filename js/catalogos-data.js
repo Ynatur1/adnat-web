@@ -5,10 +5,11 @@
    mismo nombre y la portada a catalogos/portadas/ (webp de 480 x 679 px, siempre vertical).
    Para agregar uno: copie una línea y cambie los datos.
      id   nombre del archivo, sin .pdf
-     b    marca (clave de BRANDS)      div  división de index.html
+     b    marca (clave de CAT_BRANDS)  div  división de index.html
      t    título    d  descripción     u    usos (claves de USES)
      l    idioma    y  edición         n    páginas     mb  tamaño
      k    palabras extra para el buscador
+   En qué países se ve cada catálogo depende de MARCAS_PAIS, en js/config.js.
    El buscador por página lee catalogos/indice.json. Un catálogo nuevo se
    encuentra por título, marca y palabras extra aunque no esté en ese índice.
    ========================================================= */
@@ -65,3 +66,6 @@ const CATALOGS = [
   {id:"supers-es",b:"supers",div:"lubricantes",t:"Lubricantes y fluidos especializados",d:"Aceites de motor, transmisión, hidráulicos, grasas, refrigerantes y limpieza.",u:["auto","4x4","camion","agro","cuidado"],l:"Español",y:"",n:29,mb:8.9,k:"aceite motor smittys"},
   {id:"supers-2021",b:"supers",div:"lubricantes",t:"Catálogo de productos",d:"Gama completa de Super S con presentaciones y códigos.",u:["auto","4x4","camion","agro","cuidado"],l:"Inglés",y:"2021",n:56,mb:6.6,k:"aceite motor smittys"}
 ];
+/* línea de MARCAS_PAIS a la que pertenece un catálogo, y catálogos del país elegido */
+const catLine = c => c.div === "llantas" ? ({moto: "moto", atv: "moto", agro: "agro", otr: "agro"}[c.u[0]] || "auto") : c.div;
+const catsHere = () => CATALOGS.filter(c => AD.marcas(catLine(c)).includes(c.b));
