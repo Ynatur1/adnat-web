@@ -16,7 +16,10 @@ const VEHICULOS = [
 {"m":"Toyota","n":"RAV4","a":[2011,2012],"o":"us","l":[["215/70R16","Base"],["225/65R17","Base con rines opcionales y Limited"],["235/55R18","Sport"]],"f":"Comunicados de Toyota Estados Unidos, modelos 2011 y 2012"},
 {"m":"Toyota","n":"RAV4","a":[2013,2015],"o":"us","l":[["225/65R17","LE y XLE"],["235/55R18","Limited"]],"f":"Comunicados de Toyota Estados Unidos, modelos 2013, 2014 y 2015"},
 {"m":"Toyota","n":"RAV4","a":[2016,2017],"o":"us","l":[["225/65R17","LE y XLE"],["235/55R18","SE, Limited y Platinum"]],"f":"Comunicados de Toyota Estados Unidos, modelos 2016 y 2017"},
-{"m":"Toyota","n":"RAV4","a":[2020,2020],"o":"us","l":[["225/65R17","LE, XLE e híbridos LE y XLE"],["225/60R18","TRD Off-Road e híbridos XSE y Limited"],["235/55R19","XLE Premium, Adventure y Limited"]],"f":"Catálogo de Toyota Estados Unidos, modelo 2020"},
+{"m":"Toyota","n":"RAV4","a":[2018,2018],"o":"us","l":[["225/65R17","LE, XLE e híbridos LE y XLE"],["235/55R18","Adventure, SE, Limited, Platinum e híbridos SE y Limited"]],"f":"Catálogo de Toyota Estados Unidos, modelo 2018"},
+{"m":"Toyota","n":"RAV4","a":[2019,2019],"o":"ot","l":[["225/65R17","Gasolina con rin de 17"],["235/55R19","Gasolina con rin de 19"]],"x":"El híbrido puede llevar otra medida.","f":"Especificaciones de Toyota Canadá, modelo 2019"},
+{"m":"Toyota","n":"RAV4","a":[2020,2025],"o":"us","l":[["225/65R17","LE, XLE e híbridos LE y XLE"],["225/60R18","TRD Off-Road e híbridos SE, XSE, XLE Premium y Limited"],["235/55R19","XLE Premium, Adventure y Limited"]],"f":"Catálogos de Toyota Estados Unidos, modelos 2020 a 2025"},
+{"m":"Toyota","n":"Hilux","a":[2011,2011],"o":"ot","l":[["205/70R16","Rin de acero de 16"],["255/70R15","Rin de 15"],["265/65R17","Rin de 17"]],"x":"Es la versión de Europa. En Centroamérica puede llevar otra medida.","f":"Catálogo de Toyota Europa, septiembre de 2011"},
 {"m":"Toyota","n":"Corolla","a":[2010,2010],"o":"us","l":[["195/65R15","Base"],["205/55R16","S y XLE"],["215/45R17","XRS"]],"b":[["35","Motor 1.8 (2ZR-FE)"],["24F","Motor 2.4 (2AZ-FE)"]],"f":"Comunicado de Toyota Estados Unidos, modelo 2010, y tabla de baterías originales de Toyota"},
 {"m":"Toyota","n":"Corolla","a":[2014,2015],"o":"us","l":[["195/65R15","LE Eco"],["205/55R16","LE y S"],["215/45R17","S con rin de 17"]],"f":"Comunicado de Toyota Estados Unidos, modelos 2014 y 2015"},
 {"m":"Toyota","n":"Yaris","a":[2010,2010],"o":"us","l":[["175/65R14","Versión estándar"],["185/60R15","Con paquete Convenience"]],"b":[["35",""]],"f":"Comunicado de Toyota Estados Unidos, modelo 2010, y tabla de baterías originales de Toyota"},
@@ -82,5 +85,11 @@ const VEHICULOS = [
 {"m":"Suzuki","n":"Swift","a":[2026,2026],"o":"cr","l":[["165/80R14","Versiones con rin de 14"],["185/65R15","Versiones con rin de 15"]],"f":"Ficha de Suzuki Costa Rica, vigente en diciembre de 2026"},
 {"m":"Suzuki","n":"Dzire","a":[2026,2026],"o":"cr","l":[["165/80R14","Versiones con rin de 14"],["185/65R15","Versiones con rin de 15"]],"f":"Ficha de Suzuki Costa Rica, vigente en diciembre de 2026"},
 {"m":"Suzuki","n":"Baleno","a":[2026,2026],"o":"cr","l":[["195/55R16",""]],"f":"Ficha de Suzuki Costa Rica, vigente en diciembre de 2026"},
-{"m":"Suzuki","n":"Grand Vitara","a":[2008,2010],"o":"us","l":[["225/70R16",""],["225/65R17",""],["225/60R18",""]],"f":"Manuales del propietario de Suzuki Estados Unidos, modelos 2008, 2009 y 2010"}
+{"m":"Suzuki","n":"Grand Vitara","a":[2008,2010],"o":"us","l":[["225/70R16",""],["225/65R17",""],["225/60R18",""]],"f":"Manuales del propietario de Suzuki Estados Unidos, modelos 2008, 2009 y 2010"},
+{"m":"Isuzu","n":"D-Max","a":[2026,2026],"o":"cr","l":[["265/60R18","Space Cab, Highlander y X-Terrain"]],"f":"Fichas de Isuzu Costa Rica, vigentes en diciembre de 2026"},
+{"m":"Isuzu","n":"D-Max","a":[2023,2026],"o":"ot","l":[["255/65R17","Versiones con rin de 17"],["265/60R18","Versiones con rin de 18"]],"x":"Doble cabina.","f":"Fichas de Isuzu Sudáfrica, mayo de 2023 y mayo de 2026"},
+{"m":"BYD","n":"Yuan Plus","a":[2023,2023],"o":"cr","l":[["215/60R17","GL"],["215/55R18","GS y Luxury"]],"f":"Ficha de BYD Costa Rica y catálogo de BYD, mayo de 2023"},
+{"m":"BYD","n":"Yuan Plus","a":[2026,2026],"o":"ot","l":[["215/55R18","GS"]],"x":"La versión GL puede llevar otra medida.","f":"Ficha de BYD Chile, julio de 2026"},
+{"m":"BYD","n":"Song Plus DM-i","a":[2024,2026],"o":"ot","l":[["235/50R19",""]],"x":"Es el híbrido. El eléctrico puede llevar otra medida.","f":"Fichas de BYD México y Panamá (2024) y Chile (julio de 2026)"},
+{"m":"BYD","n":"Dolphin","a":[2024,2024],"o":"cr","l":[["195/60R16",""]],"f":"Ficha de BYD Costa Rica, enero de 2024"}
 ];
