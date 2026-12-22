@@ -44,6 +44,6 @@ const AD = (() => {
     document.head.append(s);
   }
   // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está
-  document.addEventListener('click', e => { if (e.target.closest('a[href^="https://wa.me/"]')) medir('WhatsApp', {desde: document.title.replace(/ · AD NAT$/, '')}); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (a) medir('WhatsApp', {desde: a.id === 'cotW' ? 'Lista de cotización' : document.title.replace(/ · AD NAT$/, '')}); });
   return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, marcasLn, get cty() { return cty; }};
 })();

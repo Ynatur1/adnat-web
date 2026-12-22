@@ -111,7 +111,16 @@ const pasa = (p, no) => (no === 'cat' || !st.cat || p.m.c === st.cat) && (no ===
 const foto = m => m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : `<span class="sin">${CATS[m.c].i}${m.b && CON_LOGO.includes(m.b) ? AD.logo(m.b) : m.b ? `<b>${MARCAS[m.b]}</b>` : ''}</span>`;
 const CLAVE = {llantas: ['Índice de carga', 'Capas (PR)', 'Posición', 'Posición y uso', 'Terreno', 'Compuesto', 'Costado'], lubricantes: ['Base', 'API', 'Tipo'], baterias: ['Arranque en frío', 'Capacidad', 'Polaridad'], neumaticos: ['Válvula'], motopartes: ['Huecos', 'Sello'], filtros: ['Aplicación', 'Otras referencias', 'Formato'], escobillas: ['Referencia', 'Posición'], mangueras: ['Tipo de manguera', 'Presión máxima', 'Conexión', 'Norma'], fajas: ['Largo aproximado', 'Largo interior nominal', 'Canales']};
 const corto = p => (CLAVE[p.m.c] || []).filter(k => p.f[k]).slice(0, 2).map(k => k === 'Capas (PR)' ? p.f[k] + ' capas' : k === 'Índice de carga' ? 'Carga ' + p.f[k].split(' (')[0] + (p.f['Código de velocidad'] || '').charAt(0) : k === 'API' ? 'API ' + p.f[k] : k === 'Huecos' ? p.f[k] + ' huecos' : k === 'Válvula' ? 'Válvula ' + p.f[k] : k === 'Tipo de manguera' ? 'Para manguera ' + p.f[k] : k === 'Canales' ? p.f[k] + ' canales' : /^Largo/.test(k) ? 'Largo ' + p.f[k].split(' (')[0] : p.f[k]).join(' · ');
-const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}</article>`;
+/* lista de cotización (js/cotizacion.js): lo que se guarda de cada producto. Si otro tiene la misma medida y los mismos datos cortos, se agrega el dato que lo distingue */
+const gemelos = new Map(); for (const p of TODOS) { const k = nombre(p.m) + '|' + p.t; gemelos.set(k, [...(gemelos.get(k) || []), p]); }
+const paraLista = p => {
+  const d = corto(p), g = gemelos.get(nombre(p.m) + '|' + p.t).filter(x => x !== p && corto(x) === d);
+  const otro = g.length ? p.e.filter(([k, v]) => !d.includes(v) && g.some(x => x.f[DATO[k]] !== v)).map(e => e[1])[0] : '';
+  return {i: p.i, n: nombre(p.m), t: p.t || '', d: [d, otro].filter(Boolean).join(' · '), g: p.m.g || '', p: p.p, v: p.v || []};
+};
+const rotulo = i => { const n = COT.tiene(i); return n ? `En su lista (${n})` : 'Agregar a la lista'; };
+const agrega = p => p.p.includes(PAIS[AD.cty]) ? `<button type="button" class="add${COT.tiene(p.i) ? ' si' : ''}" data-add="${p.i}" aria-label="${esc(rotulo(p.i) + ': ' + nombre(p.m) + (p.t ? ' ' + p.t : ''))}">${rotulo(p.i)}</button>` : '';
+const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}${agrega(p)}</article>`;
 const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
 
 /* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
@@ -133,7 +142,7 @@ function filtros(base) {
 const EJEMPLOS = {cr: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Filtro Hilux', 'Escobilla 20', 'K060880'], gt: ['265/70R16', 'RXQuest', '15W-40', 'ATF'], ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
 function lista() {
   const n = C[AD.cty];
-  $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica.`;
+  $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica. Agregue varios a su lista y cotícelos en un solo WhatsApp.`;
   $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
   const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
   document.body.classList.toggle('conf', !!(st.q || st.cat || st.marca));
@@ -199,8 +208,9 @@ function ficha(p) {
         <h1>${esc(m.n)}</h1>${p.t ? `<p class="med">${esc(p.t)}</p>` : ''}
         <p class="fd">${esc(m.d)}</p>
         ${tiles.length ? `<dl class="ft">${tiles.map(k => { const [a, b] = partir(p.f[k]); return `<div><dt>${k}</dt><dd>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd></div>`; }).join('')}</dl>` : ''}
-        ${pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
-        <div class="acts">${aqui ? `<a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, quisiera cotizar: ${tit} (${pais}).`))}">${WA}Cotizar este producto</a>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
+        ${aqui && pres.length > 1 ? `<fieldset class="elige"><legend>Presentaciones</legend>${pres.map(v => `<label><input type="radio" name="pres" value="${esc(v)}">${esc(v)}</label>`).join('')}</fieldset>` : pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
+        ${aqui ? `<div class="addf">${COT.contador(1, ' id="cuantos"')}<button class="btn red" type="button" id="alista">Agregar a la lista</button></div><p class="ya" id="ya" hidden></p>` : ''}
+        <div class="acts">${aqui ? `<a class="btn" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, quisiera cotizar: ${tit} (${pais}).`))}">${WA}Cotizar solo este</a>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
         ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo vendemos en ${C[otroPais]}.</p>`}
       </div>
     </div>
@@ -212,8 +222,15 @@ function ficha(p) {
   </div>
   ${otras.length ? `<section class="ot"><h2>Otras medidas de ${esc(m.n)} en ${pais}</h2><div class="pgs">${cerca.map(otra).join('')}${cerca.length < otras.length ? `<a href="${esc(dir({cat: m.c, marca: m.b, q: m.n}))}">Ver las ${otras.length + 1}</a>` : ''}</div></section>` : ''}
   </div></article>`;
-  document.title = tit + ' · Ficha técnica · AD NAT';
+  document.title = tit + ' · Ficha técnica · AD NAT'; enLista();
 }
+
+/* pone al día los botones de agregar cuando cambia la lista */
+function enLista() {
+  document.querySelectorAll('[data-add]').forEach(b => { const t = rotulo(b.dataset.add); b.textContent = t; b.classList.toggle('si', !!COT.tiene(b.dataset.add)); b.setAttribute('aria-label', t + b.getAttribute('aria-label').replace(/^[^:]*/, '')); });
+  const n = st.p && COT.tiene(st.p); if ($('ya')) { $('ya').hidden = !n; $('ya').innerHTML = n ? `Tiene ${n} en su lista. <button type="button" class="lnk" data-ver>Ver lista</button>` : ''; }
+}
+document.addEventListener('cotizacion', enLista);
 
 let vista = '';
 function pintar() {
@@ -248,6 +265,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); abrir(a.dataset.p); return; }
   if (e.target.closest('#volver')) { e.preventDefault(); ir({p: ''}, true); scrollTo({top: dentro ? scroll : 0, behavior: 'instant'}); return; }
   if (e.target.closest('#imp')) print();
+  const n = e.target.closest('[data-add]'); if (n) { if (COT.tiene(n.dataset.add)) COT.abrir(); else COT.agregar(paraLista(porId[n.dataset.add])); return; }
+  if (e.target.closest('[data-ver]')) { COT.abrir(); return; }
+  if (e.target.closest('#alista')) { COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); $('cuantos').value = 1; return; }
   const c = e.target.closest('[data-ir]'); if (c) { $('country').value = c.dataset.ir; $('country').dispatchEvent(new Event('change')); }
 });
 addEventListener('popstate', () => { const f = st.p; leer(); pintar(); if (f && !st.p) scrollTo({top: scroll, behavior: 'instant'}); });
@@ -256,5 +276,6 @@ document.addEventListener('pais', () => {
   if (!st.p) { const b = delPais(); if (st.cat && !b.some(p => p.m.c === st.cat)) Object.assign(st, {cat: '', uso: '', x: ''}); if (st.marca && !b.some(p => p.m.b === st.marca)) st.marca = ''; if (!b.some(p => pasa(p))) st.uso = st.x = ''; }
   ver = PASO; history.replaceState(null, '', dir(st)); pintar();
 });
+COT.actualizar(i => porId[i] && paraLista(porId[i]));
 leer(); pintar();
 }
