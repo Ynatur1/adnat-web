@@ -47,16 +47,54 @@ for (const p of TODOS) {
   p.s = ' ' + toks(plain((p.t || '') + ' ' + p.m.n + ' ' + (p.f.Medida || ''))).join(' ') + ' ';
 }
 const porId = Object.fromEntries(TODOS.map(p => [p.i, p]));
-function buscar(q, list) {
-  let s = plain(q); const med = [];
-  /* las medidas se buscan completas y en orden */
+/* separa las medidas, que se buscan completas y en orden, de las demás palabras; 91V o 121/118S junto a una medida es el índice de carga y velocidad */
+function separar(q) {
+  let s = plain(q), ind = null; const med = [];
   s = s.replace(/(^|[^\d.A-Z])(\d+(?:\.\d+)?(?:\s*(?:\/|X|-|Z?R|B)\s*-?\s*\d+(?:\.\d+)?)+|\d{3} \d{2} \d{2}(?:\.5)?)(?![\dA-Z])/g, (m, a, x) => { med.push(' ' + nums(x).trim().replace(/\s+/g, ' ')); return a; });
   s = s.replace(/(^|\s)(\d{3})(\d{2})(\d{2})(?=\s|$)/g, (_, a, x, y, z) => { med.push(` ${x} ${y} ${z}`); return a; });
-  const ws = toks(s).filter(w => !STOP.has(w)).map(stem);
+  if (med.length) s = s.replace(/(^|\s)(\d{2,3})(?:\/\d{2,3})?([LMNPQRSTHVWY])(?=\s|$)/, (_, a, c, v) => { ind = {c: +c, v: KMH[v]}; return a; });
+  return {med, ws: toks(s).filter(w => !STOP.has(w)).map(stem), ind};
+}
+function buscar(q, list) {
+  const {med, ws, ind} = separar(q);
   if (!med.length && !ws.length) return list;
-  let r = list.filter(p => med.every(m => p.s.includes(m + ' ') || p.s.includes(m + '.')) && ws.every(w => p.w.some(x => /^[\d.]+$/.test(w) && w.length < 3 ? x === w : x.startsWith(w))));
+  let r = list.filter(p => med.every(m => p.s.includes(m + ' ') || p.s.includes(m + '.')) && ws.every(w => p.w.some(x => /^[\d.]+$/.test(w) && w.length < 3 ? x === w : x.startsWith(w))) && (!ind || !p.a || p.a.c >= ind.c && p.a.v >= ind.v));
   if (!r.length) { const j = plain(q).replace(/[^A-Z0-9]/g, ''); if (j.length > 2) r = list.filter(p => p.j.includes(j)); }
   return r;
+}
+
+/* ---------- medidas alternativas (solo auto, SUV, pickup y carga ligera) ----------
+   Mismo rin, diámetro total con 3 % de diferencia como máximo, ancho con 8 % como máximo, y carga y velocidad
+   iguales o mayores que las de la medida buscada. Las de carga reforzada (LT o C) solo se comparan entre ellas.
+   p.a: {k medida, w ancho, d diámetro en mm, r rin, c índice de carga, v km/h, l reforzada} */
+const KMH = {L: 120, M: 130, N: 140, P: 150, Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300};
+const clave = t => nums(plain(t)).trim().replace(/\s+/g, ' ');
+const porMedida = new Map();
+for (const p of TODOS) {
+  if (p.m.c !== 'llantas' || !['auto', 'suv', 'carga'].includes(p.m.u)) continue;
+  const c = p.f['Índice de carga'] || '', v = /(\d+) km/.exec(p.f['Código de velocidad'] || ''); let x;
+  if (!c || !v) continue;
+  const a = {k: clave(p.t), c: parseInt(c), v: +v[1], l: /^\d+\//.test(c) || /LT/.test(p.f.Tipo || '') || p.f['Capas (PR)'] >= 8};
+  if ((x = /^(\d{3})\/(\d{2})Z?R(\d{2})$/.exec(p.t))) Object.assign(a, {w: +x[1], r: +x[3], d: x[3] * 25.4 + x[1] * x[2] / 50});
+  else if ((x = /^(\d{3})R(\d{2})$/.exec(p.t))) Object.assign(a, {w: +x[1], r: +x[2], d: x[2] * 25.4 + x[1] * 1.6}); /* 195R14: perfil 80 */
+  else if ((x = /^(\d{2}) x (\d+\.\d+)R(\d{2})$/.exec(p.t))) Object.assign(a, {w: x[2] * 25.4, r: +x[3], d: x[1] * 25.4, l: true}); /* 31 x 10.50R15 */
+  else continue;
+  p.a = a; porMedida.set(a.k, [...(porMedida.get(a.k) || []), p]);
+}
+/* sin la marca LT, una llanta con mucha más carga que la normal de su medida también es reforzada */
+for (const g of porMedida.values()) { const min = Math.min(...g.map(p => p.a.c)); for (const p of g) if (p.a.c >= min + 7) p.a.l = true; }
+function alternativas(q, list) {
+  const {med, ws, ind} = separar(q); if (med.length !== 1) return [];
+  const k = med[0].trim(), g = porMedida.get(k); if (!g) return [];
+  const {w, d, r} = g[0].a, usos = new Set(g.map(p => p.m.u)), pide = new Map();
+  for (const l of [false, true]) {
+    const h = g.filter(p => p.a.l === l && (!ind || p.a.c >= ind.c && p.a.v >= ind.v));
+    if (h.length) pide.set(l, ind || {c: Math.min(...h.map(p => p.a.c)), v: Math.min(...h.map(p => p.a.v))});
+  }
+  const dif = p => Math.abs(p.a.d - d);
+  return list.filter(p => p.a && p.a.k !== k && p.a.r === r && usos.has(p.m.u) && pide.has(p.a.l) && p.a.c >= pide.get(p.a.l).c && p.a.v >= pide.get(p.a.l).v
+    && dif(p) <= d * .03 && Math.abs(p.a.w - w) <= w * .08 && !/run ?flat/i.test(p.m.n) && ws.every(x => p.w.some(y => y.startsWith(x))))
+    .map(p => ({p, d: Math.round(p.a.d - d)})).sort((x, y) => dif(x.p) - dif(y.p) || Math.abs(x.p.a.w - w) - Math.abs(y.p.a.w - w) || x.p.a.w - y.p.a.w);
 }
 
 /* ---------- estado: vive en la dirección, para poder compartirla ---------- */
@@ -73,7 +111,7 @@ const pasa = (p, no) => (no === 'cat' || !st.cat || p.m.c === st.cat) && (no ===
 const foto = m => m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : `<span class="sin">${CATS[m.c].i}${m.b && CON_LOGO.includes(m.b) ? AD.logo(m.b) : m.b ? `<b>${MARCAS[m.b]}</b>` : ''}</span>`;
 const CLAVE = {llantas: ['Índice de carga', 'Capas (PR)', 'Posición', 'Posición y uso', 'Terreno', 'Compuesto', 'Costado'], lubricantes: ['Base', 'API', 'Tipo'], baterias: ['Arranque en frío', 'Capacidad', 'Polaridad'], neumaticos: ['Válvula'], motopartes: ['Huecos', 'Sello'], filtros: ['Aplicación', 'Otras referencias', 'Formato'], escobillas: ['Referencia', 'Posición'], mangueras: ['Tipo de manguera', 'Presión máxima', 'Conexión', 'Norma'], fajas: ['Largo aproximado', 'Largo interior nominal', 'Canales']};
 const corto = p => (CLAVE[p.m.c] || []).filter(k => p.f[k]).slice(0, 2).map(k => k === 'Capas (PR)' ? p.f[k] + ' capas' : k === 'Índice de carga' ? 'Carga ' + p.f[k].split(' (')[0] + (p.f['Código de velocidad'] || '').charAt(0) : k === 'API' ? 'API ' + p.f[k] : k === 'Huecos' ? p.f[k] + ' huecos' : k === 'Válvula' ? 'Válvula ' + p.f[k] : k === 'Tipo de manguera' ? 'Para manguera ' + p.f[k] : k === 'Canales' ? p.f[k] + ' canales' : /^Largo/.test(k) ? 'Largo ' + p.f[k].split(' (')[0] : p.f[k]).join(' · ');
-const tarjeta = p => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span></article>`;
+const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}</article>`;
 const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
 
 /* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
@@ -103,8 +141,25 @@ function lista() {
   if (!st.q && !st.uso && !st.marca && !st.x) hallados = variados(hallados);
   $('count').textContent = (hallados.length === 1 ? '1 producto' : hallados.length + ' productos') + (st.q.trim() ? ` para “${st.q.trim()}”` : '') + ' en ' + n;
   $('clear').hidden = !(st.q || st.cat || st.uso || st.marca || st.x); $('clear').textContent = st.q ? 'Quitar búsqueda y filtros' : 'Quitar filtros';
-  $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(tarjeta).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a></div></div>`;
+  $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(p => tarjeta(p)).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a></div></div>`;
   $('more').hidden = hallados.length <= ver;
+  otrasMedidas(n);
+}
+/* bloque aparte, debajo de las medidas exactas */
+let verAlt = 8;
+function otrasMedidas(n) {
+  let alt = st.q.trim() ? alternativas(st.q, delPais()).filter(x => pasa(x.p)) : [];
+  /* de tres en tres por medida, para que se vean todas las medidas y no solo la primera */
+  const van = {}; alt = alt.map(x => [Math.floor((van[x.p.t] = (van[x.p.t] ?? -1) + 1) / 3), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  $('alt').hidden = $('irAlt').hidden = !alt.length; if (!alt.length) { $('alt').innerHTML = ''; return; }
+  const ms = Object.keys(van);
+  $('irAlt').textContent = ms.length === 1 ? 'Ver 1 medida alternativa' : `Ver ${ms.length} medidas alternativas`;
+  $('irAlt').hidden = !hallados.length;
+  $('alt').innerHTML = `<h2>Otras medidas que le pueden servir</h2>
+    <p>Son distintas de la que buscó, pero tienen el mismo rin y casi el mismo tamaño. Antes de comprar, un asesor debe confirmar que le sirven a su vehículo.</p>
+    <div class="chips">${ms.map(t => `<button type="button" data-med="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <div class="pgr">${alt.slice(0, verAlt).map(({p, d}) => tarjeta(p, d ? `${Math.abs(d)} mm más ${d > 0 ? 'alta' : 'baja'}` : 'Misma altura')).join('')}</div>
+    <div class="acts">${alt.length > verAlt ? '<button class="btn ghost" type="button" id="masAlt">Ver más alternativas</button>' : ''}<a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco llantas ${st.q.trim()} (${n}). ¿Qué medidas alternativas le sirven a mi vehículo?`))}">${WA}Consultar con un asesor</a></div>`;
 }
 
 /* ---------- ficha técnica ---------- */
@@ -154,7 +209,7 @@ function pintar() {
 /* cambia el estado, lo guarda en la dirección y vuelve a dibujar */
 let scroll = 0, dentro = false;
 function ir(o, nueva) {
-  Object.assign(st, o); if (!('p' in o)) ver = PASO;
+  Object.assign(st, o); if (!('p' in o)) { ver = PASO; verAlt = 8; }
   history[nueva ? 'pushState' : 'replaceState'](null, '', dir(st)); pintar();
 }
 const abrir = id => { if (!st.p) scroll = scrollY; dentro = true; ir({p: id}, true); scrollTo({top: 0, behavior: 'instant'}); };
@@ -168,6 +223,11 @@ for (const [el, k] of [['fCat', 'cat'], ['fUse', 'uso']]) $(el).addEventListener
 });
 $('fSel').addEventListener('change', e => { const k = e.target.dataset.s; ir({[k]: e.target.value}); $('fSel').querySelector(`[data-s="${k}"]`)?.focus({preventScroll: true}); });
 $('clear').addEventListener('click', () => ir({q: '', cat: '', uso: '', marca: '', x: ''}));
+$('irAlt').addEventListener('click', () => $('alt').scrollIntoView({block: 'start'}));
+$('alt').addEventListener('click', e => {
+  const b = e.target.closest('[data-med]'); if (b) { ir({q: b.dataset.med, x: '', marca: '', uso: ''}); $('count').scrollIntoView({block: 'center'}); return; }
+  if (e.target.closest('#masAlt')) { const d = verAlt; verAlt += 16; lista(); $('alt').querySelectorAll('.pc a')[d]?.focus({preventScroll: true}); }
+});
 $('more').addEventListener('click', () => { const d = ver; ver += PASO; lista(); $('list').querySelectorAll('.pc a')[d]?.focus({preventScroll: true}); });
 document.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
