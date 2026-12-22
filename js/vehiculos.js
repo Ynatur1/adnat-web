@@ -3,7 +3,7 @@
 const {$, esc, C, WA} = AD;
 const {k: DATO, m: MODELOS, p: TODOS} = PRODUCTOS;
 const PAIS = {cr: 'c', ni: 'n', gt: 'g', pa: 'p'};
-const VERSION = {cr: 'Versión de agencia en Costa Rica', us: 'Versión de Estados Unidos', mx: 'Versión de México', cam: 'Versión de Centroamérica', co: 'Versión de Colombia', pe: 'Versión de Perú', ot: 'Versiones de otros países'};
+const VERSION = {cr: 'Versión de agencia en Costa Rica', ad: 'Versión vendida en Costa Rica', us: 'Versión de Estados Unidos', mx: 'Versión de México', cam: 'Versión de Centroamérica', co: 'Versión de Colombia', pe: 'Versión de Perú', ot: 'Versiones de otros países'};
 const nombre = m => (m.b && !m.n.toUpperCase().includes(MARCAS[m.b].toUpperCase()) ? MARCAS[m.b] + ' ' : '') + m.n;
 const dato = (p, k) => (p.e.find(e => DATO[e[0]] === k) || [])[1] || '';
 const mod = p => MODELOS[p.m];
@@ -50,12 +50,15 @@ function resultado() {
   const pais = C[AD.cty], auto = [st.m, st.n, st.a].filter(Boolean).join(' '), vs = st.a ? deModelo().filter(v => v.a[0] <= +st.a && +st.a <= v.a[1]) : [];
   $('vP').textContent = pais;
   document.title = (vs.length ? `Llantas para ${auto}` : 'Llantas para su vehículo') + ' · AD NAT';
-  const otro = `<div class="vnone"><h3>¿No encuentra su vehículo?</h3><p>Solo publicamos medidas confirmadas en documentos del fabricante, y la lista sigue creciendo. Escríbanos la marca, el modelo y el año, y un asesor le ayuda.</p><div class="acts">${boton('Preguntar por mi vehículo', `Hola AD NAT, necesito llantas o batería para mi vehículo (${pais}). Marca, modelo y año: `)}</div></div>`;
+  const otro = `<div class="vnone"><h3>¿No encuentra su vehículo?</h3><p>Solo publicamos medidas confirmadas en documentos del fabricante o en vehículos vendidos en Costa Rica, y la lista sigue creciendo. Escríbanos la marca, el modelo y el año, y un asesor le ayuda.</p><div class="acts">${boton('Preguntar por mi vehículo', `Hola AD NAT, necesito llantas o batería para mi vehículo (${pais}). Marca, modelo y año: `)}</div></div>`;
   const lee = n => `<div class="vlee">${COSTADO}<div><h3>Antes de comprar, revise su llanta</h3><p>${n > 1 ? 'Este vehículo salió con varias medidas según la versión. ' : ''}La medida está impresa en el costado, como 205/55R16. Si la suya es distinta, puede que otro dueño haya cambiado los rines o que su versión sea de otro mercado.</p></div></div>`;
   if (!vs.length) { $('vR').innerHTML = lee(1) + otro; return; }
+  /* las versiones de Costa Rica van primero en los datos; de los otros mercados solo se muestran las medidas que falten */
+  const vistas = new Set(), ver = vs.map(v => v.o === 'ad' ? {f: 'Registro de AD NAT de vehículos vendidos en Costa Rica', x: v.r ? 'Es la medida que tenemos registrada en años cercanos, antes y después de este. Otras versiones pueden llevar otra.' : '', ...v} : v).map(v => { const l = v.l.filter(x => !vistas.has(x[0])); l.forEach(x => vistas.add(x[0])); return {...v, l}; }).filter(v => v.l.length || v.b);
+  const ejes = vs.some(v => v.l.some(x => /adelante|atrás/i.test(x[1])));
   const n = uniq(vs.flatMap(v => v.l.map(x => x[0]))).length;
-  $('vR').innerHTML = `<h2 class="vh2">${esc(auto)}</h2><p class="vin">${n === 1 ? 'Medida original de fábrica' : `${n} medidas originales de fábrica, según la versión`}, con lo que vendemos en ${pais}.</p>` + lee(n)
-    + vs.map(v => `<section><h3 class="ver">${VERSION[v.o]}</h3>${v.x ? `<p class="vin">${esc(v.x)}</p>` : ''}${v.l.map(([t, q]) => medida(t, q, auto)).join('')}${bateria(v)}<p class="vfte">Fuente: ${esc(v.f)}.</p></section>`).join('')
+  $('vR').innerHTML = `<h2 class="vh2">${esc(auto)}</h2><p class="vin">${n === 1 ? 'Medida original de fábrica' : `${n} medidas originales de fábrica, según la versión${ejes ? ' o si van adelante o atrás' : ''}`}, con lo que vendemos en ${pais}.</p>` + lee(n)
+    + ver.map(v => `<section><h3 class="ver">${VERSION[v.o]}</h3>${v.x ? `<p class="vin">${esc(v.x)}</p>` : ''}${v.l.map(([t, q]) => medida(t, q, auto)).join('')}${bateria(v)}<p class="vfte">Fuente: ${esc(v.f)}.</p></section>`).join('')
     + `<div class="vnone"><h3>Confirme con un asesor</h3><p>Envíenos su vehículo y una foto del costado de la llanta, y le confirmamos la medida antes de comprar.</p><div class="acts">${boton('Confirmar por WhatsApp', `Hola AD NAT, busco llantas para mi ${auto} (${pais}). Medida original: ${uniq(vs.flatMap(v => v.l.map(x => x[0]))).join(' o ')}. ¿Me la confirman?`)}</div></div>`;
 }
 const pintar = () => { selectores(); resultado(); };
