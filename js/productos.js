@@ -120,7 +120,9 @@ const paraLista = p => {
 };
 const rotulo = i => { const n = COT.tiene(i); return n ? `En su lista (${n})` : 'Agregar a la lista'; };
 const agrega = p => p.p.includes(PAIS[AD.cty]) ? `<button type="button" class="add${COT.tiene(p.i) ? ' si' : ''}" data-add="${p.i}" aria-label="${esc(rotulo(p.i) + ': ' + nombre(p.m) + (p.t ? ' ' + p.t : ''))}">${rotulo(p.i)}</button>` : '';
-const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : esc(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}${agrega(p)}</article>`;
+// la referencia de un filtro (ML-3614) no se parte en dos renglones
+const entera = t => esc(t).replace(/\bM[A-Z]-[\dA-Z]+/g, '<span class="nb">$&</span>');
+const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : entera(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}${agrega(p)}</article>`;
 const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
 
 /* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
@@ -185,12 +187,12 @@ function otrasMedidas(n) {
 }
 
 /* ---------- ficha técnica ---------- */
-const DESTACA = {llantas: ['Índice de carga', 'Código de velocidad', 'Capas (PR)', 'Diámetro total aproximado', 'Rin'], lubricantes: ['Viscosidad', 'Grado', 'Tipo', 'API', 'ACEA', 'JASO', 'Base'], baterias: ['Arranque en frío', 'Capacidad', 'Reserva de capacidad', 'Voltaje'], motopartes: ['Dientes', 'Huecos', 'Piñón trasero', 'Piñón delantero', 'Paso', 'Eslabones'], neumaticos: ['Medida', 'Válvula'], filtros: ['Tipo', 'Referencia', 'Aplicación'], escobillas: ['Largo', 'Posición', 'Referencia'], mangueras: ['Norma', 'Presión máxima', 'Tipo de manguera', 'Forma', 'Material', 'Conexión'], fajas: ['Canales', 'Sección', 'Largo aproximado', 'Largo interior nominal']};
+const DESTACA = {llantas: ['Índice de carga', 'Código de velocidad', 'Capas (PR)', 'Diámetro total aproximado', 'Rin'], lubricantes: ['Viscosidad', 'Grado', 'Tipo', 'API', 'ACEA', 'JASO', 'Base'], baterias: ['Arranque en frío', 'Capacidad', 'Reserva de capacidad', 'Voltaje'], motopartes: ['Dientes', 'Huecos', 'Piñón trasero', 'Piñón delantero', 'Paso', 'Eslabones'], neumaticos: ['Medida', 'Válvula'], filtros: ['Tipo', 'Referencia', 'Aplicación', 'Rosca'], escobillas: ['Largo', 'Posición', 'Referencia'], mangueras: ['Norma', 'Presión máxima', 'Tipo de manguera', 'Forma', 'Material', 'Conexión'], fajas: ['Canales', 'Sección', 'Largo aproximado', 'Largo interior nominal']};
 const partir = v => { const i = v.indexOf(' ('); return i > 0 ? [v.slice(0, i), v.slice(i + 2, -1)] : [v, '']; };
 function ficha(p) {
   const m = p.m, n = nombre(m), aqui = p.p.includes(PAIS[AD.cty]), pais = C[AD.cty], tit = n + (p.t ? ' ' + p.t : '');
   const tiles = (DESTACA[m.c] || []).filter(k => p.f[k] && !(k === 'Medida' && p.t)).slice(0, 3);
-  const filas = p.e.filter(([k]) => !(DATO[k] === 'Medida' && p.t));
+  const filas = p.e.filter(([k]) => !(DATO[k] === 'Medida' && p.t) && DATO[k] !== 'Vehículos');
   const otras = TODOS.filter(x => x.m === m && x !== p && x.p.includes(PAIS[AD.cty]));
   const cerca = otras.length > 60 ? otras.slice(Math.max(0, Math.min(otras.findIndex(x => TODOS.indexOf(x) > TODOS.indexOf(p)) - 20, otras.length - 40)), otras.length).slice(0, 40) : otras;
   const rep = new Set(otras.map(x => x.t).concat(p.t).filter((t, i, a) => a.indexOf(t) !== i));
@@ -205,7 +207,7 @@ function ficha(p) {
       <figure class="ff${m.g ? '' : ' vac'}">${foto(m).replace(' loading="lazy"', '')}${m.r ? `<figcaption>${m.r === 1 ? 'Imagen de referencia de la línea.' : esc(m.r)}</figcaption>` : ''}</figure>
       <div class="fi">
         <div class="fb">${m.b && CON_LOGO.includes(m.b) && m.g ? AD.logo(m.b) : `<b>${m.b ? MARCAS[m.b] : CATS[m.c].n}</b>`}<span>${[m.b ? CATS[m.c].n : '', USOS[m.u]].filter(Boolean).join(' · ')}</span></div>
-        <h1>${esc(m.n)}</h1>${p.t ? `<p class="med">${esc(p.t)}</p>` : ''}
+        <h1>${entera(m.n)}</h1>${p.t ? `<p class="med">${esc(p.t)}</p>` : ''}
         <p class="fd">${esc(m.d)}</p>
         ${tiles.length ? `<dl class="ft">${tiles.map(k => { const [a, b] = partir(p.f[k]); return `<div><dt>${k}</dt><dd>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd></div>`; }).join('')}</dl>` : ''}
         ${aqui && pres.length > 1 ? `<fieldset class="elige"><legend>Presentaciones</legend>${pres.map(v => `<label><input type="radio" name="pres" value="${esc(v)}">${esc(v)}</label>`).join('')}</fieldset>` : pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
@@ -216,6 +218,7 @@ function ficha(p) {
     </div>
     <div class="fg2">
       ${filas.length ? `<section><h2>Especificaciones</h2><table>${filas.map(([k, v]) => `<tr><th scope="row">${DATO[k]}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>` : ''}
+      ${p.f['Vehículos'] ? `<section><h2>Vehículos</h2><dl class="veh">${p.f['Vehículos'].split('; ').map(x => { const [a, b] = x.split(': '); return `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`; }).join('')}</dl></section>` : ''}
       ${m.f ? `<section><h2>Características</h2><ul class="car">${m.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
     </div>
     <footer class="fp"><span>Consulte disponibilidad y precio en ${pais}. ${aqui ? 'WhatsApp ' + AD.fmt(AD.num(AD.cty)) + ' · ' : ''}${CONFIG.email}</span><span>Confirme la medida o el grado con el manual de su vehículo.</span></footer>

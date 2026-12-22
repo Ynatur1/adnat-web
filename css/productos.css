@@ -63,6 +63,8 @@
 .fg2:empty{display:none}
 .fg2>section:only-child{grid-column:1/-1}
 @media(min-width:861px){.fg2>section:only-child tbody{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(22px,4vw,56px)}.fg2>section:only-child tr{display:grid;grid-template-columns:44% 1fr}.fg2>section:only-child th{width:auto}}
+.nb{white-space:nowrap}
+.veh{margin:0;font-size:15.5px}.veh div{padding:10px 0;border-top:1px solid var(--line)}.veh dt{font-weight:700}.veh dd{margin:3px 0 0;color:var(--steel);line-height:1.5}
 .fx table{width:100%;border-collapse:collapse;font-size:15.5px}
 .fx th,.fx td{text-align:left;padding:11px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
 .fx th{font-weight:600;color:var(--steel);width:44%;padding-right:16px}
