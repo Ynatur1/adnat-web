@@ -213,7 +213,7 @@ for (const f of fs.readdirSync(RAIZ).filter(f => f.endsWith('.html'))) {
   const a = leer(f), b = a.replace(/https:\/\/(?:ynatur1\.github\.io\/adnat-web|adnat\.fanast\.com)\//g, SITIO);
   if (a !== b) { fs.writeFileSync(path.join(RAIZ, f), b); cambios++; }
 }
-const urls = ['', 'productos.html', 'llantas/', 'marcas/', 'nosotros.html', 'asesoria.html', ...marcas.map(x => x.url), ...medidas.map(x => x.url).sort(alfa)];
+const urls = ['', 'productos.html', 'vehiculos.html', 'llantas/', 'marcas/', 'nosotros.html', 'asesoria.html', ...marcas.map(x => x.url), ...medidas.map(x => x.url).sort(alfa)];
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITIO + u}</loc><lastmod>${fechas[u] || hoy}</lastmod></url>`).join('\n')}
