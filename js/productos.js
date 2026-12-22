@@ -64,7 +64,7 @@ function buscar(q, list) {
 }
 
 /* ---------- medidas alternativas (solo auto, SUV, pickup y carga ligera) ----------
-   Mismo rin, diámetro total con 3 % de diferencia como máximo, ancho con 8 % como máximo, y carga y velocidad
+   Mismo rin, diámetro total con 2 % de diferencia como máximo, ancho con 8 % como máximo, y carga y velocidad
    iguales o mayores que las de la medida buscada. Las de carga reforzada (LT o C) solo se comparan entre ellas.
    p.a: {k medida, w ancho, d diámetro en mm, r rin, c índice de carga, v km/h, l reforzada} */
 const KMH = {L: 120, M: 130, N: 140, P: 150, Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300};
@@ -93,7 +93,7 @@ function alternativas(q, list) {
   }
   const dif = p => Math.abs(p.a.d - d);
   return list.filter(p => p.a && p.a.k !== k && p.a.r === r && usos.has(p.m.u) && pide.has(p.a.l) && p.a.c >= pide.get(p.a.l).c && p.a.v >= pide.get(p.a.l).v
-    && dif(p) <= d * .03 && Math.abs(p.a.w - w) <= w * .08 && !/run ?flat/i.test(p.m.n) && ws.every(x => p.w.some(y => y.startsWith(x))))
+    && dif(p) <= d * .02 && Math.abs(p.a.w - w) <= w * .08 && !/run ?flat/i.test(p.m.n) && ws.every(x => p.w.some(y => y.startsWith(x))))
     .map(p => ({p, d: Math.round(p.a.d - d)})).sort((x, y) => dif(x.p) - dif(y.p) || Math.abs(x.p.a.w - w) - Math.abs(y.p.a.w - w) || x.p.a.w - y.p.a.w);
 }
 
