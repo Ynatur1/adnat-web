@@ -1,0 +1,59 @@
+/* AD NAT · buscador, filtros y bloque de búsqueda del inicio */
+[aria-current=page]{color:var(--red)}
+button{font-family:inherit}
+
+/* encabezado: fondo negro y AD NAT vertical, como las portadillas del libro de marca */
+.chero{position:relative;overflow:hidden;background:var(--black);color:#fff}
+.chero .in{position:relative;padding-block:clamp(40px,6vw,80px)}
+.chero h1{font-size:clamp(38px,6vw,76px)}
+.chero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:14px 0 26px}
+.wm{position:absolute;right:clamp(-60px,1vw,40px);top:50%;display:flex;gap:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-weight:900;font-style:italic;font-size:clamp(120px,15vw,210px);line-height:.86;color:#fff;opacity:.13;pointer-events:none;user-select:none;white-space:nowrap;flex-direction:column}
+.wm span:nth-child(2){transform:translateY(14%)}
+@media(max-width:800px){.wm{right:-70px;opacity:.09}}
+.find{display:flex;gap:8px;max-width:680px;background:#fff;border-radius:999px;padding:7px}
+.find:focus-within{box-shadow:0 0 0 4px var(--red)}
+.find input{flex:1;border:0;background:none;color:var(--black);padding:0 8px 0 20px;font-size:18px;font-weight:700;min-height:50px;outline:none;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--steel);font-weight:500}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.try button,.try a{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid #6b5f5f;background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.try button:hover,.try a:hover{border-color:#fff}
+
+/* filtros */
+.lib{padding-block:clamp(24px,3.5vw,44px) clamp(56px,8vw,112px)}
+.filters{display:grid;gap:14px}
+.seg3{display:inline-flex;justify-self:start;border:2px solid var(--black);border-radius:999px;padding:3px}
+.seg3 button{border:0;background:none;min-height:42px;padding:0 20px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer}
+.seg3 button[aria-pressed=true]{background:var(--black);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chips button:hover,.blg button:hover{border-color:var(--black)}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.blg{display:flex;flex-wrap:wrap;gap:8px}
+.blg button{height:56px;width:112px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.blg img{max-height:30px;width:auto;object-fit:contain}
+.blg button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+@media(max-width:760px){.chips,.blg{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.chips>*,.blg>*{flex:none}.blg button{width:96px;height:52px}}
+.bar{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin:30px 0 18px}
+.bar h2{font-size:clamp(19px,2vw,24px);font-weight:800;text-transform:none}
+.lnk{border:0;background:none;padding:8px 0;color:var(--red);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* botones de medidas y aviso sin resultados */
+.pgs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--steel)}
+.pgs a,.pgs button{min-width:44px;min-height:44px;padding:0 13px;border-radius:12px;background:var(--fog);color:var(--black);font-weight:800;font-size:15px;display:inline-grid;place-items:center;text-decoration:none;border:0;cursor:pointer}
+.pgs a:hover{background:var(--red);color:#fff}
+.pgs button{background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.none{background:var(--fog);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.none h3{text-transform:none;font-size:22px;margin-bottom:8px}
+
+/* bloque de búsqueda en el inicio */
+.hcat{position:relative;overflow:hidden;background:var(--black);color:#fff}
+.hcat .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hcat p{margin:16px 0 26px;font-size:clamp(16px,1.5vw,19px);max-width:48ch}
+.hcat .btn{margin-top:28px}
+.hcat .find .btn{margin:0}
+@media(max-width:900px){.hcat .in{grid-template-columns:1fr}.fan5{max-width:460px;width:100%;margin:auto}}
+.fan5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.fan5>*{grid-column:span 2;aspect-ratio:1;background:#fff;border-radius:18px;padding:14px;position:relative;transition:transform .2s}
+.fan5>:nth-child(-n+2){grid-column:span 3;aspect-ratio:4/3}
+.fan5 a:hover,.fan5 a:focus-visible{transform:translateY(-4px)}
+.fan5 img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}

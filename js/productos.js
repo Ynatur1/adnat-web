@@ -84,13 +84,18 @@ function filtros(base) {
   $('fSel').innerHTML = h;
 }
 const EJEMPLOS = {ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
+const LINEAS = [['auto', 'Llantas de automóvil, SUV y camión'], ['moto', 'Llantas de motocicleta'], ['agro', 'Llantas agrícolas e industriales'], ['lubricantes', 'Lubricantes'], ['baterias', 'Baterías'], ['filtros', 'Filtros'], ['escobillas', 'Escobillas']];
 function lista() {
-  const n = C[AD.cty]; $('find').toggleAttribute('data-cat', !hay());
+  const n = C[AD.cty];
   if (!hay()) {
-    $('cP').textContent = `En ${n} puede buscar por ahora en los catálogos de cada marca.`;
+    /* país sin inventario en línea: sus marcas y cotización por WhatsApp */
+    const q = st.q.trim(), pide = x => esc(AD.wa(`Hola AD NAT, quisiera cotizar ${x} (${n}).`));
+    $('cP').textContent = `Escriba lo que busca y nuestro equipo de ${n} le confirma qué tenemos.`;
     $('try').innerHTML = $('fCat').innerHTML = $('fUse').innerHTML = $('fSel').innerHTML = ''; $('filters').hidden = $('clear').hidden = $('more').hidden = true;
-    $('count').textContent = 'Productos en ' + n;
-    $('list').innerHTML = `<div class="none"><h3>Estamos preparando las fichas de ${n}</h3><p>Mientras tanto, busque su medida o producto en los catálogos o escríbanos y le confirmamos qué tenemos.</p><div class="acts"><a class="btn red" href="catalogos.html">Ver catálogos</a><a class="btn ghost" target="_blank" rel="noopener" href="${AD.wa('Hola AD NAT, quisiera consultar por un producto (' + n + ').')}">${WA}Preguntar por WhatsApp</a></div></div>`;
+    $('count').textContent = q ? 'Cotice en ' + n : 'Marcas que tenemos en ' + n;
+    $('list').innerHTML = (q ? `<div class="none pide"><h3>¿Busca “${esc(q)}” en ${n}?</h3><p>Le confirmamos disponibilidad y precio por WhatsApp.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${pide(q)}">${WA}Cotizar ${esc(q)}</a></div></div>` : '')
+      + LINEAS.filter(([k]) => AD.marcas(k).length).map(([k, t]) => `<section class="lin"><h3>${t}</h3><div class="ls">${AD.marcas(k).map(b => `<a target="_blank" rel="noopener" title="Cotizar ${MARCAS[b]}" href="${pide(t.toLowerCase() + ' ' + MARCAS[b])}">${AD.logo(b)}</a>`).join('')}</div></section>`).join('')
+      + (q ? '' : `<div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa('Hola AD NAT, quisiera una cotización (' + n + ').'))}">${WA}Cotizar por WhatsApp</a></div>`);
     return;
   }
   $('filters').hidden = false;
@@ -102,7 +107,7 @@ function lista() {
   if (!st.q && !st.uso && !st.marca && !st.x) hallados = variados(hallados);
   $('count').textContent = (hallados.length === 1 ? '1 producto' : hallados.length + ' productos') + (st.q.trim() ? ` para “${st.q.trim()}”` : '') + ' en ' + n;
   $('clear').hidden = !(st.q || st.cat || st.uso || st.marca || st.x); $('clear').textContent = st.q ? 'Quitar búsqueda y filtros' : 'Quitar filtros';
-  $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(tarjeta).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a><a class="btn ghost" href="catalogos.html${st.q.trim() ? '?q=' + encodeURIComponent(st.q.trim()) : ''}">Buscar en los catálogos</a></div></div>`;
+  $('list').innerHTML = hallados.length ? `<div class="pgr">${hallados.slice(0, ver).map(tarjeta).join('')}</div>` : `<div class="none"><h3>No encontramos ese producto en ${n}</h3><p>Pruebe solo con la medida o el modelo, o escríbanos y lo revisamos.</p><div class="acts"><a class="btn red" target="_blank" rel="noopener" href="${esc(AD.wa(`Hola AD NAT, busco ${st.q.trim() || 'un producto'} (${n}).`))}">${WA}Preguntar por WhatsApp</a></div></div>`;
   $('more').hidden = hallados.length <= ver;
 }
 
@@ -117,14 +122,13 @@ function ficha(p) {
   const rep = new Set(otras.map(x => x.t).concat(p.t).filter((t, i, a) => a.indexOf(t) !== i));
   const otra = x => { const d = rep.has(x.t) ? x.e.filter(([k, v]) => p.f[DATO[k]] !== v && DATO[k] !== 'Medida').map(e => partir(e[1])[0])[0] : ''; return `<a href="${esc(dir({p: x.i}))}" data-p="${x.i}">${esc(x.t)}${d ? ` <small>${esc(d)}</small>` : ''}</a>`; };
   const pres = (p.v || []).filter(v => !aqui || v[1].includes(PAIS[AD.cty])).map(v => v[0]);
-  const cat = m.k && catsHere().find(c => c.id === m.k[0]);
   const otroPais = Object.keys(PAIS).find(c => p.p.includes(PAIS[c]));
   $('ficha').innerHTML = `<article class="fx"><div class="in">
   <a class="lnk vol" href="${esc(dir({...st, p: ''}))}" id="volver">Volver a productos</a>
   <div class="hoja">
     <header class="fh"><img src="img/logo-adnat.svg" alt="AD NAT" width="118" height="32"><span>Ficha técnica</span></header>
     <div class="fg">
-      <figure class="ff${m.g ? '' : ' vac'}">${foto(m).replace(' loading="lazy"', '')}${m.r ? '<figcaption>Imagen de referencia de la línea.</figcaption>' : ''}</figure>
+      <figure class="ff${m.g ? '' : ' vac'}">${foto(m).replace(' loading="lazy"', '')}${m.r ? `<figcaption>${m.r === 1 ? 'Imagen de referencia de la línea.' : esc(m.r)}</figcaption>` : ''}</figure>
       <div class="fi">
         <div class="fb">${m.b && CON_LOGO.includes(m.b) && m.g ? AD.logo(m.b) : `<b>${m.b ? MARCAS[m.b] : CATS[m.c].n}</b>`}<span>${[m.b ? CATS[m.c].n : '', USOS[m.u]].filter(Boolean).join(' · ')}</span></div>
         <h1>${esc(m.n)}</h1>${p.t ? `<p class="med">${esc(p.t)}</p>` : ''}
@@ -141,7 +145,6 @@ function ficha(p) {
     </div>
     <footer class="fp"><span>Consulte disponibilidad y precio en ${pais}. ${aqui ? 'WhatsApp ' + AD.fmt(AD.num(AD.cty)) + ' · ' : ''}${CONFIG.email}</span><span>Confirme la medida o el grado con el manual de su vehículo.</span></footer>
   </div>
-  ${cat ? `<p class="fc"><a class="lnk" href="catalogos.html?c=${m.k[0]}&p=${m.k[1]}">Ver en el catálogo de ${MARCAS[m.b]}, página ${m.k[1]}</a></p>` : ''}
   ${otras.length ? `<section class="ot"><h2>Otras medidas de ${esc(m.n)} en ${pais}</h2><div class="pgs">${otras.map(otra).join('')}</div></section>` : ''}
   </div></article>`;
   document.title = tit + ' · Ficha técnica · AD NAT';
@@ -158,8 +161,8 @@ function ir(o, nueva) {
   history[nueva ? 'pushState' : 'replaceState'](null, '', dir(st)); pintar();
 }
 const abrir = id => { if (!st.p) scroll = scrollY; dentro = true; ir({p: id}, true); scrollTo({top: 0, behavior: 'instant'}); };
-$('find').addEventListener('submit', e => { if (!hay()) return; e.preventDefault(); clearTimeout(t); ir({q: $('q').value}); $('q').blur(); $('count').scrollIntoView({block: 'center'}); });
-let t; $('q').addEventListener('input', () => { if (!hay()) return; clearTimeout(t); t = setTimeout(() => ir({q: $('q').value}), 180); });
+$('find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); ir({q: $('q').value}); $('q').blur(); $('count').scrollIntoView({block: 'center'}); });
+let t; $('q').addEventListener('input', () => { if (!hay() && !st.q) return; clearTimeout(t); t = setTimeout(() => ir({q: $('q').value}), 180); });
 $('try').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir({q: b.textContent, cat: '', uso: '', marca: '', x: ''}); });
 for (const [el, k] of [['fCat', 'cat'], ['fUse', 'uso']]) $(el).addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
