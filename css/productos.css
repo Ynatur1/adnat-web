@@ -94,11 +94,3 @@
 
 /* con una búsqueda o categoría activa, el encabezado se achica para dejar los resultados a la vista */
 @media screen{.conf .chero .in{padding-block:clamp(22px,2.4vw,32px)}.conf .chero h1{font-size:clamp(26px,3vw,38px)}.conf .chero p,.conf .try{display:none}.conf .find{margin-top:14px}}
-
-/* países sin productos en línea: marcas por línea */
-.lin{margin-bottom:30px}
-.lin h3{text-transform:none;font-size:17px}
-.lin .ls{margin-top:12px}
-.pide{margin-bottom:34px}
-.lin a{text-decoration:none}
-@media(max-width:760px){.lin .ls{display:flex;flex-wrap:wrap;margin-inline:0;padding-inline:0}.lin .ls>*{width:112px}}
