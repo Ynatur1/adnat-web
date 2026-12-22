@@ -12,7 +12,7 @@ const AD = (() => {
   const fmt = n => n ? '+' + n.slice(0, 3) + ' ' + n.slice(3, 7) + '-' + n.slice(7) : '';
   const wa = (msg, c = cty) => 'https://wa.me/' + num(c) + '?text=' + encodeURIComponent(msg);
   // marcas del país elegido (js/config.js): de una o varias líneas, o todas
-  const marcas = (...seg) => { const m = MARCAS_PAIS[cty]; return [...new Set((seg.length ? seg : Object.keys(m)).flatMap(s => m[s] || []))]; };
+  const marcas = (...seg) => { const m = MARCAS_PAIS[cty]; return [...new Set((seg.length ? seg : Object.keys(m)).flatMap(s => m[s] || []))].filter(b => seg.length || !SOLO_EN_SECCION.includes(b)); };
   const logo = b => !CON_LOGO.includes(b) ? `<span class="nom">${MARCAS[b]}</span>` : `<img src="img/b-${b}.webp" alt="${MARCAS[b]}" loading="lazy">`;
   const paint = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg + ' (' + C[cty] + ')'));
   $('country').innerHTML = Object.entries(C).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');

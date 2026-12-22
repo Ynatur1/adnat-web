@@ -30,7 +30,7 @@ const MARCAS_PAIS = {
     moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
     lubricantes: ["repsol", "mannol", "supers"], baterias: ["turman", "powermax", "fullpower"],
     filtros: ["millard"], escobillas: ["larsson"], partesmoto: ["crevon"],
-    mangueras: ["falko", "jason", "turman"], fajas: ["jason", "dunlop"],
+    mangueras: ["falko", "jason", "turman"], fajas: ["goodyear", "jason", "dunlop"],
     taller: ["cemb", "samoa", "peak"]
   },
   ni: {
@@ -49,6 +49,8 @@ const MARCAS_PAIS = {
     lubricantes: ["mannol"], baterias: ["turman"], filtros: [], escobillas: []
   }
 };
+// Marcas que salen en su sección del inicio, pero no en "Nuestras marcas" ni en el conteo de marcas.
+const SOLO_EN_SECCION = ["goodyear"];
 // Nombre de cada marca. Su logo es img/b-<clave>.webp
 const MARCAS = {
   dunlop: "Dunlop", falken: "Falken", roadx: "RoadX", aplus: "Aplus", maxxis: "Maxxis", chaoyang: "Chaoyang", bkt: "BKT", maxam: "Maxam",
