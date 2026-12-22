@@ -2,7 +2,6 @@
 {
 const {$, esc, C: COUNTRIES, WA, paint: paintWa} = AD;
 const DIVS = {llantas:'Llantas', lubricantes:'Lubricantes'};
-const logo = b => b === 'tiredepot' ? 'img/logo-tiredepot.webp' : `img/b-${b}.webp`;
 const byId = Object.fromEntries(CATALOGS.map(c => [c.id, c]));
 
 const wa = msg => AD.wa(msg + ' (' + COUNTRIES[AD.cty] + ')');
@@ -107,11 +106,12 @@ function url(extra = {}) {
 const pass = (c, skip) => (skip === 'div' || !st.div || c.div === st.div) && (skip === 'uso' || !st.uso || c.u.includes(st.uso)) && (skip === 'marca' || !st.marca || c.b === st.marca);
 
 function drawFilters() {
+  const all = catsHere();
   $('fDiv').innerHTML = [['', 'Todos'], ...Object.entries(DIVS)].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === st.div}">${n}</button>`).join('');
-  const uses = Object.keys(USES).filter(u => u === st.uso || CATALOGS.some(c => c.u.includes(u) && pass(c, 'uso')));
+  const uses = Object.keys(USES).filter(u => all.some(c => c.u.includes(u) && pass(c, 'uso')));
   $('fUse').innerHTML = uses.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === st.uso}">${USES[k]}</button>`).join('');
-  const brands = Object.keys(CAT_BRANDS).filter(b => b === st.marca || CATALOGS.some(c => c.b === b && pass(c, 'marca')));
-  $('fBrand').innerHTML = brands.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === st.marca}" title="${CAT_BRANDS[k]}"><img src="${logo(k)}" alt="${CAT_BRANDS[k]}"></button>`).join('');
+  const brands = Object.keys(CAT_BRANDS).filter(b => all.some(c => c.b === b && pass(c, 'marca')));
+  $('fBrand').innerHTML = brands.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === st.marca}" title="${CAT_BRANDS[k]}">${AD.logo(k)}</button>`).join('');
 }
 for (const [el, key] of [['fDiv', 'div'], ['fUse', 'uso'], ['fBrand', 'marca']]) $(el).addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -131,17 +131,17 @@ const row = ({c, pages}) => `<article class="rr"><a href="${open(c, pages[0])}" 
 
 let last = [];
 function draw() {
-  const list = CATALOGS.filter(c => pass(c));
+  const list = catsHere().filter(c => pass(c)), en = ' para ' + COUNTRIES[AD.cty];
   $('clear').hidden = !(st.q || st.div || st.uso || st.marca);
   $('clear').textContent = st.q ? 'Quitar búsqueda y filtros' : 'Quitar filtros';
   if (!st.q.trim()) {
-    $('count').textContent = list.length === 1 ? '1 catálogo' : list.length + ' catálogos';
-    $('list').innerHTML = list.length ? `<div class="cgr">${list.map(card).join('')}</div>` : '<div class="none"><h3>No hay catálogos con esos filtros</h3></div>';
+    $('count').textContent = list.length === 1 ? '1 catálogo' + en : list.length + ' catálogos' + en;
+    $('list').innerHTML = list.length ? `<div class="cgr">${list.map(card).join('')}</div>` : `<div class="none"><h3>No hay catálogos con esos filtros${en}</h3><p>Quite los filtros para ver todos los de su país.</p></div>`;
     return;
   }
   if (!index && loading) { $('count').textContent = 'Buscando…'; return; }
   last = search(st.q, list);
-  $('count').textContent = last.length ? `“${st.q.trim()}” está en ${last.length === 1 ? '1 catálogo' : last.length + ' catálogos'}` : `Sin resultados para “${st.q.trim()}”`;
+  $('count').textContent = last.length ? `“${st.q.trim()}” está en ${last.length === 1 ? '1 catálogo' : last.length + ' catálogos'}${en}` : `Sin resultados para “${st.q.trim()}” en ${COUNTRIES[AD.cty]}`;
   $('list').innerHTML = last.length ? `<div class="rs">${last.map(row).join('')}</div>`
     : `<div class="none"><h3>Puede que lo tengamos igual</h3><p>Pruebe con menos palabras o quite los filtros. También puede preguntarnos y le confirmamos.</p><a class="btn red wa-link" target="_blank" rel="noopener" data-msg="${esc('Hola AD NAT, busco: ' + st.q.trim())}">${WA}Preguntar por WhatsApp</a></div>`;
   paintWa();
@@ -253,5 +253,12 @@ let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() 
 
 function route() { const o = readUrl(); sync(false); if (o.c) show(o.c, o.p); else if (V.c) hide(); }
 addEventListener('popstate', route);
+/* al cambiar de país, quita los filtros que ahí no tienen catálogos */
+document.addEventListener('pais', () => {
+  const all = catsHere();
+  if (!all.some(c => c.b === st.marca)) st.marca = '';
+  if (!all.some(c => c.u.includes(st.uso) && pass(c, 'uso'))) st.uso = '';
+  sync();
+});
 route();
 }

@@ -7,7 +7,8 @@
       (ej. "50688887777"). Si un país queda vacío se usa el de Costa Rica;
       si todos están vacíos, WhatsApp se abre para que el cliente elija el chat.
    2. email / phone: correo y teléfono que se muestran en Contacto y en el pie.
-   3. Productos y marcas: listas DIVISIONS y BN en el <script> de abajo.
+   3. Marcas por país: MARCAS_PAIS en js/config.js. Productos: DIVISIONS en el
+      <script> de abajo.
       Catálogos: js/catalogos-data.js explica cómo agregar o reemplazar uno.
    4. Imágenes: carpeta img/. Para cambiar una foto, reemplace el archivo
       con el mismo nombre.
@@ -60,14 +61,14 @@
     <div>
       <span class="kick">Importación y distribución automotriz · Grupo Fanast</span>
       <h1 id="heroT">Soluciones automotrices integrales</h1>
-      <p>Llantas, lubricantes, baterías, filtros, partes de moto, equipo de taller y mangueras para clientes, distribuidores y flotas en <b id="heroCty">Costa Rica</b>, con asesoría técnica y respaldo comercial.</p>
+      <p>Llantas, lubricantes, baterías, <span id="heroF">filtros, </span>partes de moto, equipo de taller y mangueras para clientes, distribuidores y flotas en <b class="nPais">Costa Rica</b>, con asesoría técnica y respaldo comercial.</p>
       <div class="acts">
         <a class="btn wh wa-link" href="#contacto" target="_blank" rel="noopener" data-msg="Hola AD NAT, quisiera una cotización."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Cotizar por WhatsApp</a>
         <a class="btn ghost" href="catalogos.html">Ver catálogos</a>
       </div>
     </div>
     <div class="ph">
-      <img class="prods" src="img/hero-productos.webp" alt="Llantas BKT, lubricantes Repsol y Mannol, y batería Turman" width="1400" height="880" fetchpriority="high">
+      <img class="prods" id="heroI" src="img/hero-productos.webp" alt="Llantas BKT, lubricantes Repsol y Mannol, y batería Turman" width="1400" height="880" fetchpriority="high">
       <div class="badge"><b>62+</b><span>años de experiencia<br>de Grupo Fanast</span></div>
     </div>
   </div>
@@ -78,7 +79,7 @@
     <div class="stat"><b>62<i>+</i></b><span>años de trayectoria</span></div>
     <div class="stat"><b>4</b><span>países en Centroamérica</span></div>
     <div class="stat"><b id="nDiv">7</b><span>divisiones de producto</span></div>
-    <div class="stat"><b id="nBr">25</b><span>marcas representadas</span></div>
+    <div class="stat"><b id="nBr">14</b><span>marcas en <span class="nPais">Costa Rica</span></span></div>
   </div>
 </section>
 
@@ -87,7 +88,7 @@
   <div class="in">
     <div>
       <h2 id="hcT">Encuentre su medida o producto</h2>
-      <p>Busque en nuestros <span id="hcN">41</span> catálogos de llantas y lubricantes. Le mostramos la página exacta y cotiza desde ahí.</p>
+      <p>Busque en nuestros <span id="hcN">30</span> catálogos de llantas y lubricantes para <span class="nPais">Costa Rica</span>. Le mostramos la página exacta y cotiza desde ahí.</p>
       <form class="find" action="catalogos.html" role="search">
         <input type="search" name="q" placeholder="Ej.: 205/55R16" aria-label="Buscar en los catálogos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button class="btn red" type="submit">Buscar</button>
@@ -102,7 +103,7 @@
   <div class="in">
     <div class="head">
       <div><span class="kick">Portafolio</span><h2 id="prodT">Nuestros productos</h2></div>
-      <p class="lead">Marcas nacionales e internacionales para vehículos livianos, pesados, motocicletas, agro e industria.</p>
+      <p class="lead">Productos y marcas disponibles en <span class="nPais">Costa Rica</span> para vehículos livianos, pesados, motocicletas, agro e industria.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs" aria-label="Divisiones"></div>
     <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
@@ -111,7 +112,7 @@
 
 <section class="sec" id="marcas" aria-labelledby="brT">
   <div class="in">
-    <h2 id="brT">Nuestras marcas</h2>
+    <h2 id="brT">Nuestras marcas en <span class="nPais">Costa Rica</span></h2>
     <div class="ls" id="bw"></div>
     <h2 class="h2b">Confían en nosotros</h2>
     <div class="ls cls" id="cl"></div>
@@ -179,46 +180,39 @@
 <script>
 {
 const {C,WA,$,esc,num,fmt,wa}=AD,CK=Object.keys(C);
+// seg: líneas de MARCAS_PAIS (js/config.js) que forman la división; si el país no tiene marcas en ellas, la división no sale.
+// Las divisiones sin seg salen en todos los países, sin marcas.
 const DIVISIONS=[
-  {id:'llantas',n:'Llantas',img:'div-llantas.webp',d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR'],b:['dunlop','falken','roadx','maxxis','sumitomo','bkt','maxam','aplus','chaoyang']},
-  {id:'lubricantes',n:'Lubricantes',img:'div-lubricantes.webp',d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados'],b:['mannol','repsol','pemco','supers']},
-  {id:'baterias',n:'Baterías',img:'div-baterias.webp',img2:'div-baterias2.webp',d:'Baterías libres de mantenimiento con tecnología para alta demanda eléctrica.',l:['Automóvil, SUV y pickup','Camión, bus y maquinaria','Tecnología AGM'],b:['turman','powermax']},
-  {id:'filtros',n:'Filtros y escobillas',img:'div-filtros.webp',img2:'div-escobillas.webp',d:'Filtros de aceite, aire, combustible y cabina, y escobillas limpiaparabrisas para todo el parque vehicular.',l:['Filtros de aceite','Aire','Combustible','Cabina','Escobillas'],b:['millard','larsson']},
-  {id:'moto',n:'Partes de moto',img:'div-moto.webp',d:'Kits de arrastre, cadenas, llantas y repuestos para motocicletas de uso urbano, reparto y trabajo.',l:['Kits de arrastre','Cadenas','Llantas','Repuestos'],b:['crevon','dunlop','maxxis','chaoyang']},
-  {id:'equipo',n:'Equipo de taller',img:'div-elevador.webp',img2:'div-equipo.webp',d:'Maquinaria automotriz y equipo neumático para talleres y centros de servicio.',l:['Elevadores','Balanceadoras','Desmontadoras','Alineadoras','Equipo neumático'],b:['cemb','peak','samoa']},
-  {id:'mangueras',n:'Mangueras y fajas',img:'div-mangueras.webp',img2:'div-fajas.webp',d:'Mangueras automotrices e industriales con sus acoples, y fajas para múltiples aplicaciones.',l:['Mangueras','Acoples rápidos','Acoples de aluminio y cobre','Acoples prensados','Uniones','Fajas automotrices e industriales'],b:['falko','jason','goodyear','megadyne']}
+  {id:'llantas',n:'Llantas',seg:{auto:'Automóvil, SUV y camión',moto:'Motocicleta',agro:'Agrícola e industrial'},img:()=>has('bkt')?['div-llantas']:['div-llantas-sin'],d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR']},
+  {id:'lubricantes',n:'Lubricantes',seg:{lubricantes:''},img:()=>[has('pemco')?'div-lubricantes-pemco-supers':has('repsol')?'div-lubricantes':'div-lubricantes-mannol'],d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados']},
+  {id:'baterias',n:'Baterías',seg:{baterias:''},img:()=>has('powermax')?['div-baterias','div-baterias2']:['div-baterias'],d:'Baterías libres de mantenimiento con tecnología para alta demanda eléctrica.',l:['Automóvil, SUV y pickup','Camión, bus y maquinaria','Tecnología AGM']},
+  {id:'filtros',n:'Filtros y escobillas',seg:{filtros:'Filtros',escobillas:'Escobillas'},img:()=>['div-filtros','div-escobillas'],d:'Filtros de aceite, aire, combustible y cabina, y escobillas limpiaparabrisas para todo el parque vehicular.',l:['Filtros de aceite','Aire','Combustible','Cabina','Escobillas']},
+  {id:'moto',n:'Partes de moto',img:()=>['div-moto'],d:'Kits de arrastre, cadenas y repuestos para motocicletas de uso urbano, reparto y trabajo.',l:['Kits de arrastre','Cadenas','Repuestos']},
+  {id:'equipo',n:'Equipo de taller',img:()=>['div-elevador'],d:'Maquinaria automotriz y equipo neumático para talleres y centros de servicio.',l:['Elevadores','Balanceadoras','Desmontadoras','Alineadoras','Equipo neumático']},
+  {id:'mangueras',n:'Mangueras y fajas',img:()=>['div-mangueras'],d:'Mangueras automotrices e industriales con sus acoples, y fajas para múltiples aplicaciones.',l:['Mangueras','Acoples rápidos','Acoples de aluminio y cobre','Acoples prensados','Uniones','Fajas automotrices e industriales']}
 ];
-const BN={dunlop:'Dunlop',falken:'Falken',roadx:'RoadX',maxxis:'Maxxis',sumitomo:'Sumitomo',bkt:'BKT',maxam:'Maxam',aplus:'Aplus',chaoyang:'Chaoyang',mannol:'Mannol',repsol:'Repsol',pemco:'Pemco',supers:'Super S',turman:'Turman',powermax:'Powermax',millard:'Millard',larsson:'Larsson',crevon:'Crevon',cemb:'CEMB',peak:'Peak',samoa:'Samoa',falko:'Falko',jason:'Jason',goodyear:'Goodyear',megadyne:'Megadyne'};
+const has=b=>AD.marcas().includes(b);
 // La lista completa por segmento está en nosotros.html
 const CLIENTS=[['00','Toyota'],['01','Veinsa'],['02','BMW Motorrad, Kawasaki, Polaris'],['05','Yamaha'],['07','Fyffes'],['10','APM Terminals'],['11','Dollar'],['13','Avis'],['16','ICE'],['18','Correos de Costa Rica'],['20','Coca-Cola'],['22','Coopelesca'],['23','Seaboard Marine'],['25','Coopeagri']];
 
-$('fCat').innerHTML=DIVISIONS.map(d=>`<option>${d.n}</option>`).join('')+'<option>Asesoría técnica</option><option>Otro</option>';
-$('nDiv').textContent=DIVISIONS.length;$('nBr').textContent=Object.keys(BN).length;
 /* products */
-const CATL={llantas:'tipo=llantas',lubricantes:'tipo=lubricantes',moto:'uso=moto'};
-let div=DIVISIONS[0].id;
-$('tabs').innerHTML=DIVISIONS.map(d=>`<button class="tab" role="tab" id="t-${d.id}" data-d="${d.id}" aria-controls="panel">${d.n}</button>`).join('');
+const CATL={llantas:'tipo=llantas',lubricantes:'tipo=lubricantes'};
+let divs=DIVISIONS,div=DIVISIONS[0].id;
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){div=b.dataset.d;renderDiv()}});
-$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=DIVISIONS.findIndex(d=>d.id===div),n=(i+(e.key==='ArrowRight'?1:-1)+DIVISIONS.length)%DIVISIONS.length;div=DIVISIONS[n].id;renderDiv();$('t-'+div).focus();$('t-'+div).scrollIntoView({block:'nearest',inline:'nearest'})});
+$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=divs.findIndex(d=>d.id===div),n=(i+(e.key==='ArrowRight'?1:-1)+divs.length)%divs.length;div=divs[n].id;renderDiv();$('t-'+div).focus();$('t-'+div).scrollIntoView({block:'nearest',inline:'nearest'})});
 function renderDiv(){
-  const d=DIVISIONS.find(x=>x.id===div);
+  const d=divs.find(x=>x.id===div),[i1,i2]=d.img();
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.d===div;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   $('panel').setAttribute('aria-labelledby','t-'+div);
-  $('panel').innerHTML=`<div class="pic"><img src="img/${d.img}" alt="${d.n}">${d.img2?`<img class="alt2" src="img/${d.img2}" alt="">`:''}</div>
+  $('panel').innerHTML=`<div class="pic"><img src="img/${i1}.webp" alt="${d.n}">${i2?`<img class="alt2" src="img/${i2}.webp" alt="">`:''}</div>
   <div class="txt"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:900">${d.n}</h3><p>${d.d}</p>
   <ul class="lines">${d.l.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="blogos">${d.b.map(b=>`<img src="img/b-${b}.webp" alt="${BN[b]}" loading="lazy">`).join('')}</div>
+  ${d.seg?`<div class="bsegs">${Object.entries(d.seg).filter(([k])=>AD.marcas(k).length).map(([k,t])=>`<div>${t?`<b>${t}</b>`:''}<div class="blogos">${AD.marcas(k).map(AD.logo).join('')}</div></div>`).join('')}</div>`:''}
   <div class="acts" style="margin-top:auto"><a class="btn red" target="_blank" rel="noopener" href="${wa('Hola AD NAT, quisiera cotizar '+d.n.toLowerCase()+' ('+C[AD.cty]+').')}">${WA}Cotizar ${d.n.toLowerCase()}</a>${CATL[div]?`<a class="btn ghost" href="catalogos.html?${CATL[div]}">Ver catálogos</a>`:''}</div></div>`;
 }
 
 /* marcas y clientes */
-$('bw').innerHTML=Object.keys(BN).map(b=>{const img=`<img src="img/b-${b}.webp" alt="${BN[b]}" loading="lazy">`;return CAT_BRANDS[b]?`<a href="catalogos.html?marca=${b}" title="Ver catálogos de ${BN[b]}">${img}</a>`:`<div>${img}</div>`}).join('');
 $('cl').innerHTML=CLIENTS.map(([i,n])=>`<div><img src="img/c-${i}.webp" alt="${n}" loading="lazy"></div>`).join('');
-
-/* catálogos */
-$('hcN').textContent=CATALOGS.length;
-$('hcU').innerHTML=['auto','camion','moto','agro','otr'].map(u=>`<a href="catalogos.html?uso=${u}">${USES[u]}</a>`).join('');
-$('hcF').innerHTML=['bkt-agricola','repsol-ligeros','falken-auto-2025','maxxis-moto','roadx-camion-2025'].map(i=>{const c=CATALOGS.find(x=>x.id===i),n=CAT_BRANDS[c.b]+', '+c.t;return `<a href="catalogos.html?c=${i}" title="${n}"><img src="catalogos/portadas/${i}.webp" alt="${n}" loading="lazy"></a>`}).join('');
 
 /* offices */
 $('offs').innerHTML=CK.map(c=>`<div class="off"><div><b>${C[c]}</b><small>${esc(CONFIG.city[c]||'')}${CONFIG.city[c]&&CONFIG.whatsapp[c]?' · ':''}${CONFIG.whatsapp[c]?'WhatsApp '+fmt(num(c)):''}</small></div><a class="btn wh" target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde '+C[c]+'.',c)}">${WA}Escribir</a></div>`).join('');
@@ -236,7 +230,26 @@ $('qform').addEventListener('submit',e=>{
   else $('out').textContent='Abrimos WhatsApp con su mensaje. Solo falta enviarlo.';
 });
 
-const pais=()=>{$('heroCty').textContent=C[AD.cty];renderDiv()};
+/* todo lo que cambia con el país elegido */
+const FAN=['bkt-agricola','maxam-agricola','repsol-ligeros','supers-es','falken-auto-2025','maxxis-moto','roadx-camion-2025','chaoyang-moto-2026','pemco-lubricantes','mannol-lubricantes-2026','dunlop-moto-2024'];
+const pais=()=>{
+  const cats=catsHere(),br=AD.marcas(),name=C[AD.cty];
+  divs=DIVISIONS.filter(d=>!d.seg||AD.marcas(...Object.keys(d.seg)).length);
+  if(!divs.some(d=>d.id===div))div=divs[0].id;
+  document.querySelectorAll('.nPais').forEach(e=>e.textContent=name);
+  $('heroF').hidden=!divs.some(d=>d.id==='filtros');
+  const [f,alt]=has('pemco')?['-ni-gt','lubricantes Pemco y Super S']:has('repsol')?['','lubricantes Repsol y Mannol']:['-pa','lubricantes Mannol'];
+  $('heroI').src=`img/hero-productos${f}.webp`;$('heroI').alt=`Llantas, ${alt}, y batería Turman`;
+  $('nDiv').textContent=divs.length;$('nBr').textContent=br.length;
+  const sel=$('fCat').value;
+  $('fCat').innerHTML=[...divs.map(d=>d.n),'Asesoría técnica','Otro'].map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('');
+  $('tabs').innerHTML=divs.map(d=>`<button class="tab" role="tab" id="t-${d.id}" data-d="${d.id}" aria-controls="panel">${d.n}</button>`).join('');
+  renderDiv();
+  $('bw').innerHTML=br.map(b=>cats.some(c=>c.b===b)?`<a href="catalogos.html?marca=${b}" title="Ver catálogos de ${MARCAS[b]}">${AD.logo(b)}</a>`:`<div>${AD.logo(b)}</div>`).join('');
+  $('hcN').textContent=cats.length;
+  $('hcU').innerHTML=['auto','camion','moto','agro','otr'].filter(u=>cats.some(c=>c.u.includes(u))).map(u=>`<a href="catalogos.html?uso=${u}">${USES[u]}</a>`).join('');
+  $('hcF').innerHTML=FAN.map(i=>cats.find(c=>c.id===i)).filter(Boolean).slice(0,5).map(c=>{const n=CAT_BRANDS[c.b]+', '+c.t;return `<a href="catalogos.html?c=${c.id}" title="${n}"><img src="catalogos/portadas/${c.id}.webp" alt="${n}" loading="lazy"></a>`}).join('');
+};
 document.addEventListener('pais',pais);pais();
 }
 </script>

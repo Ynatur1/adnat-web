@@ -4,11 +4,16 @@ const AD = (() => {
   const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const $ = i => document.getElementById(i);
+  // sin elección guardada, el país sale de la zona horaria del dispositivo
   let cty = 'cr';
+  try { cty = {'America/Managua': 'ni', 'America/Guatemala': 'gt', 'America/Panama': 'pa'}[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'cr'; } catch (e) {}
   try { const s = localStorage.getItem('adnat-country'); if (C[s]) cty = s; } catch (e) {}
   const num = c => (CONFIG.whatsapp[c] || CONFIG.whatsapp.cr || '').replace(/\D/g, '');
   const fmt = n => n ? '+' + n.slice(0, 3) + ' ' + n.slice(3, 7) + '-' + n.slice(7) : '';
   const wa = (msg, c = cty) => 'https://wa.me/' + num(c) + '?text=' + encodeURIComponent(msg);
+  // marcas del país elegido (js/config.js): de una o varias líneas, o todas
+  const marcas = (...seg) => { const m = MARCAS_PAIS[cty]; return [...new Set((seg.length ? seg : Object.keys(m)).flatMap(s => m[s] || []))]; };
+  const logo = b => SIN_LOGO.includes(b) ? `<span class="nom">${MARCAS[b]}</span>` : `<img src="img/b-${b}.webp" alt="${MARCAS[b]}" loading="lazy">`;
   const paint = () => document.querySelectorAll('.wa-link').forEach(a => a.href = wa(a.dataset.msg + ' (' + C[cty] + ')'));
   $('country').innerHTML = Object.entries(C).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('country').value = cty;
@@ -23,5 +28,5 @@ const AD = (() => {
   // pie de página: un WhatsApp por país, según js/config.js
   if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
   paint();
-  return {C, WA, $, esc, num, fmt, wa, paint, get cty() { return cty; }};
+  return {C, WA, $, esc, num, fmt, wa, paint, marcas, logo, get cty() { return cty; }};
 })();
