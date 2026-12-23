@@ -40,7 +40,7 @@
 </script>
 <link rel="stylesheet" href="css/site.css?v=619b15fe">
 <link rel="stylesheet" href="css/cotizacion.css?v=ed748d86">
-<link rel="stylesheet" href="css/buscador.css?v=06a25cdc">
+<link rel="stylesheet" href="css/buscador.css?v=f321f888">
 </head>
 <body>
 
@@ -98,7 +98,7 @@
       <p class="porv"><span>¿No sabe la medida?</span> <a class="btn wh" href="vehiculos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.4A2 2 0 0 1 8.5 5.3h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zM5 17v2M19 17v2M6.5 14h1M16.5 14h1"/></svg>Buscar por mi vehículo</a></p>
       <div class="try" id="hcU" aria-label="Llantas por vehículo o uso"></div>
     </div>
-    <div class="fan5" id="hcF"></div>
+    <div class="fotos" id="hcF"></div>
   </div>
 </section>
 
@@ -238,13 +238,14 @@ $('qform').addEventListener('submit',e=>{
 });
 
 /* todo lo que cambia con el país elegido */
-// fotos junto al buscador: archivos de img/p por país; el nombre empieza con la clave de la marca
-const FOTOS={
-  cr:['dunlop-grandtrek-at5','roadx-rxmotion-h12','turman-27-nx120z-700','repsol-giant-7530','bkt-agrimax-rt855-r'],
-  ni:['dunlop-grandtrek-at5','roadx-rxmotion-h12','turman-27-nx120z-700','repsol-giant-7530','pemco-idrive-260'],
-  gt:['roadx-rxmotion-h12','roadx-rxquest-at21','aplus-s201','pemco-idrive-260','supers-psf'],
-  pa:['dunlop-gt601','maxxis-maxxplore','turman-31tp-930','mannol-energy','mannol-ts4']
+// imágenes junto al buscador (img/busca-*.webp): [archivo, texto, enlace a productos.html]; sin enlace, abre WhatsApp.
+// Repsol y BKT no se venden en Guatemala ni Panamá: esos países tienen sus propias imágenes de lubricantes y llantas.
+const BUSCA={
+  cr:[['lubricantes','Lubricantes Repsol y Mannol','cat=lubricantes'],['baterias','Baterías Turman','cat=baterias'],['bkt','Llantas agrícolas, industriales y de montacargas BKT','marca=bkt']],
+  gt:[['lubricantes-gt','Lubricantes Pemco y Super S','cat=lubricantes'],['baterias','Baterías Turman'],['llantas-gt','Llantas para automóvil, SUV y camión','cat=llantas']],
+  pa:[['lubricantes-pa','Lubricantes Mannol','cat=lubricantes'],['baterias','Baterías Turman','cat=baterias'],['llantas-pa','Llantas para automóvil, SUV y motocicleta','cat=llantas']]
 };
+BUSCA.ni=BUSCA.cr;
 // imagen de la portada de cada país: final del nombre de img/hero-productos*.webp y lo que se ve en ella
 const HERO={
   cr:['','Llantas BKT, Maxxis, Aplus y Falken, lubricantes Mannol y Repsol,'],
@@ -269,7 +270,7 @@ const pais=()=>{
   $('bw').innerHTML=br.map(b=>conP(b)?`<a href="productos.html?marca=${b}" title="Ver productos ${MARCAS[b]}">${AD.logo(b)}</a>`:`<div>${AD.logo(b)}</div>`).join('');
   $('hcP').textContent=`Busque entre los productos que vendemos en ${name}. Cada uno tiene su ficha técnica y lo cotiza desde ahí.`;
   $('hcU').innerHTML=Object.entries(PUSO[AD.cty]||{}).map(([u,n])=>`<a href="productos.html?cat=llantas&uso=${u}">${n}</a>`).join('');
-  $('hcF').innerHTML=FOTOS[AD.cty].map(f=>{const b=f.split('-')[0];return `<a href="productos.html?marca=${b}" title="Ver productos ${MARCAS[b]}"><img src="img/p/${f}.webp" alt="Producto ${MARCAS[b]}" loading="lazy"></a>`}).join('');
+  $('hcF').innerHTML=BUSCA[AD.cty].map(([f,t,q])=>`<a ${q?`href="productos.html?${q}"`:`target="_blank" rel="noopener" href="${wa(`Hola AD NAT, quisiera cotizar ${t} (${name}).`)}"`}><img src="img/busca-${f}.webp" alt="${t}" loading="lazy"></a>`).join('');
 };
 document.addEventListener('pais',pais);pais();
 }

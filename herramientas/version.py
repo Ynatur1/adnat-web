@@ -25,10 +25,10 @@ def imagenes_que_faltan():
         texto = archivo.read_text(encoding="utf-8")
         for ruta in re.findall(r"img/[\w./-]+\.(?:webp|png|jpe?g|svg)", texto):
             usadas.add((archivo.name, ruta))
-        # fotos del inicio: solo se escribe el nombre del archivo de img/p
-        fotos = re.search(r"const FOTOS=\{(.*?)\n\};", texto, re.S)
-        for nombre in re.findall(r"'([^']+)'", fotos[1]) if fotos else []:
-            usadas.add((archivo.name, f"img/p/{nombre}.webp"))
+        # imágenes junto al buscador del inicio: solo se escribe lo que va después de "busca-"
+        busca = re.search(r"const BUSCA=\{(.*?)\n\};", texto, re.S)
+        for nombre in re.findall(r"\['([^']+)'", busca[1]) if busca else []:
+            usadas.add((archivo.name, f"img/busca-{nombre}.webp"))
     datos = (RAIZ / "js/productos-data.js").read_text(encoding="utf-8")
     for nombre in re.findall(r'"g":"([^"]+)"', datos):
         usadas.add(("productos-data.js", f"img/p/{nombre}.webp"))
