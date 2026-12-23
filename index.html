@@ -39,7 +39,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"AD NAT","url":"https://ynatur1.github.io/adnat-web/","parentOrganization":{"@type":"Organization","name":"Grupo Fanast"},"description":"Importación y distribución de productos automotrices en Centroamérica.","areaServed":["CR","NI","GT","PA"],"logo":"https://ynatur1.github.io/adnat-web/img/logo-adnat.svg","email":"ventas@fanast.com","telephone":"+506 6057-2989"}
 </script>
 <link rel="stylesheet" href="css/site.css?v=42cf3c25">
-<link rel="stylesheet" href="css/cotizacion.css?v=c885aa71">
+<link rel="stylesheet" href="css/cotizacion.css?v=1805a0bc">
 <link rel="stylesheet" href="css/buscador.css?v=cf5ca72b">
 </head>
 <body>
@@ -137,13 +137,8 @@
     <div>
       <span class="kick" style="color:#fff">Contacto y cotizaciones</span>
       <h2 id="ctT">Pida su cotización</h2>
-      <p class="lead" style="margin:14px 0 26px">Complete los datos y se abre WhatsApp con su mensaje listo para el equipo de su país.</p>
-      <form class="form" id="qform" novalidate>
-        <div><label for="fName">Nombre</label><input id="fName" autocomplete="name" required></div>
-        <div><label for="fCat">Producto</label><select id="fCat"></select></div>
-        <div class="full"><label for="fMsg">¿Qué necesita?</label><textarea id="fMsg" placeholder="Ej.: 40 llantas 295/80 R22.5 para flota de camiones"></textarea></div>
-        <div class="full"><button class="btn red" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</button><p class="out" id="out" role="status"></p></div>
-      </form>
+      <p class="lead" style="margin:14px 0 26px">Díganos qué productos necesita y para cuándo, y un asesor de su país le prepara la cotización.</p>
+      <a class="btn wh" href="cotizar.html">Pedir cotización</a>
     </div>
     <div>
       <span class="kick" style="color:#fff">Atención por país</span>
@@ -177,10 +172,9 @@
 
 <a class="fab wa-link" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-msg="Hola AD NAT, quisiera información." data-directo><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
-<script src="js/config.js?v=ca140bf4"></script>
-<script src="js/comun.js?v=d3312529"></script>
-<script src="js/empresa.js?v=9c66e1cf"></script>
-<script src="js/cotizacion.js?v=2b386d6d"></script>
+<script src="js/config.js?v=55fb418d"></script>
+<script src="js/comun.js?v=bac0005a"></script>
+<script src="js/cotizacion.js?v=3f20e996"></script>
 <script>
 {
 const {C,WA,$,esc,num,fmt,wa}=AD,CK=Object.keys(C);
@@ -220,15 +214,6 @@ $('cl').innerHTML=CLIENTS.map(([i,n])=>`<div><img src="img/c-${i}.webp" alt="${n
 /* offices */
 $('offs').innerHTML=CK.map(c=>`<div class="off"><div><b>${C[c]}</b><small>${esc(CONFIG.city[c]||'')}${CONFIG.city[c]&&CONFIG.whatsapp[c]?' · ':''}${CONFIG.whatsapp[c]?'WhatsApp '+fmt(num(c)):''}</small></div><a class="btn wh" data-directo target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde '+C[c]+'.',c)}">${WA}Escribir</a></div>`).join('');
 
-/* form */
-$('qform').addEventListener('submit',e=>{
-  e.preventDefault();
-  const n=$('fName').value.trim();
-  if(!n){$('out').textContent='Escriba su nombre para continuar.';$('fName').focus();return}
-  const msg=`Hola AD NAT, soy ${n} (${C[AD.cty]}). Me interesa: ${$('fCat').value}. ${$('fMsg').value.trim()}`.trim();
-  const url=wa(msg);
-  $('out').textContent='';EMPRESA.preguntar(url,'Formulario: '+$('fCat').value);
-});
 
 /* todo lo que cambia con el país elegido */
 // imágenes junto al buscador (img/busca-*.webp): [archivo, texto, enlace a productos.html]; sin enlace, abre WhatsApp.
@@ -254,8 +239,6 @@ const pais=()=>{
   const [f,alt]=HERO[AD.cty];
   $('heroI').src=`img/hero-productos${f}.webp`;$('heroI').alt=`${alt} y batería Turman`;
   $('nDiv').textContent=divs.length;$('nBr').textContent=br.length;
-  const sel=$('fCat').value;
-  $('fCat').innerHTML=[...divs.map(d=>d.n),'Asesoría técnica','Otro'].map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('');
   $('cats').innerHTML=divs.map(tarjeta).join('');
   const conP=b=>CON_LOGO.includes(b)&&!SIN_PRODUCTOS[AD.cty].includes(b);
   $('bw').innerHTML=br.map(b=>conP(b)?`<a href="productos.html?marca=${b}" title="Ver productos ${MARCAS[b]}">${AD.logo(b)}</a>`:`<div>${AD.logo(b)}</div>`).join('');
