@@ -48,6 +48,7 @@
         <div class="full" id="cList"></div>
         <div class="full"><label for="cPide" id="cPideL">¿Qué productos necesita?</label><textarea id="cPide" maxlength="1000" placeholder="Ej.: 40 llantas 295/80R22.5 de tracción para camión"></textarea></div>
         <div class="full" id="cFotoB"><label for="cFoto">Fotos <i>(opcional)</i></label><p class="hint">Hasta 4. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p><input id="cFoto" type="file" accept="image/*" multiple><div class="fts" id="cFts"></div><p class="hint" id="cFotoS" role="status"></p></div>
+        <div class="full" id="cFotoW" hidden><p class="l">¿Tiene fotos?</p><p class="hint">Adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p></div>
       </fieldset>
 
       <fieldset class="full qp" hidden><legend tabindex="-1">Sus datos</legend>
@@ -58,7 +59,7 @@
         <div><label for="cName">Nombre de contacto</label><input id="cName" autocomplete="name" maxlength="100" required></div>
         <div data-empresa hidden><label for="cRole">Puesto <i>(opcional)</i></label><input id="cRole" autocomplete="organization-title" maxlength="80" placeholder="Ej.: Compras"></div>
         <div><label for="cTel">WhatsApp</label><input id="cTel" type="tel" autocomplete="tel" maxlength="25" required></div>
-        <div><label for="cMail">Correo <i>(opcional)</i></label><input id="cMail" type="email" autocomplete="email" maxlength="120"></div>
+        <div><label for="cMail" id="cMailL">Correo <i>(opcional)</i></label><input id="cMail" type="email" autocomplete="email" maxlength="120"></div>
         <div data-empresa hidden><label for="cYa">¿Ya es cliente de AD NAT?</label><select id="cYa" data-req><option value="">Elija una opción</option><option>Sí</option><option>No</option><option>No estoy seguro</option></select></div>
       </fieldset>
 
@@ -103,9 +104,9 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=55fb418d"></script>
+<script src="js/config.js?v=d16c13e6"></script>
 <script src="js/comun.js?v=bac0005a"></script>
 <script src="js/cotizacion.js?v=3f20e996"></script>
-<script src="js/cotizar.js?v=a67bb3f6"></script>
+<script src="js/cotizar.js?v=88a0915d"></script>
 </body>
 </html>
