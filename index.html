@@ -38,7 +38,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AD NAT","url":"https://ynatur1.github.io/adnat-web/","parentOrganization":{"@type":"Organization","name":"Grupo Fanast"},"description":"Importación y distribución de productos automotrices en Centroamérica.","areaServed":["CR","NI","GT","PA"],"logo":"https://ynatur1.github.io/adnat-web/img/logo-adnat.svg","email":"ventas@fanast.com","telephone":"+506 6057-2989"}
 </script>
-<link rel="stylesheet" href="css/site.css?v=619b15fe">
+<link rel="stylesheet" href="css/site.css?v=8c02a239">
 <link rel="stylesheet" href="css/cotizacion.css?v=ed748d86">
 <link rel="stylesheet" href="css/buscador.css?v=f321f888">
 </head>
@@ -106,10 +106,9 @@
   <div class="in">
     <div class="head">
       <div><span class="kick">Portafolio</span><h2 id="prodT">Nuestros productos</h2></div>
-      <p class="lead">Productos y marcas disponibles en <span class="nPais">Costa Rica</span> para vehículos livianos, pesados, motocicletas, agro e industria.</p>
+      <p class="lead">Elija una categoría para ver lo que vendemos en <span class="nPais">Costa Rica</span>, con sus marcas y fichas técnicas.</p>
     </div>
-    <div class="tabs" role="tablist" id="tabs" aria-label="Divisiones"></div>
-    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    <div class="cats" id="cats"></div>
   </div>
 </section>
 
@@ -183,16 +182,17 @@
 <script>
 {
 const {C,WA,$,esc,num,fmt,wa}=AD,CK=Object.keys(C);
-// seg: líneas de MARCAS_PAIS (js/config.js) que forman la división; si el país no tiene marcas en ellas, la división no sale.
-// Las divisiones sin seg, o con opt, salen en todos los países aunque no tengan marcas.
+// seg: líneas de MARCAS_PAIS (js/config.js) que forman la división, con el nombre que llevan en marcas/ (lo lee herramientas/paginas.js); si el país no tiene marcas en ellas, la división no sale.
+// Las divisiones con opt salen en todos los países aunque no tengan marcas.
+// img: archivo de img/ (cat-*.webp son productos recortados), según las marcas del país. d: qué incluye. il: la imagen es una ilustración.
 const DIVISIONS=[
-  {id:'llantas',n:'Llantas',seg:{auto:'Automóvil, SUV y camión',moto:'Motocicleta',agro:'Agrícola e industrial'},img:()=>has('bkt')?['div-llantas']:['div-llantas-sin'],d:'Llantas para todo tipo de vehículo y operación, desde el automóvil hasta la maquinaria agrícola e industrial.',l:['Automóvil y SUV','4x4 y pickup','Camión y bus','Motocicleta','Agrícola','Industrial y OTR']},
-  {id:'lubricantes',n:'Lubricantes',seg:{lubricantes:''},img:()=>[has('pemco')?'div-lubricantes-pemco-supers':has('repsol')?'div-lubricantes':'div-lubricantes-mannol'],d:'Aceites de motor, transmisión e industriales para vehículos livianos, pesados, motocicletas y planta.',l:['Liviano','Pesado','Motocicleta','Industria','Especializados']},
-  {id:'baterias',n:'Baterías',seg:{baterias:''},img:()=>has('powermax')?['div-baterias','div-baterias2']:['div-baterias'],d:'Baterías libres de mantenimiento con tecnología para alta demanda eléctrica.',l:['Automóvil, SUV y pickup','Camión, bus y maquinaria','Tecnología AGM']},
-  {id:'filtros',n:'Filtros y escobillas',seg:{filtros:'Filtros',escobillas:'Escobillas'},img:()=>['div-filtros','div-escobillas'],d:'Filtros de aceite, aire, combustible y cabina, y escobillas limpiaparabrisas para todo el parque vehicular.',l:['Filtros de aceite','Aire','Combustible','Cabina','Escobillas']},
-  {id:'moto',n:'Partes de moto',seg:{partesmoto:''},opt:1,img:()=>['div-moto'],d:'Kits de arrastre, cadenas y repuestos para motocicletas de uso urbano, reparto y trabajo.',l:['Kits de arrastre','Cadenas','Repuestos']},
-  {id:'equipo',n:'Equipo de taller',seg:{taller:''},opt:1,img:()=>['div-elevador'],d:'Maquinaria automotriz y equipo neumático para talleres y centros de servicio.',l:['Elevadores','Balanceadoras','Desmontadoras','Alineadoras','Equipo neumático']},
-  {id:'mangueras',n:'Mangueras y fajas',seg:{mangueras:'Mangueras y acoples',fajas:'Fajas'},opt:1,img:()=>['div-mangueras'],d:'Mangueras automotrices e industriales con sus acoples, y fajas para múltiples aplicaciones.',l:['Mangueras','Acoples rápidos','Acoples de aluminio y cobre','Acoples prensados','Uniones','Fajas automotrices e industriales']}
+  {id:'llantas',n:'Llantas',seg:{auto:'Automóvil, SUV y camión',moto:'Motocicleta',agro:'Agrícola e industrial'},img:()=>has('bkt')?'cat-llantas':has('maxxis')?'cat-llantas-pa':'cat-llantas-gt',d:'Automóvil, SUV, camión, motocicleta, agrícola e industrial'},
+  {id:'lubricantes',n:'Lubricantes',seg:{lubricantes:''},img:()=>!has('pemco')?has('repsol')?'cat-lubricantes':'cat-lubricantes-pa':has('repsol')?'cat-lubricantes-ni':'cat-lubricantes-gt',d:'Motor, transmisión y grasas'},
+  {id:'baterias',n:'Baterías',seg:{baterias:''},img:()=>has('powermax')?'cat-baterias':'cat-baterias-turman',d:'Automóvil, pickup y camión'},
+  {id:'filtros',n:'Filtros y escobillas',seg:{filtros:'Filtros',escobillas:'Escobillas'},img:()=>'cat-filtros',d:'Aceite, aire y combustible'},
+  {id:'moto',n:'Partes de moto',seg:{partesmoto:''},opt:1,il:1,img:()=>'cat-moto',d:'Kits, cadenas y piñones'},
+  {id:'equipo',n:'Equipo de taller',seg:{taller:''},opt:1,img:()=>has('cemb')?'cat-equipo':'cat-equipo-elevador',d:'Elevadores, alineadoras y más'},
+  {id:'mangueras',n:'Mangueras y fajas',seg:{mangueras:'Mangueras y acoples',fajas:'Fajas'},opt:1,foto:1,img:()=>'div-mangueras',d:'Automotrices e industriales'}
 ];
 const has=b=>AD.marcas().includes(b);
 // La lista completa por segmento está en nosotros.html
@@ -203,19 +203,14 @@ const CLIENTS=[['00','Toyota'],['01','Veinsa'],['02','BMW Motorrad, Kawasaki, Po
 const PROD={cr:{llantas:'llantas',lubricantes:'lubricantes',baterias:'baterias',filtros:'filtros',moto:'motopartes',equipo:'taller',mangueras:'mangueras'},gt:{llantas:'llantas',lubricantes:'lubricantes'},ni:{llantas:'llantas',lubricantes:'lubricantes',baterias:'baterias',filtros:'filtros',moto:'motopartes',equipo:'taller'},pa:{llantas:'llantas',lubricantes:'lubricantes',baterias:'baterias'}};
 // usos de llanta que se ofrecen bajo el buscador
 const PUSO={cr:{auto:'Automóvil',suv:'SUV y pickup',camion:'Camión y bus',moto:'Motocicleta',agro:'Agrícola',otr:'Industrial'},gt:{auto:'Automóvil',suv:'SUV y pickup',camion:'Camión y bus'},ni:{auto:'Automóvil',suv:'SUV y pickup',camion:'Camión y bus',moto:'Motocicleta',agro:'Agrícola',otr:'Industrial'},pa:{auto:'Automóvil',suv:'SUV y pickup',moto:'Motocicleta'}};
-let divs=DIVISIONS,div=DIVISIONS[0].id;
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){div=b.dataset.d;renderDiv()}});
-$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=divs.findIndex(d=>d.id===div),n=(i+(e.key==='ArrowRight'?1:-1)+divs.length)%divs.length;div=divs[n].id;renderDiv();$('t-'+div).focus();$('t-'+div).scrollIntoView({block:'nearest',inline:'nearest'})});
-function renderDiv(){
-  const d=divs.find(x=>x.id===div),[i1,i2]=d.img();
-  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.d===div;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-  $('panel').setAttribute('aria-labelledby','t-'+div);
-  $('panel').innerHTML=`<div class="pic"><img src="img/${i1}.webp" alt="${d.n}">${i2?`<img class="alt2" src="img/${i2}.webp" alt="">`:''}</div>
-  <div class="txt"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:900">${d.n}</h3><p>${d.d}</p>
-  <ul class="lines">${d.l.map(x=>`<li>${x}</li>`).join('')}</ul>
-  ${d.seg&&AD.marcas(...Object.keys(d.seg)).length?`<div class="bsegs">${Object.entries(d.seg).filter(([k])=>AD.marcas(k).length).map(([k,t])=>{return `<div>${t?`<b>${t}</b>`:''}<div class="blogos">${AD.marcas(k).map(AD.logo).join('')}</div></div>`}).join('')}</div>`:''}
-  <div class="acts" style="margin-top:auto"><a class="btn red" target="_blank" rel="noopener" href="${wa('Hola AD NAT, quisiera cotizar '+d.n.toLowerCase()+' ('+C[AD.cty]+').')}">${WA}Cotizar ${d.n.toLowerCase()}</a>${(PROD[AD.cty]||{})[div]?`<a class="btn ghost" href="productos.html?cat=${PROD[AD.cty][div]}">Ver productos</a>`:''}</div></div>`;
-}
+let divs=DIVISIONS;
+// una tarjeta por división: lleva a sus productos o, si el país no los tiene en línea, a WhatsApp
+const tarjeta=d=>{
+  const cat=PROD[AD.cty][d.id],br=AD.marcas(...Object.keys(d.seg)),ir=cat?`href="productos.html?cat=${cat}"`:`target="_blank" rel="noopener" href="${wa(`Hola AD NAT, quisiera cotizar ${d.n.toLowerCase()} (${C[AD.cty]}).`)}"`;
+  return `<a class="cat${d.foto?' foto':''}" ${ir}>
+  <div class="esc"><h3>${d.n}</h3><p>${d.d}</p><img src="img/${d.img()}.webp" alt="" loading="lazy"${d.id==='llantas'?' width="1400" height="620"':' width="760" height="620"'}></div>
+  <div class="pie">${br.length?`<div class="mk">${br.map(AD.logo).join('')}</div>`:''}<span class="ir">${cat?'Ver productos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>':WA+'Cotizar'}${d.il?'<small>Ilustración</small>':''}</span></div></a>`;
+};
 
 /* marcas y clientes */
 $('cl').innerHTML=CLIENTS.map(([i,n])=>`<div><img src="img/c-${i}.webp" alt="${n}" loading="lazy"></div>`).join('');
@@ -255,8 +250,7 @@ const HERO={
 };
 const pais=()=>{
   const br=AD.marcas(),name=C[AD.cty];
-  divs=DIVISIONS.filter(d=>!d.seg||d.opt||AD.marcas(...Object.keys(d.seg)).length);
-  if(!divs.some(d=>d.id===div))div=divs[0].id;
+  divs=DIVISIONS.filter(d=>d.opt||AD.marcas(...Object.keys(d.seg)).length);
   document.querySelectorAll('.nPais').forEach(e=>e.textContent=name);
   $('heroF').hidden=!divs.some(d=>d.id==='filtros');
   const [f,alt]=HERO[AD.cty];
@@ -264,8 +258,7 @@ const pais=()=>{
   $('nDiv').textContent=divs.length;$('nBr').textContent=br.length;
   const sel=$('fCat').value;
   $('fCat').innerHTML=[...divs.map(d=>d.n),'Asesoría técnica','Otro'].map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('');
-  $('tabs').innerHTML=divs.map(d=>`<button class="tab" role="tab" id="t-${d.id}" data-d="${d.id}" aria-controls="panel">${d.n}</button>`).join('');
-  renderDiv();
+  $('cats').innerHTML=divs.map(tarjeta).join('');
   const conP=b=>CON_LOGO.includes(b)&&!SIN_PRODUCTOS[AD.cty].includes(b);
   $('bw').innerHTML=br.map(b=>conP(b)?`<a href="productos.html?marca=${b}" title="Ver productos ${MARCAS[b]}">${AD.logo(b)}</a>`:`<div>${AD.logo(b)}</div>`).join('');
   $('hcP').textContent=`Busque entre los productos que vendemos en ${name}. Cada uno tiene su ficha técnica y lo cotiza desde ahí.`;
