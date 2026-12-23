@@ -56,13 +56,13 @@ const fuentes = trozo(base, /<link rel="preconnect"[\s\S]*?display=swap">/, 'las
 /* los mismos estilos y guiones de productos.html, menos los del buscador. Van sin ?v= para no reescribir cientos de páginas en cada cambio */
 const sinV = a => a.map(m => m[0].replace(/\?v=\w+/, '')).join('\n');
 const estilos = sinV([...base.matchAll(/<link rel="stylesheet" href="css\/[^>]*>/g)]);
-const guiones = sinV([...base.matchAll(/<script\b[^>]*\bsrc=[^>]*><\/script>/g)].filter(m => !/js\/productos(-data)?\.js/.test(m[0])));
+const guiones = sinV([...base.matchAll(/<script\b[^>]*\bsrc=[^>]*><\/script>/g)].filter(m => !/js\/(productos(-data)?|buscar)\.js/.test(m[0])));
 const WA = trozo(leer('js/comun.js'), /<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/, 'el ícono de WhatsApp');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const botonWa = (msg, texto) => `<a class="btn red wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp.cr}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${WA}${texto}</a>`;
 
 /* ruta: [nombre, dirección] de las páginas de arriba. lista: [nombre, dirección] de lo que contiene */
-function pagina({url, titulo, desc, h1, intro, cuerpo, ruta, lista, l, extra = ''}) {
+function pagina({url, titulo, desc, h1, intro, cuerpo, ruta, lista, l, extra = '', scripts = ''}) {
   const migas = [['Inicio', ''], ...ruta, [h1, url]];
   const datos = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'BreadcrumbList', itemListElement: migas.map(([name, u], i) => ({'@type': 'ListItem', position: i + 1, name, item: SITIO + u}))},
@@ -113,7 +113,7 @@ ${cuerpo}
 ${pie}
 
 ${guiones}
-<script src="js/paginas.js"></script>
+${scripts}<script src="js/paginas.js"></script>
 </body>
 </html>
 `;
@@ -168,20 +168,32 @@ function filtroMarca(x) {
   return `<div class="fil" id="fil" role="group" aria-label="Filtrar por tipo">${porCat.size < 2 ? `<div class="chips">${todo}${ss.map(boton).join('')}</div>`
     : `<div class="chips">${todo}</div>` + [...porCat].map(([c, v]) => `<div class="fcat" data-p="${letras(v.flatMap(s => s.ps))}"><b>${CATS[c].n}</b><div class="chips">${v.map(boton).join('')}</div></div>`).join('')}</div>\n`;
 }
+/* buscador por medida, viscosidad, grupo o referencia, según lo que venda la marca. Cada sección tiene su ejemplo por país: el más repetido ahí */
+const BUSCA = {llantas: ['Medida', p => p.t], lubricantes: ['Viscosidad o nombre', p => p.f.Viscosidad], baterias: ['Grupo', p => p.f.Grupo && p.f.Grupo.split(' / ')[0]], filtros: ['Referencia o vehículo', p => p.f.Referencia],
+  neumaticos: ['Medida', p => p.f.Medida], mangueras: ['Medida', p => p.t], fajas: ['Referencia', p => p.t], escobillas: ['Largo o referencia', p => p.t], motopartes: ['Moto o pieza', p => p.f['Aplicación']]};
+function buscaMarca(x) {
+  if (x.ps.length < 8) return '';
+  const ej = Object.fromEntries(seccionesDe(x).filter(s => BUSCA[s.c]).map(s => { const [texto, dato] = BUSCA[s.c], r = {};
+    for (const [l] of PAISES) { const v = [...grupos(s.ps.filter(p => p.p.includes(l) && dato(p)), dato)].sort((a, b) => b[1].length - a[1].length)[0]; if (v) r[l] = `${texto}, ej. ${v[0]}`; }
+    return [s.id, r]; }));
+  return `<form class="find bus" id="bus" role="search" data-marca="${esc(x.n)}" data-ej="${esc(JSON.stringify(ej))}"><input id="busQ" type="search" placeholder="Buscar" aria-label="Buscar en ${esc(x.n)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn red" type="submit">Buscar</button></form>\n`;
+}
+/* lo que se puede buscar de un producto además de su nombre y su medida */
+const datosDe = ps => esc(unicos(ps.flatMap(p => p.e.map(e => e[1])).filter(v => !ps.some(p => p.t === v))).join(' '));
 function paginaMarca(x) {
   const donde = paises(x.l), h1 = x.cats.length === 1 ? `${CATS[x.cats[0]].n} ${x.n}` : `Productos ${x.n}`;
-  const cuerpo = filtroMarca(x) + seccionesDe(x).map(s => {
+  const busca = buscaMarca(x), cuerpo = busca + filtroMarca(x) + (busca && '<div id="busR" role="status"></div>\n') + seccionesDe(x).map(s => {
     const tit = x.cats.length > 1 ? [CATS[s.c].n, s.n].filter(Boolean).join(' · ') : s.n || CATS[s.c].n;
     const mods = [...grupos(s.ps, p => p.m)].sort((a, b) => !a[0].g - !b[0].g || alfa(a[0].n, b[0].n));
     return `<section class="blq" data-s="${s.id}" data-p="${letras(s.ps)}"><h2>${esc(tit)}</h2><div class="mods">${mods.map(([m, ps]) => {
       /* las llantas llevan a la página de su medida; lo demás, a su ficha técnica */
       const vistos = new Set(), en = s.c === 'llantas'
-        ? [...grupos(ps.filter(p => deProducto.has(p.i)), p => deProducto.get(p.i))].sort((a, b) => alfa(a[0].t, b[0].t)).map(([y, q]) => `<a href="${y.url}" data-p="${letras(q)}">${esc(y.t)}</a>`)
-        : ps.filter(p => { const k = (p.t || '') + p.p; return p.t && !vistos.has(k) && vistos.add(k); }).map(p => `<a href="${ficha(p)}" data-p="${p.p}">${esc(p.t)}</a>`);
-      return `<article class="mod" data-p="${letras(ps)}">${m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : ''}<div><h3><a href="${ficha(ps[0])}">${esc(m.n)}</a></h3><p>${esc(m.d || '')}</p>${en.length ? `<div class="pgs">${en.join('')}</div>` : ''}</div></article>`;
+        ? [...grupos(ps.filter(p => deProducto.has(p.i)), p => deProducto.get(p.i))].sort((a, b) => alfa(a[0].t, b[0].t)).map(([y, q]) => `<a href="${y.url}" data-p="${letras(q)}" data-i="${q[0].i}">${esc(y.t)}</a>`)
+        : ps.filter(p => { const k = (p.t || '') + p.p; return p.t && !vistos.has(k) && vistos.add(k); }).map(p => `<a href="${ficha(p)}" data-p="${p.p}" data-q="${datosDe(ps.filter(o => o.t === p.t && o.p === p.p))}">${esc(p.t)}</a>`);
+      return `<article class="mod" data-p="${letras(ps)}"${en.length ? '' : ` data-q="${datosDe(ps)}"`}>${m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : ''}<div><h3><a href="${ficha(ps[0])}">${esc(m.n)}</a></h3><p>${esc(m.d || '')}</p>${en.length ? `<div class="pgs">${en.join('')}</div>` : ''}</div></article>`;
     }).join('\n')}</div></section>`;
   }).join('\n') + `\n<div class="acts">${botonWa(`Hola AD NAT, quisiera cotizar productos ${x.n}.`, 'Cotizar ' + esc(x.n))}<a class="btn ghost" href="productos.html?marca=${x.b}">Ver en el buscador</a></div>`;
-  return pagina({url: x.url, titulo: `${h1} en ${donde}`, h1, l: x.l, cuerpo, ruta: [['Marcas', 'marcas/']],
+  return pagina({url: x.url, titulo: `${h1} en ${donde}`, h1, l: x.l, cuerpo, ruta: [['Marcas', 'marcas/']], scripts: busca && '<script src="js/buscar.js"></script>\n',
     desc: `${CATS[x.cats[0]].n}${x.cats.length > 1 ? ' y otros productos' : ''} ${x.n} en ${donde}. Vea modelos, medidas y fichas técnicas, y cotice por WhatsApp con AD NAT.`,
     intro: `${unir(x.cats.map((c, i) => i ? CATS[c].n.toLowerCase() : CATS[c].n))} ${x.n} en ${donde}.`,
     lista: unicos(x.ps.map(p => p.m)).map(m => [nombre(m), ficha(x.ps.find(p => p.m === m))])});
