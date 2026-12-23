@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ynatur1.github.io/adnat-web/sitemap.xml
+Sitemap: https://adnat.fanast.com/sitemap.xml
