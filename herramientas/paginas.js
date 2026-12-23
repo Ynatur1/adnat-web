@@ -4,8 +4,8 @@
    Los productos salen de js/productos-data.js; el encabezado y el pie, de productos.html.
    No edite a mano llantas/, marcas/ ni sitemap.xml. Si dan conflicto al unir ramas, vuelva a correrlo.
 
-   SITIO es la dirección pública (dominio propio desde 2026-12-23; GitHub redirige ynatur1.github.io/adnat-web/ aquí). */
-const SITIO = 'https://adnat.fanast.com/';
+   SITIO es la dirección pública. Cuando adnat.fanast.com funcione, cámbiela a "https://adnat.fanast.com/" y vuelva a correrlo. */
+const SITIO = 'https://ynatur1.github.io/adnat-web/';
 
 const fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..');
