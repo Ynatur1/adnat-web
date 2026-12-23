@@ -194,9 +194,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('#imp')) print();
   const n = e.target.closest('[data-add]'); if (n) { if (COT.tiene(n.dataset.add)) COT.abrir(); else COT.agregar(paraLista(porId[n.dataset.add])); return; }
   if (e.target.closest('[data-ver]')) { COT.abrir(); return; }
-  /* cotizar ahora: si no está en la lista lo agrega, y sigue al envío */
+  /* cotizar ahora: si no está en la lista lo agrega, y sigue a cotizar.html */
   if (e.target.closest('#solo')) { if (!COT.tiene(st.p)) COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); COT.abrir(); return; }
-  /* el botón Cotizar del encabezado: abre la lista o lleva a los productos */
+  /* el botón Cotizar del encabezado: abre la lista en cotizar.html o, si está vacía, lleva a los productos */
   if (!st.p && e.target.closest('.hd .btn')) { e.preventDefault(); if (COT.lineas().length) COT.abrir(); else $('filters').scrollIntoView(); return; }
   if (e.target.closest('#alista')) { COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); $('cuantos').value = 1; return; }
   const c = e.target.closest('[data-ir]'); if (c) { $('country').value = c.dataset.ir; $('country').dispatchEvent(new Event('change')); }
