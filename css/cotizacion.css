@@ -63,3 +63,24 @@ body:has(.cot[open]){overflow:hidden}
 @media(max-width:360px){.cotl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.cotg{height:56px}.cotg img{height:42px}.cotp{gap:8px}.cotq input{width:40px}}
 @media(max-height:480px){.cotc{height:auto;min-height:100%}.cotl{overflow:visible}}
 @media print{.cotb,.cot,.cotv{display:none!important}.elige label{border:0;background:var(--fog)!important;color:inherit!important;min-height:0;padding:7px 14px}.ya{display:none}}
+
+/* pregunta antes de abrir WhatsApp: ¿cotiza para una empresa? */
+.emp{width:min(460px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-top:6px solid var(--red);border-radius:22px;background:#fff;color:var(--black)}
+.emp::backdrop{background:rgba(25,20,20,.55)}
+.emp form{position:relative;padding:26px 24px 24px}
+.emp h2{font-size:22px;line-height:1.15;margin:0 44px 18px 0}
+.emp .cotx{position:absolute;right:10px;top:12px}
+.emp [hidden]{display:none}
+.empo{display:grid;gap:10px}
+.empo label{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;border:2px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer}
+.empo input{width:20px;height:20px;margin:0;accent-color:var(--red);flex:none}
+.empo label:hover{border-color:var(--black)}
+.empo label:has(:checked){border-color:var(--red)}
+#empE{margin-top:16px}
+#empE label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+#empE input{display:block;width:100%;min-height:50px;padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.empn,.empm{margin:14px 0 0;font-size:15px;font-weight:600;line-height:1.4;color:var(--steel)}
+.empm{color:var(--red);font-weight:700}
+.empn:empty,.empm:empty{display:none}
+.emp .btn{width:100%;margin-top:18px}
+@media print{.emp{display:none!important}}
