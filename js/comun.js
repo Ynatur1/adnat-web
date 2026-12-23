@@ -26,7 +26,7 @@ const AD = (() => {
   $('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
   if ($('yr')) $('yr').textContent = new Date().getFullYear();
   // pie de página: un WhatsApp por país, según js/config.js
-  if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
+  if ($('tels')) $('tels').innerHTML = Object.keys(C).filter(c => CONFIG.whatsapp[c]).map(c => `<a data-directo target="_blank" rel="noopener" href="${wa('Hola AD NAT, escribo desde ' + C[c] + '.', c)}">${WA}<span><b>${C[c]}</b>${fmt(num(c))}</span></a>`).join('');
   paint();
   /* estadísticas: medir('Evento', {dato: 'valor'}) agrega solo el país elegido. Nunca enviar nombres, teléfonos ni el texto de los mensajes.
      Cada evento y cada dato cuentan para el límite mensual del plan gratis de Umami. */
@@ -41,7 +41,8 @@ const AD = (() => {
     s.onload = () => { if (window.umami) cola.splice(0).forEach(f => f()); };
     document.head.append(s);
   }
-  // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (a) medir('WhatsApp', {desde: a.id === 'cotW' ? 'Lista de cotización' : document.title.replace(/ · AD NAT$/, '')}); });
-  return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, get cty() { return cty; }};
+  // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está; js/empresa.js agrega si es empresa o particular
+  const desde = a => a.dataset.desde || (a.id === 'cotW' ? 'Lista de cotización' : document.title.replace(/ · AD NAT$/, ''));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (a && !e.defaultPrevented) medir('WhatsApp', {desde: desde(a), ...(a.dataset.cliente && {cliente: a.dataset.cliente})}); });
+  return {C, WA, $, esc, num, fmt, wa, medir, desde, paint, marcas, logo, get cty() { return cty; }};
 })();

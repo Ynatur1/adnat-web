@@ -20,7 +20,7 @@ const COT = (() => {
   function mensaje() {
     const van = ls.filter(aqui), una = (r, k) => `${k + 1}. ${r.c} × ${r.n}${r.t ? ' ' + r.t : ''}${r.d ? ` (${r.d})` : ''}${elegida(r) ? ', ' + elegida(r) : ''}`;
     return [`Hola AD NAT, quisiera cotizar ${van.length === 1 ? 'este producto' : 'estos productos'} (${C[AD.cty]}):`, '', ...van.map(una),
-      ...(datos.nombre.trim() || datos.nota.trim() ? [''] : []), ...(datos.nombre.trim() ? ['Nombre o empresa: ' + datos.nombre.trim()] : []), ...(datos.nota.trim() ? ['Comentario: ' + datos.nota.trim()] : [])].join('\n');
+      ...(datos.nombre.trim() || datos.nota.trim() ? [''] : []), ...(datos.nombre.trim() ? ['Nombre: ' + datos.nombre.trim()] : []), ...(datos.nota.trim() ? ['Comentario: ' + datos.nota.trim()] : [])].join('\n');
   }
 
   /* ---------- botón flotante y panel ---------- */
@@ -29,7 +29,7 @@ const COT = (() => {
   boton.type = 'button'; boton.className = 'cotb'; panel.className = 'cot'; panel.setAttribute('aria-labelledby', 'cotT');
   voz.className = 'cotv'; voz.setAttribute('role', 'status');
   panel.innerHTML = `<div class="cotc"><header><h2 id="cotT">Lista de cotización</h2><button type="button" class="cotx" data-c="cerrar" aria-label="Cerrar">×</button></header>
-    <div class="cotl" id="cotS" tabindex="-1"><div id="cotL"></div><div class="cotd" id="cotD"><label for="cotN">Nombre o empresa (opcional)</label><input id="cotN" autocomplete="organization" maxlength="80"><label for="cotO">Comentario (opcional)</label><textarea id="cotO" rows="2" maxlength="400"></textarea></div></div>
+    <div class="cotl" id="cotS" tabindex="-1"><div id="cotL"></div><div class="cotd" id="cotD"><label for="cotN">Su nombre (opcional)</label><input id="cotN" autocomplete="name" maxlength="80"><label for="cotO">Comentario (opcional)</label><textarea id="cotO" rows="2" maxlength="400"></textarea></div></div>
     <footer id="cotF">
     <a class="btn red" id="cotW" target="_blank" rel="noopener"></a><div class="cota"><button type="button" class="lnk" data-c="copiar">Copiar lista</button><button type="button" class="lnk" data-c="vaciar">Vaciar lista</button></div></footer></div>`;
   document.body.append(boton, panel, voz);
