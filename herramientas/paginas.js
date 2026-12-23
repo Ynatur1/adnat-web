@@ -13,10 +13,10 @@ const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
 const trozo = (texto, re, que) => { const m = re.exec(texto); if (!m) throw new Error('No encontré ' + que); return m[0]; };
 
 const js = leer('js/productos.js');
-const {PRODUCTOS, MARCAS, CON_LOGO, CONFIG, CATS, USOS} = new Function([
+const {PRODUCTOS, MARCAS, MARCAS_PAIS, CON_LOGO, CONFIG, CATS, USOS} = new Function([
   leer('js/config.js'), leer('js/productos-data.js'),
   trozo(js, /^const svg = .*$/m, 'svg en js/productos.js'), trozo(js, /^const CATS = \{[\s\S]*?^\};/m, 'CATS en js/productos.js'), trozo(js, /^const USOS = \{[\s\S]*?^\};/m, 'USOS en js/productos.js'),
-  'return {PRODUCTOS, MARCAS, CON_LOGO, CONFIG, CATS, USOS};'].join('\n'))();
+  'return {PRODUCTOS, MARCAS, MARCAS_PAIS, CON_LOGO, CONFIG, CATS, USOS};'].join('\n'))();
 const PAISES = [['c', 'Costa Rica'], ['n', 'Nicaragua'], ['g', 'Guatemala'], ['p', 'Panamá']];
 
 /* ---------- textos ---------- */
@@ -62,7 +62,7 @@ const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const botonWa = (msg, texto) => `<a class="btn red wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp.cr}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${WA}${texto}</a>`;
 
 /* ruta: [nombre, dirección] de las páginas de arriba. lista: [nombre, dirección] de lo que contiene */
-function pagina({url, titulo, desc, h1, intro, cuerpo, ruta, lista, l}) {
+function pagina({url, titulo, desc, h1, intro, cuerpo, ruta, lista, l, extra = ''}) {
   const migas = [['Inicio', ''], ...ruta, [h1, url]];
   const datos = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'BreadcrumbList', itemListElement: migas.map(([name, u], i) => ({'@type': 'ListItem', position: i + 1, name, item: SITIO + u}))},
@@ -101,7 +101,7 @@ ${cabeza}
   <div class="in">
     <nav class="migas" aria-label="Ruta">${migas.slice(0, -1).map(([n, u]) => `<a href="${u || 'index.html'}">${esc(n)}</a>`).join('')}</nav>
     <h1 id="pT">${esc(h1)}</h1>
-    <p>${esc(intro)}</p>
+    <p>${esc(intro)}</p>${extra && '\n    ' + extra}
   </div>
 </section>
 <div class="lib"><div class="in">
@@ -157,14 +157,14 @@ ${otras.length ? `<section class="blq" data-p="${letras(otras.flatMap(y => y.ps)
 }
 
 /* ---------- una página por marca ---------- */
+const seccionesDe = x => [...grupos(x.ps, p => p.m.c + '/' + (p.m.u || ''))].map(([k, ps]) => ({c: k.split('/')[0], u: k.split('/')[1], id: k.replace(/\/$/, '').replace('/', '-'), ps}))
+  .sort((a, b) => x.cats.indexOf(a.c) - x.cats.indexOf(b.c) || ORDEN.indexOf(a.u) - ORDEN.indexOf(b.u));
 function paginaMarca(x) {
   const donde = paises(x.l), h1 = x.cats.length === 1 ? `${CATS[x.cats[0]].n} ${x.n}` : `Productos ${x.n}`;
-  const secciones = [...grupos(x.ps, p => p.m.c + '/' + (p.m.u || ''))].map(([k, ps]) => ({c: k.split('/')[0], u: k.split('/')[1], ps}))
-    .sort((a, b) => x.cats.indexOf(a.c) - x.cats.indexOf(b.c) || ORDEN.indexOf(a.u) - ORDEN.indexOf(b.u));
-  const cuerpo = secciones.map(s => {
+  const cuerpo = seccionesDe(x).map(s => {
     const tit = x.cats.length > 1 ? [CATS[s.c].n, USOS[s.u]].filter(Boolean).join(' · ') : USOS[s.u] || CATS[s.c].n;
     const mods = [...grupos(s.ps, p => p.m)].sort((a, b) => !a[0].g - !b[0].g || alfa(a[0].n, b[0].n));
-    return `<section class="blq" data-p="${letras(s.ps)}"><h2>${esc(tit)}</h2><div class="mods">${mods.map(([m, ps]) => {
+    return `<section class="blq" id="${s.id}" data-p="${letras(s.ps)}"><h2>${esc(tit)}</h2><div class="mods">${mods.map(([m, ps]) => {
       /* las llantas llevan a la página de su medida; lo demás, a su ficha técnica */
       const vistos = new Set(), en = s.c === 'llantas'
         ? [...grupos(ps.filter(p => deProducto.has(p.i)), p => deProducto.get(p.i))].sort((a, b) => alfa(a[0].t, b[0].t)).map(([y, q]) => `<a href="${y.url}" data-p="${letras(q)}">${esc(y.t)}</a>`)
@@ -187,13 +187,33 @@ const indiceMedidas = () => pagina({url: 'llantas/', titulo: `Llantas por medida
   cuerpo: ORDEN.map(u => { const v = medidas.filter(x => x.usos.includes(u)).sort((a, b) => parseFloat(a.rin || 0) - parseFloat(b.rin || 0) || alfa(a.t, b.t)); if (!v.length) return '';
     const deUso = x => letras(x.ps.filter(p => p.m.u === u));
     return `<section class="blq" data-p="${letras(v.flatMap(x => x.ps.filter(p => p.m.u === u)))}"><h2>${USOS[u]}</h2>${[...grupos(v, x => x.rin)].map(([r, xs]) => `<div class="rin" data-p="${unicos(xs.flatMap(x => [...deUso(x)])).join('')}">${r ? `<h3>Rin ${r}</h3>` : ''}<div class="pgs">${xs.map(x => `<a href="${x.url}" data-p="${deUso(x)}">${esc(x.t)}</a>`).join('')}</div></div>`).join('\n')}</section>`; }).filter(Boolean).join('\n')});
-const indiceMarcas = () => pagina({url: 'marcas/', titulo: `Marcas de llantas, lubricantes y baterías en ${TODAS}`, h1: 'Marcas', l: 'cngp', ruta: [],
+/* marcas/: una sección por país con las marcas de MARCAS_PAIS (js/config.js), agrupadas como DIVISIONS en index.html. js/paginas.js deja a la vista el país elegido */
+const DIVISIONS = new Function(trozo(leer('index.html'), /^const DIVISIONS=\[[\s\S]*?^\];/m, 'DIVISIONS en index.html') + 'return DIVISIONS;')();
+const CLAVES = {cr: 'c', ni: 'n', gt: 'g', pa: 'p'};
+/* qué productos entran en cada línea de MARCAS_PAIS */
+const LINEA = {
+  auto: m => m.c === 'llantas' && ['auto', 'suv', 'carga', 'camion'].includes(m.u), moto: m => m.c === 'llantas' && m.u === 'moto', agro: m => m.c === 'llantas' && ['agro', 'otr'].includes(m.u),
+  lubricantes: m => m.c === 'lubricantes', baterias: m => m.c === 'baterias', filtros: m => m.c === 'filtros', escobillas: m => m.c === 'escobillas',
+  partesmoto: m => m.c === 'motopartes', taller: m => m.c === 'taller', mangueras: m => m.c === 'mangueras', fajas: m => m.c === 'fajas'
+};
+for (const k of unicos(Object.values(MARCAS_PAIS).flatMap(Object.keys))) if (!LINEA[k] || !DIVISIONS.some(d => k in d.seg)) throw new Error('Falta la línea ' + k + ' en LINEA o en DIVISIONS');
+function tarjetaMarca(b, linea, l, pais) {
+  const x = marcas.find(y => y.b === b), n = MARCAS[b];
+  const cara = CON_LOGO.includes(b) ? `<img src="img/b-${b}.webp" alt="" loading="lazy"><span>${esc(n)}</span>` : `<b>${esc(n)}</b>`;
+  if (!x || !x.l.includes(l)) { const msg = `Hola AD NAT, quisiera consultar por productos ${n}`; return `<a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp[pais]}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${cara}<small>Consultar por WhatsApp</small></a>`; }
+  /* si la línea no es lo primero que se ve en la página de la marca, el enlace baja hasta ella */
+  const visibles = seccionesDe(x).filter(s => letras(s.ps).includes(l)), s = visibles.find(s => LINEA[linea](s.ps[0].m));
+  return `<a href="${x.url}${s && s !== visibles[0] ? '#' + s.id : ''}">${cara}</a>`;
+}
+const indiceMarcas = () => pagina({url: 'marcas/', titulo: `Marcas de llantas, lubricantes y baterías en ${TODAS}`, h1: 'Nuestras marcas', l: 'cngp', ruta: [],
   desc: `Marcas de llantas, lubricantes, baterías, filtros, mangueras y equipo de taller que vende AD NAT en ${TODAS}.`,
-  intro: 'Elija una marca y vea sus modelos, medidas y fichas técnicas.',
+  intro: 'Elija su país y vea las marcas que manejamos ahí.',
+  extra: `<div class="cgrid" role="group" aria-label="País">${Object.entries(CLAVES).map(([k, l]) => `<button type="button" class="cbt" data-ir="${k}" aria-pressed="false"><b>${paises(l)}</b></button>`).join('')}</div>`,
   lista: marcas.map(x => [x.n, x.url]),
-  cuerpo: Object.keys(CATS).map(c => { const v = marcas.filter(x => x.cats.includes(c)); if (!v.length) return '';
-    const deCat = x => letras(x.ps.filter(p => p.m.c === c));
-    return `<section class="blq" data-p="${unicos(v.flatMap(x => [...deCat(x)])).join('')}"><h2>${CATS[c].n}</h2><div class="ls">${v.map(x => `<a href="${x.url}" data-p="${deCat(x)}">${CON_LOGO.includes(x.b) ? `<img src="img/b-${x.b}.webp" alt="${esc(x.n)}" loading="lazy">` : `<span class="nom">${esc(x.n)}</span>`}</a>`).join('')}</div></section>`; }).filter(Boolean).join('\n')});
+  cuerpo: Object.entries(CLAVES).map(([k, l]) => `<section class="mpais" data-p="${l}" aria-labelledby="m-${k}"><h2 id="m-${k}">Marcas en ${paises(l)}</h2>
+${DIVISIONS.map(d => { const segs = Object.entries(d.seg).filter(([s]) => (MARCAS_PAIS[k][s] || []).length); if (!segs.length) return '';
+    return `<div class="mdiv"><h3>${d.n}</h3><div>${segs.map(([s, t]) => `<div class="mseg">${t ? `<h4>${t}</h4>` : ''}<div class="mlogos">${MARCAS_PAIS[k][s].map(b => tarjetaMarca(b, s, l, k)).join('')}</div></div>`).join('\n')}</div></div>`; }).filter(Boolean).join('\n')}</section>`).join('\n')})
+  .replace('<a href="marcas/">Marcas</a>', '<a href="marcas/" aria-current="page">Marcas</a>');
 
 /* ---------- escribir ---------- */
 const hoy = new Date().toISOString().slice(0, 10);
