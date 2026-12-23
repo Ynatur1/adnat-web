@@ -122,7 +122,7 @@ const rotulo = i => { const n = COT.tiene(i); return n ? `En su lista (${n})` : 
 const agrega = p => p.p.includes(PAIS[AD.cty]) ? `<button type="button" class="add${COT.tiene(p.i) ? ' si' : ''}" data-add="${p.i}" aria-label="${esc(rotulo(p.i) + ': ' + nombre(p.m) + (p.t ? ' ' + p.t : ''))}">${rotulo(p.i)}</button>` : '';
 // la referencia de un filtro (ML-3614) no se parte en dos renglones
 const entera = t => esc(t).replace(/\bM[A-Z]-[\dA-Z]+/g, '<span class="nb">$&</span>');
-const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : entera(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}${agrega(p)}</article>`;
+const tarjeta = (p, nota) => `<article class="pc"><div class="pf">${foto(p.m)}${p.m.r ? `<i class="rf">${/^il-/.test(p.m.g) ? 'Ilustración' : 'Foto de referencia'}</i>` : ''}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : CATS[p.m.c].n}</span><h3><a href="${esc(dir({p: p.i}))}" data-p="${p.i}">${p.t ? `${esc(p.t)} <small>${esc(p.m.n)}</small>` : entera(p.m.n)}</a></h3><span class="mt">${esc(corto(p))}</span>${nota ? `<span class="mt">${nota}</span>` : ''}${agrega(p)}</article>`;
 const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
 
 /* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
