@@ -47,15 +47,24 @@ button{font-family:inherit}
 
 /* bloque de búsqueda en el inicio */
 .hcat{position:relative;overflow:hidden;background:var(--black);color:#fff}
-.hcat .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hcat .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,4.4vw,64px);align-items:center}
 .hcat p{margin:16px 0 26px;font-size:clamp(16px,1.5vw,19px);max-width:48ch}
 .hcat .btn{margin-top:28px}
 .hcat .find .btn{margin:0}
-@media(max-width:900px){.hcat .in{grid-template-columns:1fr}.fan5{max-width:460px;width:100%;margin:auto}}
-.fan5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.fan5>*{grid-column:span 2;aspect-ratio:1;background:#fff;border-radius:18px;padding:14px;position:relative;transition:transform .2s}
-.fan5>:nth-child(-n+2){grid-column:span 3;aspect-ratio:4/3}
-.fan5 a:hover,.fan5 a:focus-visible{transform:translateY(-4px)}
-.fan5 img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+/* imágenes: lubricantes arriba; baterías y llantas abajo, con la misma altura */
+.fotos{display:grid;grid-template-columns:.94fr 1.333fr;gap:14px}
+.fotos a{display:block;overflow:hidden;border-radius:18px;transition:transform .2s}
+.fotos a:first-child{grid-column:1/-1;aspect-ratio:1.6}
+.fotos a:hover,.fotos a:focus-visible{transform:translateY(-4px)}
+.fotos img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hcat .in{grid-template-columns:minmax(0,1fr)}.fotos{max-width:620px;width:100%;margin:auto}}
+/* celular: una fila que se desliza */
+@media(max-width:600px){
+  .fotos{display:flex;gap:12px;width:auto;max-width:none;margin:0 calc(var(--g)*-1);padding:4px var(--g);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);scrollbar-width:none}
+  .fotos::-webkit-scrollbar{display:none}
+  .fotos a,.fotos a:first-child{flex:none;height:min(54vw,230px);scroll-snap-align:start;aspect-ratio:1.333}
+  .fotos a:first-child{aspect-ratio:1.5}
+  .fotos a:nth-child(2){aspect-ratio:.94}
+}
 .chero .porv,.hcat .porv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0;font-size:17px;font-weight:700}
 .hcat .porv .btn{margin:0}
