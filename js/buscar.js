@@ -10,7 +10,7 @@ const BUSCAR = (() => {
   const KMH = {L: 120, M: 130, N: 140, P: 150, Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300};
   /* separa las medidas, que se buscan completas y en orden, de las demás palabras; 91V o 121/118S junto a una medida es el índice de carga y velocidad */
   function separar(q) {
-    let s = plain(q), ind = null; const med = [];
+    let s = plain(q).replace(/\bTURMAN FLEX\b/g, 'TURMANFLEX'), ind = null; const med = [];
     s = s.replace(/(^|[^\d.A-Z])(\d+(?:\.\d+)?(?:\s*(?:\/|X|-|Z?R|B)\s*-?\s*\d+(?:\.\d+)?)+|\d{3} \d{2} \d{2}(?:\.5)?)(?![\dA-Z])/g, (m, a, x) => { med.push(' ' + nums(x).trim().replace(/\s+/g, ' ')); return a; });
     s = s.replace(/(^|\s)(\d{3})(\d{2})(\d{2})(?=\s|$)/g, (_, a, x, y, z) => { med.push(` ${x} ${y} ${z}`); return a; });
     if (med.length) s = s.replace(/(^|\s)(\d{2,3})(?:\/\d{2,3})?([LMNPQRSTHVWY])(?=\s|$)/, (_, a, c, v) => { ind = {c: +c, v: KMH[v]}; return a; });
