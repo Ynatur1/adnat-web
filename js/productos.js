@@ -141,10 +141,10 @@ function filtros(base) {
   if (EXTRA[st.cat]) { const [k, t] = EXTRA[st.cat], v = orden(new Set(base.filter(p => pasa(p, 'x') && p.f[k]).map(p => p.f[k]))); if (v.length > 1 || st.x) h += `<label class="sel"><select data-s="x" aria-label="${k}"><option value="">${t}</option>${op(v.map(x => [x, k === 'Rin' ? 'Rin ' + x.replace(' pulgadas', '') : x]), st.x)}</select></label>`; }
   $('fSel').innerHTML = h;
 }
-const EJEMPLOS = {cr: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Filtro Hilux', 'Escobilla 20', 'K060880'], gt: ['265/70R16', 'RXQuest', '15W-40', 'ATF'], ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
 function lista() {
   const n = C[AD.cty];
   $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica. Agregue varios a su lista y cotícelos en un solo WhatsApp.`;
+  $('q').placeholder = textoBuscar(AD.cty);
   $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
   const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
   document.body.classList.toggle('conf', !!(st.q || st.cat || st.marca));
