@@ -157,14 +157,23 @@ ${otras.length ? `<section class="blq" data-p="${letras(otras.flatMap(y => y.ps)
 }
 
 /* ---------- una página por marca ---------- */
-const seccionesDe = x => [...grupos(x.ps, p => p.m.c + '/' + (p.m.u || ''))].map(([k, ps]) => ({c: k.split('/')[0], u: k.split('/')[1], id: k.replace(/\/$/, '').replace('/', '-'), ps}))
-  .sort((a, b) => x.cats.indexOf(a.c) - x.cats.indexOf(b.c) || ORDEN.indexOf(a.u) - ORDEN.indexOf(b.u));
+/* secciones de la página de una marca: por categoría y uso; los filtros, por su dato Tipo. n es el nombre del uso, vacío si no tiene */
+const seccionesDe = x => [...grupos(x.ps, p => p.m.c + '/' + (p.m.u || (p.m.c === 'filtros' && p.f.Tipo) || ''))].map(([k, ps]) => { const [c, u] = k.split('/'); return {c, u, n: USOS[u] || u, id: slug(k), ps}; })
+  .sort((a, b) => x.cats.indexOf(a.c) - x.cats.indexOf(b.c) || !a.u - !b.u || ORDEN.indexOf(a.u) - ORDEN.indexOf(b.u) || alfa(a.n, b.n));
+/* filtro por tipo: un botón por sección de la página. js/paginas.js deja los del país elegido y muestra solo lo que se marque */
+function filtroMarca(x) {
+  const ss = seccionesDe(x), porCat = grupos(ss, s => s.c), todo = '<button type="button" data-t="">Ver todo</button>';
+  if (ss.length < 2) return '';
+  const boton = s => `<button type="button" data-t="${s.id}" data-p="${letras(s.ps)}">${esc(s.n || (porCat.get(s.c).length > 1 ? 'Otros' : CATS[s.c].n))}</button>`;
+  return `<div class="fil" id="fil" role="group" aria-label="Filtrar por tipo">${porCat.size < 2 ? `<div class="chips">${todo}${ss.map(boton).join('')}</div>`
+    : `<div class="chips">${todo}</div>` + [...porCat].map(([c, v]) => `<div class="fcat" data-p="${letras(v.flatMap(s => s.ps))}"><b>${CATS[c].n}</b><div class="chips">${v.map(boton).join('')}</div></div>`).join('')}</div>\n`;
+}
 function paginaMarca(x) {
   const donde = paises(x.l), h1 = x.cats.length === 1 ? `${CATS[x.cats[0]].n} ${x.n}` : `Productos ${x.n}`;
-  const cuerpo = seccionesDe(x).map(s => {
-    const tit = x.cats.length > 1 ? [CATS[s.c].n, USOS[s.u]].filter(Boolean).join(' · ') : USOS[s.u] || CATS[s.c].n;
+  const cuerpo = filtroMarca(x) + seccionesDe(x).map(s => {
+    const tit = x.cats.length > 1 ? [CATS[s.c].n, s.n].filter(Boolean).join(' · ') : s.n || CATS[s.c].n;
     const mods = [...grupos(s.ps, p => p.m)].sort((a, b) => !a[0].g - !b[0].g || alfa(a[0].n, b[0].n));
-    return `<section class="blq" id="${s.id}" data-p="${letras(s.ps)}"><h2>${esc(tit)}</h2><div class="mods">${mods.map(([m, ps]) => {
+    return `<section class="blq" data-s="${s.id}" data-p="${letras(s.ps)}"><h2>${esc(tit)}</h2><div class="mods">${mods.map(([m, ps]) => {
       /* las llantas llevan a la página de su medida; lo demás, a su ficha técnica */
       const vistos = new Set(), en = s.c === 'llantas'
         ? [...grupos(ps.filter(p => deProducto.has(p.i)), p => deProducto.get(p.i))].sort((a, b) => alfa(a[0].t, b[0].t)).map(([y, q]) => `<a href="${y.url}" data-p="${letras(q)}">${esc(y.t)}</a>`)
@@ -201,9 +210,9 @@ function tarjetaMarca(b, linea, l, pais) {
   const x = marcas.find(y => y.b === b), n = MARCAS[b];
   const cara = CON_LOGO.includes(b) ? `<img src="img/b-${b}.webp" alt="" loading="lazy"><span>${esc(n)}</span>` : `<b>${esc(n)}</b>`;
   if (!x || !x.l.includes(l)) { const msg = `Hola AD NAT, quisiera consultar por productos ${n}`; return `<a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp[pais]}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${cara}<small>Consultar por WhatsApp</small></a>`; }
-  /* si la línea no es lo primero que se ve en la página de la marca, el enlace baja hasta ella */
-  const visibles = seccionesDe(x).filter(s => letras(s.ps).includes(l)), s = visibles.find(s => LINEA[linea](s.ps[0].m));
-  return `<a href="${x.url}${s && s !== visibles[0] ? '#' + s.id : ''}">${cara}</a>`;
+  /* si la marca tiene más cosas que esta línea, su página abre con el filtro puesto en la línea */
+  const visibles = seccionesDe(x).filter(s => letras(s.ps).includes(l)), son = visibles.filter(s => LINEA[linea](s.ps[0].m));
+  return `<a href="${x.url}${son.length && son.length < visibles.length ? '#' + son.map(s => s.id).join(',') : ''}">${cara}</a>`;
 }
 const indiceMarcas = () => pagina({url: 'marcas/', titulo: `Marcas de llantas, lubricantes y baterías en ${TODAS}`, h1: 'Nuestras marcas', l: 'cngp', ruta: [],
   desc: `Marcas de llantas, lubricantes, baterías, filtros, mangueras y equipo de taller que vende AD NAT en ${TODAS}.`,
