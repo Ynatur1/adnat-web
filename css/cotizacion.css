@@ -66,7 +66,7 @@ body:has(.cot[open]){overflow:hidden}
 #cotD{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #cotD label{display:block;min-width:0;font-weight:800;font-size:14px}
 #cotD .ancho{grid-column:1/-1}
-#cotD [hidden]{display:none}
+#cotD[hidden],#cotD [hidden]{display:none}
 #cotD span{display:block;margin-bottom:5px}
 #cotD i{font-style:normal;font-weight:500;color:var(--steel)}
 #cotD input,#cotD select{width:100%;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
