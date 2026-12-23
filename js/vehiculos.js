@@ -80,7 +80,9 @@ function resultado() {
   $('vP').textContent = pais;
   document.title = (vs.length ? `${esBat() ? 'Batería' : 'Llantas'} para ${auto}` : 'Llantas y batería para su vehículo') + ' · AD NAT';
   document.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === st.ver));
-  const otro = `<div class="vnone"><h3>¿No encuentra su vehículo?</h3><p>Solo publicamos medidas confirmadas en documentos del fabricante o en vehículos vendidos en Costa Rica, y la lista sigue creciendo. Escríbanos la marca, el modelo y el año, y un asesor le ayuda.</p><div class="acts">${boton('Preguntar por mi vehículo', `Hola AD NAT, necesito llantas o batería para mi vehículo (${pais}). Marca, modelo y año: `)}</div></div>`;
+  /* sin baterías publicadas en ese país, el botón abre todos los productos */
+  const cat = esBat() ? 'baterias' : 'llantas', hay = delPais().some(p => mod(p).c === cat);
+  const otro = `<div class="vnone"><h3>¿No encuentra su vehículo?</h3><p>Búsquelo directamente en nuestros productos: por ${esBat() ? 'grupo, marca o tipo' : 'medida, marca o tipo'}.</p><div class="acts"><a class="btn red" href="productos.html${hay ? '?cat=' + cat : ''}">Buscar en productos</a></div></div>`;
   const lee = n => `<div class="vlee">${COSTADO}<div><h3>Antes de comprar, revise su llanta</h3><p>${n > 1 ? 'Este vehículo salió con varias medidas según la versión. ' : ''}La medida está impresa en el costado, como 205/55R16. Si la suya es distinta, puede que otro dueño haya cambiado los rines o que su versión sea de otro mercado.</p></div></div>`;
   if (!vs.length) { $('vR').innerHTML = (esBat() ? leeBat() : lee(1)) + otro; return; }
   if (esBat()) { $('vR').innerHTML = resBaterias(auto, otro); return; }
