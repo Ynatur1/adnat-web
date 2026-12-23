@@ -46,3 +46,14 @@
 .mlogos small{margin-top:-6px;font-size:13px;font-weight:600;line-height:1.25;color:var(--steel)}
 @media(max-width:800px){.mdiv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.mlogos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mlogos a{min-height:122px;padding:16px 10px 14px}.mlogos img{height:44px}}
+
+/* marcas/<marca>/: filtro por tipo */
+.fil{display:grid;gap:16px;margin-bottom:clamp(28px,3.5vw,40px)}
+.fil[hidden]{display:none}
+.fcat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 20px;align-items:start}
+.fcat[hidden]{display:none}
+.fcat b{padding-top:9px;font-size:15px;line-height:1.55}
+.fil .chips [hidden]{display:none}
+.fil~.blq{margin-top:0}
+.fil~.blq:not([hidden])~.blq:not([hidden]){margin-top:clamp(36px,5vw,60px)}
+@media(max-width:760px){.fcat{grid-template-columns:minmax(0,1fr)}.fcat b{padding-top:0}}
