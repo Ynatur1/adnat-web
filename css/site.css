@@ -218,6 +218,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .gc p{margin:0;color:var(--steel)}
 .gc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .gc li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--fog)}
+/* tarjeta con enlace: el ::after del enlace cubre toda la tarjeta */
+.gc.va{position:relative;transition:border-color .2s}.gc.va:hover{border-color:var(--red)}
+.gc .ir{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-weight:800;font-size:15px;color:var(--red);text-decoration:none}
+.gc .ir::after{content:"";position:absolute;inset:0;border-radius:24px}
+.gc .ir:focus-visible{outline:none}.gc .ir:focus-visible::after{outline:3px solid var(--red);outline-offset:3px}
+.gc .ir svg{width:19px;height:19px;flex:none;transition:transform .2s}.gc.va:hover .ir svg{transform:translateX(3px)}
 .shops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
 .shops figure{margin:0}
 .shops img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
