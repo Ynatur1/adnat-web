@@ -32,13 +32,7 @@ const EXTRA = {llantas: ['Rin', 'Todos los rines'], lubricantes: ['Viscosidad', 
 const PASO = 48;
 
 /* ---------- buscador ---------- */
-const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/×/g, 'X').replace(/[–−]/g, '-').replace(/,/g, '.');
-/* 205/55R16, 205 55 16 y 31x10.50R15 quedan como "205 55 16" y "31 10.5 15" */
-const nums = s => s.replace(/(\d)\s*(?:\/|X|-|Z?R(?:F)?-?|B-?)\s*(?=\d)/g, '$1 ').replace(/(\d+\.\d*?)0+(?!\d)/g, '$1').replace(/\.(?!\d)/g, ' ');
-const visc = s => s.replace(/\b(\d{1,2})W[\s/-]?(\d{2})\b/g, '$1W$2');
-const stem = w => w.length > 4 && /[A-Z]S$/.test(w) ? w.replace(/([BCDFGJLNRZ])ES$|S$/, '$1') : w;
-const toks = s => (nums(visc(s)).match(/[A-Z0-9.]+/g) || []);
-const STOP = new Set('DE LA EL LOS LAS UN UNA Y O EN CON PARA POR DEL AL A'.split(' '));
+const {plain, nums, toks, stem, separar} = BUSCAR;
 const nombre = m => (m.b && !m.n.toUpperCase().includes(MARCAS[m.b].toUpperCase()) ? MARCAS[m.b] + ' ' : '') + m.n;
 for (const p of TODOS) {
   p.m = MODELOS[p.m]; p.f = Object.fromEntries(p.e.map(([k, v]) => [DATO[k], v]));
@@ -47,14 +41,6 @@ for (const p of TODOS) {
   p.s = ' ' + toks(plain((p.t || '') + ' ' + p.m.n + ' ' + (p.f.Medida || ''))).join(' ') + ' ';
 }
 const porId = Object.fromEntries(TODOS.map(p => [p.i, p]));
-/* separa las medidas, que se buscan completas y en orden, de las demás palabras; 91V o 121/118S junto a una medida es el índice de carga y velocidad */
-function separar(q) {
-  let s = plain(q), ind = null; const med = [];
-  s = s.replace(/(^|[^\d.A-Z])(\d+(?:\.\d+)?(?:\s*(?:\/|X|-|Z?R|B)\s*-?\s*\d+(?:\.\d+)?)+|\d{3} \d{2} \d{2}(?:\.5)?)(?![\dA-Z])/g, (m, a, x) => { med.push(' ' + nums(x).trim().replace(/\s+/g, ' ')); return a; });
-  s = s.replace(/(^|\s)(\d{3})(\d{2})(\d{2})(?=\s|$)/g, (_, a, x, y, z) => { med.push(` ${x} ${y} ${z}`); return a; });
-  if (med.length) s = s.replace(/(^|\s)(\d{2,3})(?:\/\d{2,3})?([LMNPQRSTHVWY])(?=\s|$)/, (_, a, c, v) => { ind = {c: +c, v: KMH[v]}; return a; });
-  return {med, ws: toks(s).filter(w => !STOP.has(w)).map(stem), ind};
-}
 function buscar(q, list) {
   const {med, ws, ind} = separar(q);
   if (!med.length && !ws.length) return list;
@@ -67,7 +53,6 @@ function buscar(q, list) {
    Mismo rin, diámetro total con 2 % de diferencia como máximo, ancho con 8 % como máximo, y carga y velocidad
    iguales o mayores que las de la medida buscada. Las de carga reforzada (LT o C) solo se comparan entre ellas.
    p.a: {k medida, w ancho, d diámetro en mm, r rin, c índice de carga, v km/h, l reforzada} */
-const KMH = {L: 120, M: 130, N: 140, P: 150, Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300};
 const clave = t => nums(plain(t)).trim().replace(/\s+/g, ' ');
 const porMedida = new Map();
 for (const p of TODOS) {
@@ -141,10 +126,10 @@ function filtros(base) {
   if (EXTRA[st.cat]) { const [k, t] = EXTRA[st.cat], v = orden(new Set(base.filter(p => pasa(p, 'x') && p.f[k]).map(p => p.f[k]))); if (v.length > 1 || st.x) h += `<label class="sel"><select data-s="x" aria-label="${k}"><option value="">${t}</option>${op(v.map(x => [x, k === 'Rin' ? 'Rin ' + x.replace(' pulgadas', '') : x]), st.x)}</select></label>`; }
   $('fSel').innerHTML = h;
 }
-const EJEMPLOS = {cr: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Filtro Hilux', 'Escobilla 20', 'K060880'], gt: ['265/70R16', 'RXQuest', '15W-40', 'ATF'], ni: ['265/70R16', 'Grandtrek AT5', '20W-50', 'Batería 31', '18.4-34'], pa: ['110/70-17', 'Geomax', 'ATF', 'Batería 27']};
 function lista() {
   const n = C[AD.cty];
   $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica. Agregue varios a su lista y cotícelos en un solo WhatsApp.`;
+  $('q').placeholder = textoBuscar(AD.cty);
   $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
   const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
   document.body.classList.toggle('conf', !!(st.q || st.cat || st.marca));

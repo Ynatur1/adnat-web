@@ -14,8 +14,12 @@ button{font-family:inherit}
 .find:focus-within{box-shadow:0 0 0 4px var(--red)}
 .find input{flex:1;border:0;background:none;color:var(--black);padding:0 8px 0 20px;font-size:18px;font-weight:700;min-height:50px;outline:none;-webkit-appearance:none;appearance:none}
 .find input::placeholder{color:var(--steel);font-weight:500}
+.find input:placeholder-shown{text-overflow:ellipsis}
+@media(max-width:480px){.find input{min-width:0;padding:0 2px 0 14px}.find input::placeholder{font-size:14.5px}.find .btn{padding-inline:20px}}
 .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .try button,.try a{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid #6b5f5f;background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.try span{align-self:center;font-weight:700;font-size:14px;margin-right:4px}
+.try.ej a{background:#fff2;border-color:transparent}
 .try button:hover,.try a:hover{border-color:#fff}
 
 /* filtros */

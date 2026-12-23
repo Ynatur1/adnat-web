@@ -57,3 +57,13 @@
 .fil~.blq{margin-top:0}
 .fil~.blq:not([hidden])~.blq:not([hidden]){margin-top:clamp(36px,5vw,60px)}
 @media(max-width:760px){.fcat{grid-template-columns:minmax(0,1fr)}.fcat b{padding-top:0}}
+
+/* marcas/<marca>/: buscador por medida */
+.bus{margin-bottom:22px;border:2px solid var(--black)}
+.busn{margin:0 0 22px;font-weight:700;color:var(--steel)}
+#busR .otro{margin:0}
+#busR .pgs a{background:#fff}
+#busR .pgs a:hover{background:var(--red)}
+.bus~.blq{margin-top:0}
+.bus~.blq:not([hidden])~.blq:not([hidden]){margin-top:clamp(36px,5vw,60px)}
+.bus~.acts{margin-top:32px}

@@ -70,3 +70,15 @@ const MARCAS = {
 const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "powermax", "fullpower", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
 // Marcas sin productos en línea en ese país: su logo no lleva a productos.html.
 const SIN_PRODUCTOS = { cr: [], ni: ["larsson"], gt: ["maxam", "turman"], pa: ["roadx", "maxam"] };
+// Búsquedas de ejemplo por país. Las primeras (llanta, aceite, batería) salen también en el inicio.
+// Pruebe cada una en productos.html antes de cambiarla: tiene que dar resultados en ese país.
+const EJEMPLOS = {
+  cr: ["Llanta 265/70R16", "Aceite 20W-50", "Batería 27", "Filtro Hilux", "Escobilla 20", "K060880"],
+  ni: ["Llanta 265/70R16", "Aceite 20W-50", "Batería 27", "Grandtrek AT5", "18.4-34"],
+  gt: ["Llanta 265/70R16", "Aceite 20W-50", "RXQuest", "ATF"],
+  pa: ["Llanta 265/70R16", "Aceite 20W-50", "Batería 27", "110/70-17", "Geomax"]
+};
+// los que nombran una línea: "Llanta 265/70R16", "Aceite 20W-50"...
+const ejemplosInicio = c => EJEMPLOS[c].filter(x => /^(Llanta|Aceite|Batería) /.test(x));
+// texto dentro del buscador: "Llanta, aceite o batería"
+const textoBuscar = c => ejemplosInicio(c).map((x, i) => i ? x.split(" ")[0].toLowerCase() : x.split(" ")[0]).join(", ").replace(/, ([^,]+)$/, " o $1");
