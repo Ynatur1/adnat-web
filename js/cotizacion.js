@@ -29,7 +29,11 @@ const COT = (() => {
     <div class="cotl" id="cotS" tabindex="-1"><div id="cotL"></div></div>
     <footer id="cotF">
     <form id="cotQ" novalidate><fieldset><legend>¿Para quién es la cotización?</legend><label><input type="radio" name="tipo" value="Empresa">Una empresa</label><label><input type="radio" name="tipo" value="Particular">Una persona</label></fieldset>
-    <div id="cotD"><input name="empresa" aria-label="Nombre de la empresa" placeholder="Nombre de la empresa" autocomplete="organization" maxlength="100"><input name="nombre" aria-label="Su nombre" placeholder="Su nombre" autocomplete="name" maxlength="80"></div>
+    <div id="cotD"><label data-emp class="ancho"><span>Empresa o razón social</span><input name="empresa" autocomplete="organization" maxlength="100"></label>
+      <label data-emp id="cotDT"><span>Tipo de cédula</span><select name="doctipo"></select></label>
+      <label data-emp id="cotDN"><span></span><input name="doc" autocomplete="off" maxlength="30"></label>
+      <label id="cotDC"><span>Persona de contacto</span><input name="nombre" autocomplete="name" maxlength="80"></label>
+      <label data-emp><span>Puesto <i>(opcional)</i></span><input name="puesto" autocomplete="organization-title" maxlength="60" placeholder="Ej.: Jefe de flota"></label></div>
     <p id="cotE" role="alert" hidden></p><button class="btn red" type="submit">${AD.WA}Enviar por WhatsApp</button></form><div class="cota"><button type="button" class="lnk" data-c="copiar">Copiar lista</button><button type="button" class="lnk" data-c="vaciar">Vaciar lista</button></div></footer></div>`;
   document.body.append(boton, panel, voz);
   const q = s => panel.querySelector(s);
@@ -58,26 +62,43 @@ const COT = (() => {
   /* ---------- quién cotiza. Se recuerda solo en el navegador del cliente ---------- */
   const form = q('#cotQ'), campo = form.elements, QUIEN = 'adnat-cliente';
   const otro = () => campo.tipo.value === 'Particular' && CONFIG.particulares?.[AD.cty];
+  /* documento de la empresa en cada país: [nombre en el mensaje, ejemplo, revisión, aviso]. Con varios tipos, el cliente elige */
+  const DOC = {
+    cr: {'Jurídica': ['Cédula jurídica', '3-101-123456', /^\d{10}$/, 'La cédula jurídica tiene 10 dígitos.'], 'Física': ['Cédula física', '1-0234-0567', /^\d{9}$/, 'La cédula física tiene 9 dígitos, con los ceros.'], 'DIMEX': ['DIMEX', '155812345678', /^\d{11,12}$/, 'El DIMEX tiene 11 o 12 dígitos.']},
+    ni: {RUC: ['RUC', 'J0310000000000', /^[A-Z0-9]{14}$/, 'El RUC tiene 14 caracteres.']},
+    gt: {NIT: ['NIT', '1234567-8', /^\d{5,12}[0-9K]$/, 'Revise el NIT. Escríbalo completo, con el dígito verificador.']},
+    pa: {RUC: ['RUC', '155612345-2-2015 DV 12', /^[A-Z0-9]{5,25}$/, 'Revise el RUC.']}
+  };
+  const doc = () => DOC[AD.cty][campo.doctipo.value];
+  let docPais = '';
   function quien() {
-    const t = campo.tipo.value;
-    q('#cotD').hidden = !t; campo.empresa.hidden = t !== 'Empresa';
+    const t = campo.tipo.value, emp = t === 'Empresa', tipos = Object.keys(DOC[AD.cty]);
+    /* el documento cambia con el país: el de otro país no sirve */
+    if (docPais !== AD.cty) { docPais = AD.cty; campo.doctipo.innerHTML = tipos.map(x => `<option>${x}</option>`).join(''); campo.doc.value = ''; }
+    q('#cotD').hidden = !t; panel.classList.toggle('emp', emp);
+    form.querySelectorAll('[data-emp]').forEach(x => { x.hidden = !emp; });
+    if (tipos.length < 2) q('#cotDT').hidden = true;
+    q('#cotDN').classList.toggle('ancho', tipos.length < 2); q('#cotDN span').textContent = tipos.length < 2 ? tipos[0] : 'Número de cédula'; campo.doc.placeholder = 'Ej.: ' + doc()[1];
+    q('#cotDC').classList.toggle('ancho', !emp); q('#cotDC span').hidden = !emp; campo.nombre.placeholder = emp ? '' : 'Su nombre'; campo.nombre.setAttribute('aria-label', emp ? 'Persona de contacto' : 'Su nombre');
   }
   const falla = (el, t) => { q('#cotE').textContent = t; q('#cotE').hidden = false; el.focus(); };
   form.addEventListener('input', () => { q('#cotE').hidden = true; });
-  form.addEventListener('change', quien);
+  form.addEventListener('change', e => { quien(); if (e.target.name === 'tipo') q('#cotQ [type=submit]').scrollIntoView({block: 'nearest'}); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const tipo = campo.tipo.value, nombre = campo.nombre.value.trim(), empresa = tipo === 'Empresa' ? campo.empresa.value.trim() : '', o = otro();
     if (!tipo) return falla(campo.tipo[0], 'Elija si es para una empresa o una persona.');
-    if (tipo === 'Empresa' && !empresa) return falla(campo.empresa, 'Escriba el nombre de la empresa.');
-    if (!nombre) return falla(campo.nombre, 'Escriba su nombre.');
-    try { localStorage.setItem(QUIEN, JSON.stringify({tipo, nombre, empresa: campo.empresa.value.trim()})); } catch (x) {}
-    const saludo = `Hola ${o ? o.nombre : 'AD NAT'}, soy ${nombre}${empresa ? ` de ${empresa}` : ''}. `;
-    const texto = [...(pide ? [saludo + pide] : [saludo + 'Quisiera cotizar:', mensaje()]), `${pide ? 'Les escribo desde' : 'Vi los productos en'} ${o ? 'la página de AD NAT' : 'su página'}. ¡Gracias!`].join('\n\n');
+    if (tipo === 'Empresa' && !empresa) return falla(campo.empresa, 'Escriba la empresa o razón social.');
+    const d = doc(), num = campo.doc.value.trim(), puesto = campo.puesto.value.trim();
+    if (empresa && !d[2].test(num.toUpperCase().replace(/[^A-Z0-9]/g, ''))) return falla(campo.doc, num ? d[3] : `Escriba el número de ${d[0].replace('Cédula', 'cédula')}.`);
+    if (!nombre) return falla(campo.nombre, empresa ? 'Escriba la persona de contacto.' : 'Escriba su nombre.');
+    try { localStorage.setItem(QUIEN, JSON.stringify({tipo, nombre, empresa: campo.empresa.value.trim(), pais: AD.cty, doctipo: campo.doctipo.value, doc: num, puesto})); } catch (x) {}
+    const saludo = `Hola ${o ? o.nombre : 'AD NAT'}, soy ${nombre}. `;
+    const texto = [...(pide ? [saludo + pide] : [saludo + 'Quisiera cotizar:', mensaje()]), ...(empresa ? [`Empresa: ${empresa}\n${d[0]}: ${num}\nContacto: ${nombre}${puesto && `, ${puesto}`}`] : []), `${pide ? 'Les escribo desde' : 'Vi los productos en'} la página de AD NAT. ¡Gracias!`].join('\n\n');
     AD.medir('WhatsApp', {desde: pide ? document.title.replace(/ · AD NAT$/, '') : 'Lista de cotización', cliente: tipo});
     window.open(o ? `https://wa.me/${o.whatsapp}?text=${encodeURIComponent(texto)}` : AD.wa(texto), '_blank', 'noopener');
   });
-  try { const g = JSON.parse(localStorage.getItem(QUIEN)); if (['Empresa', 'Particular'].includes(g?.tipo)) { campo.tipo.value = g.tipo; campo.nombre.value = g.nombre || ''; campo.empresa.value = g.empresa || ''; } } catch (e) {}
+  try { const g = JSON.parse(localStorage.getItem(QUIEN)); if (['Empresa', 'Particular'].includes(g?.tipo)) { campo.tipo.value = g.tipo; campo.nombre.value = g.nombre || ''; campo.empresa.value = g.empresa || ''; campo.puesto.value = g.puesto || ''; quien(); if (g.pais === AD.cty && g.doc) { if (DOC[AD.cty][g.doctipo]) campo.doctipo.value = g.doctipo; campo.doc.value = g.doc; quien(); } } } catch (e) {}
 
   const cambio = () => { guardar(); pintar(); document.dispatchEvent(new Event('cotizacion')); };
   const abrir = (texto = '', nombre = '') => { antes = null; pide = texto; if (nombre) campo.nombre.value = nombre; q('#cotE').hidden = true; pintar(); if (!panel.open) panel.showModal(); q('#cotS').scrollTop = 0; };
