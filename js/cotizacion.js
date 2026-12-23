@@ -3,7 +3,7 @@
    Cada renglón: {i producto, n nombre, t medida, d datos cortos, g foto, p países, v presentaciones [[nombre, países]], s presentación elegida, c cantidad} */
 const COT = (() => {
   const {C, esc} = AD, CLAVE = 'adnat-cotizacion', MAX = 60, PAIS = {cr: 'c', ni: 'n', gt: 'g', pa: 'p'};
-  let ls = [], antes = null;
+  let ls = [], antes = null, sitio = null;
   const cant = v => Math.min(9999, Math.max(1, parseInt(v, 10) || 1));
   const leer = () => {
     let o; try { o = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return; }
@@ -41,12 +41,14 @@ const COT = (() => {
       ${ok ? '' : `<p>No está disponible en ${C[AD.cty]} y no se incluye en la cotización.</p>`}
       <div class="cotp">${ok ? contador(r.c) : ''}<button type="button" class="lnk" data-c="quitar" aria-label="Quitar ${esc(r.n)}">Quitar</button></div></div></li>`;
   };
+  const deshacer = () => antes ? `<p class="cotu">${antes.txt} <button type="button" class="lnk" data-c="deshacer">Deshacer</button></p>` : '';
   function pintar() {
+    if (sitio) sitio.innerHTML = deshacer() + (ls.length ? `<ul>${ls.map(renglon).join('')}</ul>` : '');
     const n = ls.filter(aqui).length;
     boton.hidden = !ls.length; document.body.classList.toggle('con-lista', !!ls.length);
     boton.innerHTML = `${ICONO}<span>Ver lista</span><b>${ls.length}</b>`;
     boton.setAttribute('aria-label', `Ver lista de cotización, ${cuantos(ls.length)}`);
-    q('#cotL').innerHTML = (antes ? `<p class="cotu">${antes.txt} <button type="button" class="lnk" data-c="deshacer">Deshacer</button></p>` : '')
+    q('#cotL').innerHTML = deshacer()
       + (ls.length ? `<ul>${ls.map(renglon).join('')}</ul>` : '<div class="cot0"><p>Su lista está vacía. Agregue productos y pídalos todos en una sola cotización.</p><a class="btn" href="productos.html">Ver productos</a></div>');
     q('#cotF').hidden = !ls.length; q('#cotW').hidden = !n;
     q('#cotW').textContent = `Cotizar ${cuantos(n)}`;
@@ -54,7 +56,8 @@ const COT = (() => {
   }
   const cambio = () => { guardar(); pintar(); document.dispatchEvent(new Event('cotizacion')); };
   const abrir = () => { antes = null; pintar(); if (!panel.open) panel.showModal(); q('#cotS').scrollTop = 0; };
-  const quitar = (nuevas, txt) => { antes = {ls, txt}; ls = nuevas; cambio(); q('#cotS').focus({preventScroll: true}); };
+  const enfocar = () => (panel.open ? q('#cotS') : sitio)?.focus({preventScroll: true});
+  const quitar = (nuevas, txt) => { antes = {ls, txt}; ls = nuevas; cambio(); enfocar(); };
 
   /* agrega c unidades; si el producto ya está con esa presentación, las suma. Devuelve false si la lista está llena */
   function agregar(r, s = '', c = 1) {
@@ -67,16 +70,16 @@ const COT = (() => {
   function actualizar(f) { ls = ls.map(r => ({...r, ...(f(r.i) || {p: ''})})); guardar(); pintar(); }
 
   boton.addEventListener('click', abrir);
-  panel.addEventListener('click', e => {
+  const clic = e => {
     if (e.target === panel) { panel.close(); return; }
     const b = e.target.closest('button[data-c]'), li = e.target.closest('[data-r]'), k = li && +li.dataset.r; if (!b) return;
     const a = b.dataset.c;
     if (a === 'cerrar') panel.close();
     if (a === 'quitar') quitar(ls.filter((_, j) => j !== k), `Quitó ${esc(ls[k].n)}.`);
     if (a === 'vaciar') quitar([], 'Vació la lista.');
-    if (a === 'deshacer') { ls = antes.ls; antes = null; cambio(); q('#cotS').focus({preventScroll: true}); }
+    if (a === 'deshacer') { ls = antes.ls; antes = null; cambio(); enfocar(); }
     if (a === 'copiar') navigator.clipboard.writeText(mensaje()).then(() => { b.textContent = 'Lista copiada'; }, () => { b.textContent = 'No se pudo copiar'; }).then(() => setTimeout(() => { b.textContent = 'Copiar lista'; }, 2500));
-  });
+  };
   /* en cotizar.html el botón solo cierra el panel: el formulario ya está detrás */
   q('#cotW').addEventListener('click', e => { if (document.getElementById('qform')) { e.preventDefault(); panel.close(); } });
   /* todo botón de cotizar por WhatsApp lleva al formulario con su texto; los que llevan data-directo (contacto general) abren WhatsApp */
@@ -87,17 +90,26 @@ const COT = (() => {
     t = t.charAt(0).toUpperCase() + t.slice(1); location.href = 'cotizar.html' + (t ? '?pide=' + encodeURIComponent(t) : '');
   }, true);
   panel.addEventListener('close', () => { antes = null; });
-  panel.addEventListener('change', e => {
+  const eligePres = e => {
     if (e.target.dataset.c !== 'pres') return;
     const k = +e.target.closest('[data-r]').dataset.r, r = ls[k], s = e.target.value, otra = ls.find((x, j) => j !== k && x.i === r.i && x.s === s);
     if (otra) { otra.c = cant(otra.c + r.c); ls = ls.filter(x => x !== r); } else r.s = s;
-    antes = null; cambio(); q(`[data-r="${ls.indexOf(otra || r)}"] select`)?.focus({preventScroll: true});
-  });
-  /* contadores del panel y de la ficha: los botones y el campo actualizan sin volver a dibujar */
-  const anotar = el => { const li = el.closest('.cot [data-r]'); if (li) { ls[+li.dataset.r].c = cant(el.value); guardar(); document.dispatchEvent(new Event('cotizacion')); } };
+    antes = null; cambio(); (panel.open ? panel : sitio).querySelector(`[data-r="${ls.indexOf(otra || r)}"] select`)?.focus({preventScroll: true});
+  };
+  panel.addEventListener('click', clic); panel.addEventListener('change', eligePres);
+  /* cotizar.html muestra la misma lista dentro de la página, en vez del panel */
+  const montar = el => { sitio = el; el.tabIndex = -1; el.addEventListener('click', clic); el.addEventListener('change', eligePres); pintar(); };
+  /* contadores de la lista (data-r: renglón), de js/elegir.js (data-i: producto) y de la ficha: actualizan sin volver a dibujar el contador que se usa */
+  const anotar = el => {
+    const li = el.closest('[data-r]'), i = el.closest('[data-i]')?.dataset.i, r = li ? ls[+li.dataset.r] : i && ls.find(x => x.i === i); if (!r) return;
+    r.c = cant(el.value); guardar(); if (!li) pintar(); document.dispatchEvent(new Event('cotizacion'));
+  };
   document.addEventListener('click', e => {
     const b = e.target.closest('.cotq button'); if (!b) return;
-    const el = b.parentNode.querySelector('input'); el.value = cant(cant(el.value) + (b.dataset.c === 'mas' ? 1 : -1)); anotar(el);
+    const el = b.parentNode.querySelector('input'), i = b.closest('[data-i]')?.dataset.i;
+    /* al elegir productos, bajar de 1 lo quita de la lista */
+    if (i && b.dataset.c === 'menos' && cant(el.value) === 1) { ls = ls.filter(r => r !== ls.find(x => x.i === i)); antes = null; cambio(); return; }
+    el.value = cant(cant(el.value) + (b.dataset.c === 'mas' ? 1 : -1)); anotar(el);
   });
   document.addEventListener('input', e => { if (e.target.matches('.cotq input')) anotar(e.target); });
   document.addEventListener('focusout', e => { if (e.target.matches('.cotq input')) e.target.value = cant(e.target.value); });
@@ -106,5 +118,7 @@ const COT = (() => {
   /* al volver con el botón Atrás, el navegador puede mostrar la página como estaba antes de los cambios */
   addEventListener('pageshow', e => { if (e.persisted) { leer(); pintar(); document.dispatchEvent(new Event('cotizacion')); } });
   leer(); pintar();
-  return {agregar, actualizar, abrir, contador, cant, lineas, vaciar: () => { ls = []; antes = null; cambio(); }, tiene: i => ls.filter(r => r.i === i).reduce((n, r) => n + r.c, 0)};
+  /* renglones del país elegido, con foto, para el resumen de cotizar.html */
+  const ver = () => ls.filter(aqui).map(r => ({i: r.i, n: r.n, t: r.t, g: r.g, c: r.c, s: elegida(r), falta: pres(r).length > 1 && !elegida(r)}));
+  return {montar, ver, agregar, actualizar, abrir, contador, cant, lineas, vaciar: () => { ls = []; antes = null; cambio(); }, tiene: i => ls.filter(r => r.i === i).reduce((n, r) => n + r.c, 0)};
 })();

@@ -12,10 +12,10 @@ const RAIZ = path.resolve(__dirname, '..');
 const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
 const trozo = (texto, re, que) => { const m = re.exec(texto); if (!m) throw new Error('No encontré ' + que); return m[0]; };
 
-const js = leer('js/productos.js');
+const js = leer('js/catalogo.js');
 const {PRODUCTOS, MARCAS, MARCAS_PAIS, CON_LOGO, CONFIG, CATS, USOS} = new Function([
   leer('js/config.js'), leer('js/productos-data.js'),
-  trozo(js, /^const svg = .*$/m, 'svg en js/productos.js'), trozo(js, /^const CATS = \{[\s\S]*?^\};/m, 'CATS en js/productos.js'), trozo(js, /^const USOS = \{[\s\S]*?^\};/m, 'USOS en js/productos.js'),
+  trozo(js, /^const svg = .*$/m, 'svg en js/catalogo.js'), trozo(js, /^const CATS = \{[\s\S]*?^\};/m, 'CATS en js/catalogo.js'), trozo(js, /^const USOS = \{[\s\S]*?^\};/m, 'USOS en js/catalogo.js'),
   'return {PRODUCTOS, MARCAS, MARCAS_PAIS, CON_LOGO, CONFIG, CATS, USOS};'].join('\n'))();
 const PAISES = [['c', 'Costa Rica'], ['n', 'Nicaragua'], ['g', 'Guatemala'], ['p', 'Panamá']];
 
@@ -56,7 +56,7 @@ const fuentes = trozo(base, /<link rel="preconnect"[\s\S]*?display=swap">/, 'las
 /* los mismos estilos y guiones de productos.html, menos los del buscador. Van sin ?v= para no reescribir cientos de páginas en cada cambio */
 const sinV = a => a.map(m => m[0].replace(/\?v=\w+/, '')).join('\n');
 const estilos = sinV([...base.matchAll(/<link rel="stylesheet" href="css\/[^>]*>/g)]);
-const guiones = sinV([...base.matchAll(/<script\b[^>]*\bsrc=[^>]*><\/script>/g)].filter(m => !/js\/(productos(-data)?|buscar)\.js/.test(m[0])));
+const guiones = sinV([...base.matchAll(/<script\b[^>]*\bsrc=[^>]*><\/script>/g)].filter(m => !/js\/(productos(-data)?|buscar|catalogo)\.js/.test(m[0])));
 const WA = trozo(leer('js/comun.js'), /<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/, 'el ícono de WhatsApp');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const botonWa = (msg, texto) => `<a class="btn red wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp.cr}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${WA}${texto}</a>`;
@@ -132,7 +132,7 @@ function explicar(t) {
   return [];
 }
 /* los datos cortos y lo que se guarda en la lista de cotización, igual que en productos.html */
-const {corto, paraLista} = new Function('DATO', 'TODOS', 'nombre', [trozo(js, /^const CLAVE = .*$/m, 'CLAVE en js/productos.js'), trozo(js, /^const corto = .*$/m, 'corto en js/productos.js'), trozo(js, /^const gemelos = .*$/m, 'gemelos en js/productos.js'), trozo(js, /^const paraLista = [\s\S]*?^\};/m, 'paraLista en js/productos.js'), 'return {corto, paraLista};'].join('\n'))(PRODUCTOS.k, TODOS, nombre);
+const {corto, paraLista} = new Function('DATO', 'TODOS', 'nombre', [trozo(js, /^const CLAVE = .*$/m, 'CLAVE en js/catalogo.js'), trozo(js, /^const corto = .*$/m, 'corto en js/catalogo.js'), trozo(js, /^const gemelos = .*$/m, 'gemelos en js/catalogo.js'), trozo(js, /^const paraLista = [\s\S]*?^\};/m, 'paraLista en js/catalogo.js'), 'return {corto, paraLista};'].join('\n'))(PRODUCTOS.k, TODOS, nombre);
 const usosDe = x => unir(x.usos.map(u => USOS[u] === 'SUV y pickup' || USOS[u] === 'ATV y UTV' ? USOS[u] : USOS[u].toLowerCase()));
 
 function paginaMedida(x) {
