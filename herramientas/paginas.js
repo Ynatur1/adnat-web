@@ -4,8 +4,8 @@
    Los productos salen de js/productos-data.js; el encabezado y el pie, de productos.html.
    No edite a mano llantas/, marcas/ ni sitemap.xml. Si dan conflicto al unir ramas, vuelva a correrlo.
 
-   SITIO es la dirección pública (dominio propio; GitHub redirige ynatur1.github.io/adnat-web/ aquí). */
-const SITIO = 'https://adnat.fanast.com/';
+   SITIO es la dirección pública (fanast.com; GitHub redirige www.fanast.com y ynatur1.github.io/adnat-web/ aquí). */
+const SITIO = 'https://fanast.com/';
 
 const fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..');
@@ -238,7 +238,7 @@ ${DIVISIONS.map(d => { const segs = Object.entries(d.seg).filter(([s]) => (MARCA
 
 /* ---------- escribir ---------- */
 const hoy = new Date().toISOString().slice(0, 10);
-const fechas = fs.existsSync(path.join(RAIZ, 'sitemap.xml')) ? Object.fromEntries([...leer('sitemap.xml').matchAll(/<loc>https?:\/\/(?:ynatur1\.github\.io\/adnat-web|adnat\.fanast\.com)\/(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]])) : {};
+const fechas = fs.existsSync(path.join(RAIZ, 'sitemap.xml')) ? Object.fromEntries([...leer('sitemap.xml').matchAll(/<loc>https?:\/\/(?:ynatur1\.github\.io\/adnat-web|(?:adnat\.)?fanast\.com)\/(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]])) : {};
 const nucleo = h => (/<main[\s\S]*<\/main>/.exec(h) || [''])[0];
 const nuevas = new Map([['llantas/', indiceMedidas()], ['marcas/', indiceMarcas()], ...medidas.map(x => [x.url, paginaMedida(x)]), ...marcas.map(x => [x.url, paginaMarca(x)])]);
 let cambios = 0;
@@ -251,7 +251,7 @@ for (const [url, html] of nuevas) {
 for (const d of ['llantas', 'marcas']) for (const n of fs.readdirSync(path.join(RAIZ, d), {withFileTypes: true})) if (n.isDirectory() && !nuevas.has(`${d}/${n.name}/`)) { fs.rmSync(path.join(RAIZ, d, n.name), {recursive: true}); cambios++; }
 /* la dirección pública en las páginas hechas a mano */
 for (const f of fs.readdirSync(RAIZ).filter(f => f.endsWith('.html'))) {
-  const a = leer(f), b = a.replace(/https:\/\/(?:ynatur1\.github\.io\/adnat-web|adnat\.fanast\.com)\//g, SITIO);
+  const a = leer(f), b = a.replace(/https:\/\/(?:ynatur1\.github\.io\/adnat-web|(?:adnat\.)?fanast\.com)\//g, SITIO);
   if (a !== b) { fs.writeFileSync(path.join(RAIZ, f), b); cambios++; }
 }
 const urls = ['', 'productos.html', 'vehiculos.html', 'llantas/', 'marcas/', 'nosotros.html', 'asesoria.html', ...marcas.map(x => x.url), ...medidas.map(x => x.url).sort(alfa)];
