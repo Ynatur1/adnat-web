@@ -26,3 +26,11 @@
 .vfte{font-size:14px;color:var(--steel);margin:0 0 30px}
 .vnone{background:var(--fog);border-radius:24px;padding:clamp(20px,3vw,36px)}
 .vnone .acts{margin-top:18px}
+.vtab{display:inline-flex;gap:4px;margin:0 0 18px;padding:5px;border-radius:99px;background:#fff}
+.vtab button{border:0;border-radius:99px;padding:12px 26px;background:none;color:var(--black);font:inherit;font-weight:800;cursor:pointer}
+.vtab button[aria-pressed=true]{background:var(--red);color:#fff}
+.vtab button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vdat{margin:-8px 0 20px;font-weight:700}
+.vmed h5{margin:30px 0 6px;font-size:20px;font-weight:800}
+.vmed .vin{margin-bottom:18px}
+.vavi{max-width:66ch;margin:0 0 30px;padding:18px 22px;border-left:5px solid var(--red);background:var(--fog)}
