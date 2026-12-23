@@ -1,5 +1,5 @@
 /* AD NAT · lista de cotización: varios productos con su cantidad, que se envían juntos por WhatsApp.
-   Antes de enviar pregunta si es para una empresa o una persona: en los países de CONFIG.particulares, a las personas las atiende otro número.
+   Antes de enviar pregunta si es para una empresa o una persona. El panel y el mensaje no dicen quién atiende.
    Se guarda en el navegador del cliente y sirve en todas las páginas. js/productos.js le entrega los productos.
    Cada renglón: {i producto, n nombre, t medida, d datos cortos, g foto, p países, v presentaciones [[nombre, países]], s presentación elegida, c cantidad} */
 const COT = (() => {
@@ -30,7 +30,7 @@ const COT = (() => {
     <footer id="cotF">
     <form id="cotQ" novalidate><fieldset><legend>¿Para quién es la cotización?</legend><label><input type="radio" name="tipo" value="Empresa">Una empresa</label><label><input type="radio" name="tipo" value="Particular">Una persona</label></fieldset>
     <div id="cotD"><input name="empresa" aria-label="Nombre de la empresa" placeholder="Nombre de la empresa" autocomplete="organization" maxlength="100"><input name="nombre" aria-label="Su nombre" placeholder="Su nombre" autocomplete="name" maxlength="80"></div>
-    <p id="cotA"></p><p id="cotE" role="alert" hidden></p><button class="btn red" type="submit">${AD.WA}Enviar por WhatsApp</button></form><div class="cota"><button type="button" class="lnk" data-c="copiar">Copiar lista</button><button type="button" class="lnk" data-c="vaciar">Vaciar lista</button></div></footer></div>`;
+    <p id="cotE" role="alert" hidden></p><button class="btn red" type="submit">${AD.WA}Enviar por WhatsApp</button></form><div class="cota"><button type="button" class="lnk" data-c="copiar">Copiar lista</button><button type="button" class="lnk" data-c="vaciar">Vaciar lista</button></div></footer></div>`;
   document.body.append(boton, panel, voz);
   const q = s => panel.querySelector(s);
 
@@ -55,13 +55,12 @@ const COT = (() => {
     q('#cotF').hidden = !ls.length && !pide; form.hidden = !n && !pide; q('.cota').hidden = !!pide;
     q('[data-c=copiar]').hidden = !n; quien();
   }
-  /* ---------- quién cotiza: decide el número. Se recuerda solo en el navegador del cliente ---------- */
+  /* ---------- quién cotiza. Se recuerda solo en el navegador del cliente ---------- */
   const form = q('#cotQ'), campo = form.elements, QUIEN = 'adnat-cliente';
   const otro = () => campo.tipo.value === 'Particular' && CONFIG.particulares?.[AD.cty];
   function quien() {
-    const t = campo.tipo.value, o = otro();
+    const t = campo.tipo.value;
     q('#cotD').hidden = !t; campo.empresa.hidden = t !== 'Empresa';
-    q('#cotA').hidden = !t; q('#cotA').innerHTML = `Le atiende <b>${o ? `${o.nombre}</b>, ${o.detalle}` : `AD NAT ${C[AD.cty]}</b>`}.`;
   }
   const falla = (el, t) => { q('#cotE').textContent = t; q('#cotE').hidden = false; el.focus(); };
   form.addEventListener('input', () => { q('#cotE').hidden = true; });
@@ -73,10 +72,10 @@ const COT = (() => {
     if (tipo === 'Empresa' && !empresa) return falla(campo.empresa, 'Escriba el nombre de la empresa.');
     if (!nombre) return falla(campo.nombre, 'Escriba su nombre.');
     try { localStorage.setItem(QUIEN, JSON.stringify({tipo, nombre, empresa: campo.empresa.value.trim()})); } catch (x) {}
-    const texto = [`Hola ${o ? o.nombre : 'AD NAT'}, soy ${nombre}${empresa ? ` de ${empresa}` : ''}.${pide ? '' : ` Quisiera cotizar (${C[AD.cty]}):`}`, pide || mensaje(),
-      [empresa ? `Cotizo para una empresa: ${empresa}.` : 'Cotizo como persona, no para una empresa.', o ? 'Escribo desde la página de AD NAT.' : ''].filter(Boolean).join('\n')].join('\n\n');
+    const texto = [`Hola, soy ${nombre}${empresa ? ` de ${empresa}` : ''}.${pide ? '' : ` Quisiera cotizar (${C[AD.cty]}):`}`, pide || mensaje(),
+      `${empresa ? `Empresa: ${empresa}` : 'Cotización personal'}.\nEscribo desde la página de AD NAT.`].join('\n\n');
     AD.medir('WhatsApp', {desde: pide ? document.title.replace(/ · AD NAT$/, '') : 'Lista de cotización', cliente: tipo});
-    window.open(o ? `https://wa.me/${o.whatsapp}?text=${encodeURIComponent(texto)}` : AD.wa(texto), '_blank', 'noopener');
+    window.open(o ? `https://wa.me/${o}?text=${encodeURIComponent(texto)}` : AD.wa(texto), '_blank', 'noopener');
   });
   try { const g = JSON.parse(localStorage.getItem(QUIEN)); if (['Empresa', 'Particular'].includes(g?.tipo)) { campo.tipo.value = g.tipo; campo.nombre.value = g.nombre || ''; campo.empresa.value = g.empresa || ''; } } catch (e) {}
 
