@@ -32,7 +32,7 @@ const MARCAS_PAIS = {
     moto: ["dunlop", "maxxis", "chaoyang"], agro: ["bkt"],
     lubricantes: ["repsol", "mannol", "supers"], baterias: ["turman", "powermax", "fullpower"],
     filtros: ["millard"], escobillas: ["larsson"], partesmoto: ["crevon"],
-    mangueras: ["falko", "jason", "turman"], fajas: ["goodyear", "jason", "dunlop"],
+    mangueras: ["turmanflex", "falko", "jason"], fajas: ["goodyear", "jason", "dunlop"],
     taller: ["cemb", "samoa", "peak"]
   },
   ni: {
@@ -57,7 +57,7 @@ const SOLO_EN_SECCION = ["goodyear"];
 const MARCAS = {
   dunlop: "Dunlop", falken: "Falken", roadx: "RoadX", aplus: "Aplus", maxxis: "Maxxis", chaoyang: "Chaoyang", bkt: "BKT", maxam: "Maxam",
   repsol: "Repsol", mannol: "Mannol", pemco: "Pemco", supers: "Super S",
-  turman: "Turman", powermax: "Powermax", fullpower: "Full Power", nationwide: "Nationwide", millard: "Millard", larsson: "Larsson",
+  turman: "Turman", turmanflex: "TurmanFlex", powermax: "Powermax", fullpower: "Full Power", nationwide: "Nationwide", millard: "Millard", larsson: "Larsson",
   sumitomo: "Sumitomo", ohtsu: "Ohtsu", chengshan: "Chengshan", presa: "Presa", hilo: "Hilo", annaite: "Annaite", anchee: "Anchee", mirage: "Mirage", laufenn: "Laufenn",
   yokohama: "Yokohama", austone: "Austone", fortune: "Fortune", aeolus: "Aeolus", agate: "Agate", sonix: "Sonix", chengshin: "Cheng Shin", cst: "CST", michelin: "Michelin", nexen: "Nexen",
   eurol: "Eurol", abro: "Abro", autog: "Auto G", worldwide: "Worldwide", tecservice: "Tec Service", crevon: "Crevon", supertubes: "Super Tubes",
@@ -69,7 +69,7 @@ const MARCAS = {
   castrol: "Castrol", ate: "ATE", gates: "Gates", gabriel: "Gabriel"
 };
 // Marcas con archivo de logo en img/. Las demás se muestran con su nombre; al subir un logo, agregue la marca aquí.
-const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "powermax", "fullpower", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
+const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "turmanflex", "powermax", "fullpower", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
 // Marcas sin productos en línea en ese país: su logo no lleva a productos.html.
 const SIN_PRODUCTOS = { cr: [], ni: ["larsson"], gt: ["maxam", "turman"], pa: ["roadx", "maxam"] };
 // Búsquedas de ejemplo por país. Las primeras (llanta, aceite, batería) salen también en el inicio.
