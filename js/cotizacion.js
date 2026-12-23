@@ -81,7 +81,7 @@ const COT = (() => {
   try { const g = JSON.parse(localStorage.getItem(QUIEN)); if (['Empresa', 'Particular'].includes(g?.tipo)) { campo.tipo.value = g.tipo; campo.nombre.value = g.nombre || ''; campo.empresa.value = g.empresa || ''; } } catch (e) {}
 
   const cambio = () => { guardar(); pintar(); document.dispatchEvent(new Event('cotizacion')); };
-  const abrir = (texto = '') => { antes = null; pide = texto; q('#cotE').hidden = true; pintar(); if (!panel.open) panel.showModal(); q('#cotS').scrollTop = 0; };
+  const abrir = (texto = '', nombre = '') => { antes = null; pide = texto; if (nombre) campo.nombre.value = nombre; q('#cotE').hidden = true; pintar(); if (!panel.open) panel.showModal(); q('#cotS').scrollTop = 0; };
   const enfocar = () => q('#cotS').focus({preventScroll: true});
   const quitar = (nuevas, txt) => { antes = {ls, txt}; ls = nuevas; cambio(); enfocar(); };
 
