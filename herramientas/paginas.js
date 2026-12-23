@@ -57,7 +57,9 @@ const fuentes = trozo(base, /<link rel="preconnect"[\s\S]*?display=swap">/, 'las
 const sinV = a => a.map(m => m[0].replace(/\?v=\w+/, '')).join('\n');
 const estilos = sinV([...base.matchAll(/<link rel="stylesheet" href="css\/[^>]*>/g)]);
 const guiones = sinV([...base.matchAll(/<script\b[^>]*\bsrc=[^>]*><\/script>/g)].filter(m => !/js\/(productos(-data)?|buscar|catalogo)\.js/.test(m[0])));
+const WA = trozo(leer('js/comun.js'), /<svg viewBox="0 0 24 24"[\s\S]*?<\/svg>/, 'el ícono de WhatsApp');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const botonWa = (msg, texto) => `<a class="btn red wa-link" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp.cr}?text=${encodeURIComponent(msg)}" data-msg="${esc(msg)}">${WA}${texto}</a>`;
 
 /* ruta: [nombre, dirección] de las páginas de arriba. lista: [nombre, dirección] de lo que contiene */
 function pagina({url, titulo, desc, h1, intro, cuerpo, ruta, lista, l, extra = '', scripts = ''}) {
@@ -144,7 +146,7 @@ function paginaMedida(x) {
   const formas = x.formas.slice(1);
   const cuerpo = `<div class="bar"><h2>Modelos en medida ${esc(x.t)}</h2></div>
 <div class="pgr">${ps.map(p => `<article class="pc" data-p="${p.p}"><div class="pf">${foto(p.m)}${p.m.r ? `<i class="rf">${/^il-/.test(p.m.g) ? 'Ilustración' : 'Foto de referencia'}</i>` : ''}</div><span class="br">${p.m.b ? MARCAS[p.m.b] : 'Llantas'}</span><h3><a href="${ficha(p)}">${esc(p.m.n)} <small>${esc(p.t)}</small></a></h3><span class="mt">${esc(corto(p))}</span><span class="mt">${paises(letras([p]))}</span><button type="button" class="add" data-add="${esc(JSON.stringify(paraLista(p)))}" hidden>Agregar a la lista</button></article>`).join('\n')}</div>
-<div class="acts"><a class="btn red" href="productos.html?q=${encodeURIComponent(x.t)}">Cotizar esta medida</a></div>
+<div class="acts">${botonWa(`Hola AD NAT, quisiera cotizar llantas ${x.t}.`, 'Cotizar esta medida')}<a class="btn ghost" href="productos.html?q=${encodeURIComponent(x.t)}">Ver en el buscador</a></div>
 ${dims.length ? `<section class="blq"><h2>Qué significa ${esc(x.t)}</h2><dl class="dims">${dims.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><p>${formas.length ? `También se escribe ${unir(formas.map(esc))}. ` : ''}La medida va impresa en el costado de la llanta. Confírmela, junto con el índice de carga, en el manual de su vehículo.</p></section>` : ''}
 ${x.marcas.length ? `<section class="blq"><h2>Marcas con esta medida</h2><div class="pgs">${x.marcas.map(b => { const ps = x.ps.filter(p => p.m.b === b), m = marcas.find(y => y.b === b); return `<a href="${m.url}" data-p="${letras(ps)}">${esc(m.n)}</a>`; }).join('')}</div></section>` : ''}
 ${otras.length ? `<section class="blq" data-p="${letras(otras.flatMap(y => y.ps))}"><h2>Otras medidas de rin ${x.rin}</h2><div class="pgs">${otras.map(y => enlace(y)).join('')}</div></section>` : ''}`;
@@ -190,7 +192,7 @@ function paginaMarca(x) {
         : ps.filter(p => { const k = (p.t || '') + p.p; return p.t && !vistos.has(k) && vistos.add(k); }).map(p => `<a href="${ficha(p)}" data-p="${p.p}" data-q="${datosDe(ps.filter(o => o.t === p.t && o.p === p.p))}">${esc(p.t)}</a>`);
       return `<article class="mod" data-p="${letras(ps)}"${en.length ? '' : ` data-q="${datosDe(ps)}"`}>${m.g ? `<img src="img/p/${m.g}.webp" alt="${esc(nombre(m))}" loading="lazy">` : ''}<div><h3><a href="${ficha(ps[0])}">${esc(m.n)}</a></h3><p>${esc(m.d || '')}</p>${en.length ? `<div class="pgs">${en.join('')}</div>` : ''}</div></article>`;
     }).join('\n')}</div></section>`;
-  }).join('\n') + `\n<div class="acts"><a class="btn red" href="productos.html?marca=${x.b}">Cotizar ${esc(x.n)}</a></div>`;
+  }).join('\n') + `\n<div class="acts">${botonWa(`Hola AD NAT, quisiera cotizar productos ${x.n}.`, 'Cotizar ' + esc(x.n))}<a class="btn ghost" href="productos.html?marca=${x.b}">Ver en el buscador</a></div>`;
   return pagina({url: x.url, titulo: `${h1} en ${donde}`, h1, l: x.l, cuerpo, ruta: [['Marcas', 'marcas/']], scripts: busca && '<script src="js/buscar.js"></script>\n',
     desc: `${CATS[x.cats[0]].n}${x.cats.length > 1 ? ' y otros productos' : ''} ${x.n} en ${donde}. Vea modelos, medidas y fichas técnicas, y cotice por WhatsApp con AD NAT.`,
     intro: `${unir(x.cats.map((c, i) => i ? CATS[c].n.toLowerCase() : CATS[c].n))} ${x.n} en ${donde}.`,
