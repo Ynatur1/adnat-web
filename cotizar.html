@@ -1,138 +1,14 @@
 <!DOCTYPE html>
-<!-- AD NAT · pedir cotización. El formulario está en js/cotizar.js -->
+<!-- AD NAT · dirección anterior de las cotizaciones: ahora se cotiza desde productos.html -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pida su cotización · AD NAT</title>
-<meta name="description" content="Pida su cotización de llantas, lubricantes, baterías, filtros y más, para su empresa o para usted, en Costa Rica, Nicaragua, Guatemala y Panamá.">
-<meta property="og:title" content="Pida su cotización · AD NAT">
-<meta property="og:description" content="Díganos qué productos necesita y un asesor de su país le prepara la cotización.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CR">
-<meta property="og:url" content="https://ynatur1.github.io/adnat-web/cotizar.html">
-<meta property="og:image" content="https://ynatur1.github.io/adnat-web/img/hero-productos.webp">
-<link rel="canonical" href="https://ynatur1.github.io/adnat-web/cotizar.html">
-<meta name="theme-color" content="#CF2028">
-<link rel="icon" href="img/logo-adnat.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
-<link rel="stylesheet" href="css/site.css?v=42cf3c25">
-<link rel="stylesheet" href="css/cotizacion.css?v=1805a0bc">
-<link rel="stylesheet" href="css/buscador.css?v=cf5ca72b">
-<link rel="stylesheet" href="css/productos.css?v=8fedca45">
-<link rel="stylesheet" href="css/cotizar.css?v=4f3ae1f8">
+<title>Productos · AD NAT</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=productos.html">
+<link rel="canonical" href="https://ynatur1.github.io/adnat-web/productos.html">
+<script>location.replace('productos.html');</script>
 </head>
-<body>
-
-<header class="hd">
-  <div class="in">
-    <a href="index.html" aria-label="AD NAT, inicio"><img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="148" height="40"></a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="productos.html">Productos</a><a href="marcas/">Marcas</a><a href="vehiculos.html">Por vehículo</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a>
-    </nav>
-    <label class="cty"><select id="country" aria-label="País"></select></label>
-    <a class="btn red" href="cotizar.html" aria-current="page">Cotizar</a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<main>
-<section class="chero czh" aria-labelledby="qT">
-  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
-  <div class="in">
-    <h1 id="qT">Su cotización</h1>
-    <p>Elija los productos y un asesor de <span class="nPais">Costa Rica</span> le envía el precio.</p>
-    <ol class="qs" id="qs"><li>Productos</li><li>Sus datos</li><li>Entrega</li></ol>
-  </div>
-</section>
-<section class="cz" aria-label="Pedir cotización"><div class="in cz2">
-    <form class="q" id="qform" novalidate>
-      <fieldset class="qp0"><legend tabindex="-1" id="cTit">Elija lo que necesita</legend>
-        <div id="cVer" hidden>
-          <div class="cart" id="cList"></div>
-          <button type="button" class="btn ghost" id="cMas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar más productos</button>
-        </div>
-        <div id="cElegir">
-          <div class="find" role="search"><input id="eQ" type="search" aria-label="Buscar productos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn red" type="button" id="eB">Buscar</button></div>
-          <p class="eveh">¿No sabe la medida? <a class="lnk" href="vehiculos.html">Busque por su vehículo</a></p>
-          <div class="etiles" id="eCat" role="group" aria-label="Categoría"></div>
-          <div class="filters"><div class="chips" id="eCh" role="group" aria-label="Categoría"></div><div class="chips" id="eUse" role="group" aria-label="Tipo"></div><div class="sels" id="eSel"></div></div>
-          <div class="bar" id="eBar" hidden><h2 id="eN" aria-live="polite"></h2><button class="lnk" id="eClr" type="button">Ver todas las categorías</button></div>
-          <div class="pgr" id="eR"></div>
-          <button class="btn ghost more" id="eMore" type="button" hidden>Ver más productos</button>
-        </div>
-        <div class="form cotro" id="cOtro">
-          <div class="full"><label for="cPide" id="cPideL">¿No lo encuentra? Escríbanos qué necesita</label><textarea id="cPide" maxlength="1000" placeholder="Ej.: 40 llantas 295/80R22.5 de tracción para camión"></textarea></div>
-          <div class="full" id="cFotoB"><label for="cFoto">Fotos <i>(opcional)</i></label><p class="hint">Hasta 4. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p><input id="cFoto" type="file" accept="image/*" multiple><div class="fts" id="cFts"></div><p class="hint" id="cFotoS" role="status"></p></div>
-          <p class="full hint" id="cFotoW" hidden>Si tiene fotos, adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p>
-        </div>
-      </fieldset>
-
-      <fieldset class="form qp" hidden><legend tabindex="-1">¿Quién cotiza?</legend>
-        <div class="full ops" role="radiogroup" aria-label="¿Quién cotiza?">
-          <label><input type="radio" name="tipo" value="Empresa"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 42V10l18-5v37M25 17l16 5v20M4 42h40M13 16h6M13 24h6M13 32h6M32 28h3M32 35h3"/></svg><span><b>Una empresa</b><small id="cAtE"></small></span></label>
-          <label><input type="radio" name="tipo" value="Particular"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="9"/><path d="M6 43c1-11 8-16 18-16s17 5 18 16z"/></svg><span><b>Una persona</b><small id="cAtP"></small></span></label>
-        </div>
-        <div class="full" data-empresa hidden><label for="cEmp">Empresa o razón social</label><input id="cEmp" autocomplete="organization" maxlength="120" data-req></div>
-        <div data-empresa hidden><label for="cDoc" id="cDocL">Cédula jurídica o física</label><input id="cDoc" autocomplete="off" maxlength="30" data-req></div>
-        <div data-empresa hidden><label for="cNeg">Tipo de negocio</label><select id="cNeg" data-req><option value="">Elija uno</option><option>Llantera</option><option>Taller mecánico</option><option>Repuestera o tienda</option><option>Distribuidor</option><option>Estación de servicio</option><option>Flota o transporte</option><option>Agrícola</option><option>Construcción</option><option>Industria</option><option>Institución pública</option><option>Otro</option></select></div>
-        <div><label for="cName">Nombre de contacto</label><input id="cName" autocomplete="name" maxlength="100" required></div>
-        <div data-empresa hidden><label for="cRole">Puesto <i>(opcional)</i></label><input id="cRole" autocomplete="organization-title" maxlength="80" placeholder="Ej.: Compras"></div>
-        <div><label for="cTel">WhatsApp</label><input id="cTel" type="tel" autocomplete="tel" maxlength="25" required></div>
-        <div><label for="cMail" id="cMailL">Correo <i>(opcional)</i></label><input id="cMail" type="email" autocomplete="email" maxlength="120"></div>
-        <div data-empresa hidden><label for="cYa">¿Ya es cliente de AD NAT?</label><select id="cYa" data-req><option value="">Elija una opción</option><option>Sí</option><option>No</option><option>No estoy seguro</option></select></div>
-      </fieldset>
-
-      <fieldset class="form qp" hidden><legend tabindex="-1">Dónde y para cuándo</legend>
-        <div><label for="cLug" id="cLugL">Provincia</label><select id="cLug" autocomplete="address-level1" required></select></div>
-        <div><label for="cCiu" id="cCiuL">Cantón</label><input id="cCiu" autocomplete="address-level2" maxlength="80" required></div>
-        <div><label for="cCua">¿Para cuándo lo necesita?</label><select id="cCua" required><option value="">Elija una opción</option><option>Lo antes posible</option><option>Esta semana</option><option>Este mes</option><option>Más adelante</option><option>Solo quiero saber el precio</option></select></div>
-        <div data-empresa hidden><label for="cFre">¿Cada cuánto compra? <i>(opcional)</i></label><select id="cFre"><option value="">Elija una opción</option><option>Una sola vez</option><option>Cada semana</option><option>Cada mes</option><option>Cada 2 o 3 meses</option><option>Una o dos veces al año</option></select></div>
-        <div class="full"><label for="cCom">Comentarios <i>(opcional)</i></label><textarea id="cCom" maxlength="600" placeholder="Ej.: dirección de entrega, vehículo o marca que prefiere"></textarea></div>
-        <label class="full ok"><input type="checkbox" id="cOk"><span id="cOkT">Autorizo a AD NAT, de Grupo Fanast, a guardar estos datos para preparar la cotización y contactarme.</span></label>
-      </fieldset>
-      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    </form>
-    <aside class="res" id="res" aria-label="Resumen de su cotización">
-      <h2>Resumen</h2>
-      <ul class="mini" id="rL"></ul>
-      <p class="rtot" id="rT"></p>
-      <button type="button" class="lnk" id="rE" hidden>Cambiar productos</button>
-      <p class="rat" id="cAt" role="status"></p>
-      <div class="qnav"><p class="err" id="err" role="alert" hidden></p><div class="qn"><button class="btn ghost" type="button" id="qBack" hidden>Atrás</button><button class="btn red" type="submit" form="qform" id="send">Continuar</button></div></div>
-      <p class="rmail">¿Prefiere escribirnos? <a href="mailto:ventas@fanast.com">ventas@fanast.com</a></p>
-    </aside>
-    <div class="qd" id="qdone" hidden><h2 tabindex="-1" id="qdT">Recibimos su solicitud</h2><p id="qdP"></p><a class="btn red" id="qdW" target="_blank" rel="noopener" data-directo>Enviar por WhatsApp</a><button type="button" class="lnk" id="qdV">Vaciar mi lista de productos</button></div>
-    <noscript><p>Active JavaScript para usar el formulario o escríbanos a ventas@fanast.com.</p></noscript>
-</div></section>
-</main>
-
-<footer>
-  <div class="in">
-    <div class="top">
-      <img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="170" height="46">
-      <p class="tag">Una empresa, cuatro mercados, una misma identidad.</p>
-      <img class="fan" src="img/logo-fanast.webp" alt="Grupo Fanast">
-    </div>
-    <div class="tels" id="tels"></div>
-    <div class="bot">
-      <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast</span>
-      <span>La disponibilidad de marcas y medidas varía según el país. Las fotos y las marcas pertenecen a cada fabricante.</span>
-      <a href="mailto:ventas@fanast.com">ventas@fanast.com</a>
-      <nav aria-label="Pie"><a href="vehiculos.html">Llantas por vehículo</a><a href="vehiculos.html?ver=baterias">Batería por vehículo</a><a href="llantas/">Llantas por medida</a><a href="marcas/">Marcas</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a></nav>
-    </div>
-  </div>
-</footer>
-
-<script src="js/config.js?v=d16c13e6"></script>
-<script src="js/comun.js?v=bac0005a"></script>
-<script src="js/cotizacion.js?v=c24dc2ca"></script>
-<script src="js/buscar.js?v=17a19163"></script>
-<script src="js/productos-data.js?v=1bfd0da8"></script>
-<script src="js/catalogo.js?v=7e1cd22c"></script>
-<script src="js/elegir.js?v=5a2e8e12"></script>
-<script src="js/cotizar.js?v=76606036"></script>
-</body>
+<body><p><a href="productos.html">Elija sus productos y cotice</a></p></body>
 </html>

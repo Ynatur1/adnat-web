@@ -67,7 +67,7 @@ function filtros(base) {
 }
 function lista() {
   const n = C[AD.cty];
-  $('cP').textContent = `Lo que vendemos en ${n}, cada producto con su ficha técnica. Agregue varios a su lista y cotícelos en un solo WhatsApp.`;
+  $('cP').textContent = `Agregue a su lista lo que necesita y envíela por WhatsApp. Un asesor de ${n} le responde con el precio.`;
   $('q').placeholder = textoBuscar(AD.cty);
   $('try').innerHTML = EJEMPLOS[AD.cty].map(x => `<button type="button">${x}</button>`).join('');
   const base = st.q.trim() ? buscar(st.q, delPais()) : delPais();
@@ -136,7 +136,7 @@ function ficha(p) {
         ${tiles.length ? `<dl class="ft">${tiles.map(k => { const [a, b] = partir(p.f[k]); return `<div><dt>${k}</dt><dd>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</dd></div>`; }).join('')}</dl>` : ''}
         ${aqui && pres.length > 1 ? `<fieldset class="elige"><legend>Presentaciones</legend>${pres.map(v => `<label><input type="radio" name="pres" value="${esc(v)}">${esc(v)}</label>`).join('')}</fieldset>` : pres.length ? `<h2>Presentaciones</h2><ul class="lines">${pres.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
         ${aqui ? `<div class="addf">${COT.contador(1, ' id="cuantos"')}<button class="btn red" type="button" id="alista">Agregar a la lista</button></div><p class="ya" id="ya" hidden></p>` : ''}
-        <div class="acts">${aqui ? `<a class="btn" href="cotizar.html" id="solo">Cotizar ahora</a>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
+        <div class="acts">${aqui ? `<button class="btn" type="button" id="solo">Cotizar ahora</button>` : `<button class="btn red" type="button" data-ir="${otroPais}">Ver en ${C[otroPais]}</button>`}<button class="btn ghost" type="button" id="imp">Imprimir o guardar PDF</button></div>
         ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo vendemos en ${C[otroPais]}.</p>`}
       </div>
     </div>
@@ -194,8 +194,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('#imp')) print();
   const n = e.target.closest('[data-add]'); if (n) { if (COT.tiene(n.dataset.add)) COT.abrir(); else COT.agregar(paraLista(porId[n.dataset.add])); return; }
   if (e.target.closest('[data-ver]')) { COT.abrir(); return; }
-  /* cotizar ahora: si no está en la lista lo agrega, y sigue al formulario */
-  if (e.target.closest('#solo')) { if (!COT.tiene(st.p)) COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); return; }
+  /* cotizar ahora: si no está en la lista lo agrega, y sigue al envío */
+  if (e.target.closest('#solo')) { if (!COT.tiene(st.p)) COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); COT.abrir(); return; }
+  /* el botón Cotizar del encabezado: abre la lista o lleva a los productos */
+  if (!st.p && e.target.closest('.hd .btn')) { e.preventDefault(); if (COT.lineas().length) COT.abrir(); else $('filters').scrollIntoView(); return; }
   if (e.target.closest('#alista')) { COT.agregar(paraLista(porId[st.p]), document.querySelector('[name=pres]:checked')?.value || '', $('cuantos').value); $('cuantos').value = 1; return; }
   const c = e.target.closest('[data-ir]'); if (c) { $('country').value = c.dataset.ir; $('country').dispatchEvent(new Event('change')); }
 });

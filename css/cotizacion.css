@@ -57,6 +57,18 @@ body:has(.cot[open]){overflow:hidden}
 .cot footer[hidden],.cot [hidden]{display:none}
 .cot footer .btn{width:100%}
 .cota{display:flex;justify-content:space-between;margin-top:6px}
+.cotm{margin:22px 0;padding:18px 20px;border-radius:16px;background:var(--fog);font-weight:700}
+#cotQ fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cotQ legend{padding:0;margin-bottom:10px;font-weight:800;font-size:17px}
+#cotQ label{position:relative;display:grid;place-items:center;min-height:52px;padding:6px 10px;border:2px solid var(--black);border-radius:14px;background:#fff;font-weight:800;text-align:center;cursor:pointer}
+#cotQ label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#cotQ label:has(:checked){background:var(--black);color:#fff}
+#cotQ label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+#cotD{display:grid;gap:10px;margin-top:10px}
+#cotD input{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
+#cotA{margin:10px 0 0;font-size:15px}
+#cotE{margin:10px 0 0;font-weight:700;color:var(--red)}
+#cotQ .btn{margin-top:12px}
 @media(max-width:360px){.cotl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.cotg{height:56px}.cotg img{height:42px}.cotp{gap:8px}.cotq input{width:40px}}
-@media(max-height:480px){.cotc{height:auto;min-height:100%}.cotl{overflow:visible}}
+@media(max-height:620px){.cotc{height:auto;min-height:100%}.cotl{overflow:visible}}
 @media print{.cotb,.cot,.cotv{display:none!important}.elige label{border:0;background:var(--fog)!important;color:inherit!important;min-height:0;padding:7px 14px}.ya{display:none}}

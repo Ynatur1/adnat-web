@@ -41,7 +41,7 @@ const AD = (() => {
     s.onload = () => { if (window.umami) cola.splice(0).forEach(f => f()); };
     document.head.append(s);
   }
-  // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está; js/cotizar.js agrega si es empresa o particular
+  // todo enlace a WhatsApp se cuenta solo, con el título de la página o ficha donde está; js/cotizacion.js agrega si es empresa o particular
   const desde = a => a.dataset.desde || document.title.replace(/ · AD NAT$/, '');
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (a && !e.defaultPrevented) medir('WhatsApp', {desde: desde(a), ...(a.dataset.cliente && {cliente: a.dataset.cliente})}); });
   return {C, WA, $, esc, num, fmt, wa, medir, paint, marcas, logo, get cty() { return cty; }};
