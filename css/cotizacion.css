@@ -66,7 +66,6 @@ body:has(.cot[open]){overflow:hidden}
 #cotQ label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
 #cotD{display:grid;gap:10px;margin-top:10px}
 #cotD input{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
-#cotA{margin:10px 0 0;font-size:15px}
 #cotE{margin:10px 0 0;font-weight:700;color:var(--red)}
 #cotQ .btn{margin-top:12px}
 @media(max-width:360px){.cotl li{grid-template-columns:56px minmax(0,1fr);gap:12px}.cotg{height:56px}.cotg img{height:42px}.cotp{gap:8px}.cotq input{width:40px}}
