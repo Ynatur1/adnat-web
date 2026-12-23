@@ -1,4 +1,4 @@
-/* AD NAT · catálogo: categorías, buscador y datos cortos de cada producto. Lo usan productos.html (js/productos.js) y cotizar.html (js/elegir.js).
+/* AD NAT · catálogo: categorías, buscador y datos cortos de cada producto. Lo usa js/productos.js.
    Los datos están en js/productos-data.js. herramientas/paginas.js lee de aquí svg, CATS, USOS, CLAVE, corto, gemelos y paraLista: si cambia un nombre, cámbielo allá */
 const CATALOGO = (() => {
 const {esc} = AD;
