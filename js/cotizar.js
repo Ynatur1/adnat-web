@@ -58,7 +58,11 @@ $('cFoto').addEventListener('change', async e => {
   cargando--; $('cFotoS').textContent = [cuentaFotos(), mal ? `${mal} no se ${mal === 1 ? 'pudo' : 'pudieron'} abrir; pruebe con JPG o PNG.` : '', extra ? `El máximo es ${MAX}.` : ''].filter(Boolean).join(' ');
 });
 $('cFts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fotos.splice(+b.dataset.i, 1); verFotos(); $('cFotoS').textContent = cuentaFotos(); } });
-if (!CONFIG.registro) $('cFotoB').innerHTML = '<p class="l">¿Tiene fotos?</p><p class="hint">Adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p>';
+/* sin registro nada se guarda desde la página: los textos no lo prometen */
+if (!CONFIG.registro) {
+  $('cFotoB').innerHTML = '<p class="l">¿Tiene fotos?</p><p class="hint">Adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p>';
+  $('cOkT').textContent = 'Autorizo a AD NAT, de Grupo Fanast, a usar estos datos para preparar la cotización y contactarme.';
+}
 
 /* ---------- revisión de cada paso ---------- */
 const limpiar = () => { $('err').hidden = true; form.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); };
