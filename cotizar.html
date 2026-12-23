@@ -1,14 +1,73 @@
 <!DOCTYPE html>
-<!-- AD NAT · dirección anterior de las cotizaciones: ahora se cotiza desde productos.html -->
+<!-- AD NAT · su cotización: la lista de productos y el envío por WhatsApp los dibuja js/cotizacion.js dentro de #cotPag -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Productos · AD NAT</title>
+<title>Su cotización · AD NAT</title>
+<meta name="description" content="Revise sus productos y envíe su cotización a AD NAT por WhatsApp.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=productos.html">
-<link rel="canonical" href="https://adnat.fanast.com/productos.html">
-<script>location.replace('productos.html');</script>
+<meta property="og:title" content="Su cotización · AD NAT">
+<meta property="og:description" content="Revise sus productos y envíe su cotización por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:url" content="https://adnat.fanast.com/cotizar.html">
+<meta property="og:image" content="https://adnat.fanast.com/img/hero-productos.webp">
+<link rel="canonical" href="https://adnat.fanast.com/cotizar.html">
+<meta name="theme-color" content="#CF2028">
+<link rel="icon" href="img/logo-adnat.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
+<link rel="stylesheet" href="css/site.css?v=42cf3c25">
+<link rel="stylesheet" href="css/cotizacion.css?v=3a2610e5">
+<link rel="stylesheet" href="css/buscador.css?v=cf5ca72b">
+<link rel="stylesheet" href="css/cotizar.css?v=f421ad77">
 </head>
-<body><p><a href="productos.html">Elija sus productos y cotice</a></p></body>
+<body>
+
+<header class="hd">
+  <div class="in">
+    <a href="index.html" aria-label="AD NAT, inicio"><img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="148" height="40"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="productos.html">Productos</a><a href="marcas/">Marcas</a><a href="vehiculos.html">Por vehículo</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a><a href="index.html#contacto">Contacto</a>
+    </nav>
+    <label class="cty"><select id="country" aria-label="País"></select></label>
+    <a class="btn red" href="productos.html">Cotizar</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="chero czh" aria-labelledby="qT">
+  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
+  <div class="in">
+    <h1 id="qT">Su cotización</h1>
+    <p>Revise su lista, complete sus datos y envíela por WhatsApp. Un asesor de <span class="nPais">Costa Rica</span> le responde con el precio.</p>
+  </div>
+</section>
+<section class="cz" aria-label="Lista y datos"><div class="in cotpag" id="cotPag"><noscript><p>Active JavaScript para ver su lista o escríbanos a ventas@fanast.com.</p></noscript></div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="top">
+      <img class="logo" src="img/logo-adnat.svg" alt="AD NAT" width="170" height="46">
+      <p class="tag">Una empresa, cuatro mercados, una misma identidad.</p>
+      <img class="fan" src="img/logo-fanast.webp" alt="Grupo Fanast">
+    </div>
+    <div class="tels" id="tels"></div>
+    <div class="bot">
+      <span>© <span id="yr">2026</span> AD NAT · Grupo Fanast</span>
+      <span>La disponibilidad de marcas y medidas varía según el país. Las fotos y las marcas pertenecen a cada fabricante.</span>
+      <a href="mailto:ventas@fanast.com">ventas@fanast.com</a>
+      <nav aria-label="Pie"><a href="vehiculos.html">Llantas por vehículo</a><a href="vehiculos.html?ver=baterias">Batería por vehículo</a><a href="llantas/">Llantas por medida</a><a href="marcas/">Marcas</a><a href="asesoria.html">Asesoría</a><a href="nosotros.html">Nosotros</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js?v=922225da"></script>
+<script src="js/comun.js?v=8a047470"></script>
+<script src="js/cotizacion.js?v=c616a1be"></script>
+</body>
 </html>
