@@ -1,5 +1,5 @@
 /* AD NAT · lista de cotización: varios productos con su cantidad, que se envían juntos por WhatsApp.
-   Antes de enviar pregunta si es para una empresa o una persona. El panel y el mensaje no dicen quién atiende.
+   Antes de enviar pregunta si es para una empresa o una persona. El panel no dice quién atiende.
    Se guarda en el navegador del cliente y sirve en todas las páginas. js/productos.js le entrega los productos.
    Cada renglón: {i producto, n nombre, t medida, d datos cortos, g foto, p países, v presentaciones [[nombre, países]], s presentación elegida, c cantidad} */
 const COT = (() => {
@@ -18,7 +18,7 @@ const COT = (() => {
   const cuantos = n => n === 1 ? '1 producto' : n + ' productos';
 
   const lineas = () => ls.filter(aqui).map(r => ({producto: r.n + (r.t ? ' ' + r.t : ''), detalle: r.d || '', presentacion: elegida(r), cantidad: r.c}));
-  const mensaje = () => lineas().map((x, k) => `${k + 1}. ${x.cantidad} × ${x.producto}${x.detalle ? ` (${x.detalle})` : ''}${x.presentacion ? ', ' + x.presentacion : ''}`).join('\n');
+  const mensaje = () => lineas().map(x => `• ${x.cantidad} × ${x.producto}${x.detalle ? ` (${x.detalle.replace(/^Carga (?=\d)/, '')})` : ''}${x.presentacion ? ', ' + x.presentacion : ''}`).join('\n');
 
   /* ---------- botón flotante y panel ---------- */
   const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 2h6v4H9zM8 12h8M8 17h5"/></svg>';
@@ -72,10 +72,10 @@ const COT = (() => {
     if (tipo === 'Empresa' && !empresa) return falla(campo.empresa, 'Escriba el nombre de la empresa.');
     if (!nombre) return falla(campo.nombre, 'Escriba su nombre.');
     try { localStorage.setItem(QUIEN, JSON.stringify({tipo, nombre, empresa: campo.empresa.value.trim()})); } catch (x) {}
-    const texto = [`Hola, soy ${nombre}${empresa ? ` de ${empresa}` : ''}.${pide ? '' : ` Quisiera cotizar (${C[AD.cty]}):`}`, pide || mensaje(),
-      `${empresa ? `Empresa: ${empresa}` : 'Cotización personal'}.\nEscribo desde la página de AD NAT.`].join('\n\n');
+    const saludo = `Hola ${o ? o.nombre : 'AD NAT'}, soy ${nombre}${empresa ? ` de ${empresa}` : ''}. `;
+    const texto = [...(pide ? [saludo + pide] : [saludo + 'Quisiera cotizar:', mensaje()]), `${pide ? 'Les escribo desde' : 'Vi los productos en'} ${o ? 'la página de AD NAT' : 'su página'}. ¡Gracias!`].join('\n\n');
     AD.medir('WhatsApp', {desde: pide ? document.title.replace(/ · AD NAT$/, '') : 'Lista de cotización', cliente: tipo});
-    window.open(o ? `https://wa.me/${o}?text=${encodeURIComponent(texto)}` : AD.wa(texto), '_blank', 'noopener');
+    window.open(o ? `https://wa.me/${o.whatsapp}?text=${encodeURIComponent(texto)}` : AD.wa(texto), '_blank', 'noopener');
   });
   try { const g = JSON.parse(localStorage.getItem(QUIEN)); if (['Empresa', 'Particular'].includes(g?.tipo)) { campo.tipo.value = g.tipo; campo.nombre.value = g.nombre || ''; campo.empresa.value = g.empresa || ''; } } catch (e) {}
 
@@ -109,7 +109,7 @@ const COT = (() => {
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="https://wa.me/"]'); if (!a || 'directo' in a.dataset) return;
     e.preventDefault(); e.stopPropagation();
-    const t = (new URL(a.href).searchParams.get('text') || '').replace(/^Hola AD NAT, /, ''); abrir(t.charAt(0).toUpperCase() + t.slice(1));
+    const t = (new URL(a.href).searchParams.get('text') || '').replace(/^Hola AD NAT, /, '').replace(` (${C[AD.cty]})`, '').replace(`, en ${C[AD.cty]}`, ''); abrir(t.charAt(0).toUpperCase() + t.slice(1));
   }, true);
   panel.addEventListener('close', () => { antes = null; pide = ''; });
   const eligePres = e => {
