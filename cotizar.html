@@ -20,7 +20,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
 <link rel="stylesheet" href="css/site.css?v=42cf3c25">
 <link rel="stylesheet" href="css/cotizacion.css?v=1805a0bc">
-<link rel="stylesheet" href="css/cotizar.css?v=c1195565">
+<link rel="stylesheet" href="css/buscador.css?v=cf5ca72b">
+<link rel="stylesheet" href="css/productos.css?v=8fedca45">
+<link rel="stylesheet" href="css/cotizar.css?v=4f3ae1f8">
 </head>
 <body>
 
@@ -37,22 +39,42 @@
 </header>
 
 <main>
-<section class="sec qz" aria-labelledby="qT"><div class="in">
-  <div class="head"><h1 id="qT">Pida su cotización</h1><p class="lead">Díganos qué necesita y para cuándo. Un asesor de <span class="nPais">Costa Rica</span> le prepara la cotización.</p></div>
-  <div class="cg">
-  <div>
-    <form class="form q" id="qform" novalidate>
-      <ol class="qs full" id="qs"><li>Productos</li><li>Sus datos</li><li>Entrega</li></ol>
-
-      <fieldset class="full qp"><legend tabindex="-1">Qué necesita</legend>
-        <div class="full" id="cList"></div>
-        <div class="full"><label for="cPide" id="cPideL">¿Qué productos necesita?</label><textarea id="cPide" maxlength="1000" placeholder="Ej.: 40 llantas 295/80R22.5 de tracción para camión"></textarea></div>
-        <div class="full" id="cFotoB"><label for="cFoto">Fotos <i>(opcional)</i></label><p class="hint">Hasta 4. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p><input id="cFoto" type="file" accept="image/*" multiple><div class="fts" id="cFts"></div><p class="hint" id="cFotoS" role="status"></p></div>
-        <div class="full" id="cFotoW" hidden><p class="l">¿Tiene fotos?</p><p class="hint">Adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p></div>
+<section class="chero czh" aria-labelledby="qT">
+  <div class="wm" aria-hidden="true"><span>AD NAT</span><span>AD NAT</span></div>
+  <div class="in">
+    <h1 id="qT">Su cotización</h1>
+    <p>Elija los productos y un asesor de <span class="nPais">Costa Rica</span> le envía el precio.</p>
+    <ol class="qs" id="qs"><li>Productos</li><li>Sus datos</li><li>Entrega</li></ol>
+  </div>
+</section>
+<section class="cz" aria-label="Pedir cotización"><div class="in cz2">
+    <form class="q" id="qform" novalidate>
+      <fieldset class="qp0"><legend tabindex="-1" id="cTit">Elija lo que necesita</legend>
+        <div id="cVer" hidden>
+          <div class="cart" id="cList"></div>
+          <button type="button" class="btn ghost" id="cMas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar más productos</button>
+        </div>
+        <div id="cElegir">
+          <div class="find" role="search"><input id="eQ" type="search" aria-label="Buscar productos" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn red" type="button" id="eB">Buscar</button></div>
+          <p class="eveh">¿No sabe la medida? <a class="lnk" href="vehiculos.html">Busque por su vehículo</a></p>
+          <div class="etiles" id="eCat" role="group" aria-label="Categoría"></div>
+          <div class="filters"><div class="chips" id="eCh" role="group" aria-label="Categoría"></div><div class="chips" id="eUse" role="group" aria-label="Tipo"></div><div class="sels" id="eSel"></div></div>
+          <div class="bar" id="eBar" hidden><h2 id="eN" aria-live="polite"></h2><button class="lnk" id="eClr" type="button">Ver todas las categorías</button></div>
+          <div class="pgr" id="eR"></div>
+          <button class="btn ghost more" id="eMore" type="button" hidden>Ver más productos</button>
+        </div>
+        <div class="form cotro" id="cOtro">
+          <div class="full"><label for="cPide" id="cPideL">¿No lo encuentra? Escríbanos qué necesita</label><textarea id="cPide" maxlength="1000" placeholder="Ej.: 40 llantas 295/80R22.5 de tracción para camión"></textarea></div>
+          <div class="full" id="cFotoB"><label for="cFoto">Fotos <i>(opcional)</i></label><p class="hint">Hasta 4. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p><input id="cFoto" type="file" accept="image/*" multiple><div class="fts" id="cFts"></div><p class="hint" id="cFotoS" role="status"></p></div>
+          <p class="full hint" id="cFotoW" hidden>Si tiene fotos, adjúntelas en el chat de WhatsApp. Ayudan mucho la medida en el costado de la llanta o la etiqueta del producto.</p>
+        </div>
       </fieldset>
 
-      <fieldset class="full qp" hidden><legend tabindex="-1">Sus datos</legend>
-        <div class="full" role="radiogroup" aria-labelledby="cTipoL"><p class="l" id="cTipoL">¿Cotiza para una empresa?</p><div class="ops"><label><input type="radio" name="tipo" value="Empresa">Sí, para una empresa</label><label><input type="radio" name="tipo" value="Particular">No, es para mí</label></div><p class="hint" id="cAt" role="status"></p></div>
+      <fieldset class="form qp" hidden><legend tabindex="-1">¿Quién cotiza?</legend>
+        <div class="full ops" role="radiogroup" aria-label="¿Quién cotiza?">
+          <label><input type="radio" name="tipo" value="Empresa"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 42V10l18-5v37M25 17l16 5v20M4 42h40M13 16h6M13 24h6M13 32h6M32 28h3M32 35h3"/></svg><span><b>Una empresa</b><small id="cAtE"></small></span></label>
+          <label><input type="radio" name="tipo" value="Particular"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="9"/><path d="M6 43c1-11 8-16 18-16s17 5 18 16z"/></svg><span><b>Una persona</b><small id="cAtP"></small></span></label>
+        </div>
         <div class="full" data-empresa hidden><label for="cEmp">Empresa o razón social</label><input id="cEmp" autocomplete="organization" maxlength="120" data-req></div>
         <div data-empresa hidden><label for="cDoc" id="cDocL">Cédula jurídica o física</label><input id="cDoc" autocomplete="off" maxlength="30" data-req></div>
         <div data-empresa hidden><label for="cNeg">Tipo de negocio</label><select id="cNeg" data-req><option value="">Elija uno</option><option>Llantera</option><option>Taller mecánico</option><option>Repuestera o tienda</option><option>Distribuidor</option><option>Estación de servicio</option><option>Flota o transporte</option><option>Agrícola</option><option>Construcción</option><option>Industria</option><option>Institución pública</option><option>Otro</option></select></div>
@@ -63,7 +85,7 @@
         <div data-empresa hidden><label for="cYa">¿Ya es cliente de AD NAT?</label><select id="cYa" data-req><option value="">Elija una opción</option><option>Sí</option><option>No</option><option>No estoy seguro</option></select></div>
       </fieldset>
 
-      <fieldset class="full qp" hidden><legend tabindex="-1">Dónde y para cuándo</legend>
+      <fieldset class="form qp" hidden><legend tabindex="-1">Dónde y para cuándo</legend>
         <div><label for="cLug" id="cLugL">Provincia</label><select id="cLug" autocomplete="address-level1" required></select></div>
         <div><label for="cCiu" id="cCiuL">Cantón</label><input id="cCiu" autocomplete="address-level2" maxlength="80" required></div>
         <div><label for="cCua">¿Para cuándo lo necesita?</label><select id="cCua" required><option value="">Elija una opción</option><option>Lo antes posible</option><option>Esta semana</option><option>Este mes</option><option>Más adelante</option><option>Solo quiero saber el precio</option></select></div>
@@ -71,19 +93,19 @@
         <div class="full"><label for="cCom">Comentarios <i>(opcional)</i></label><textarea id="cCom" maxlength="600" placeholder="Ej.: dirección de entrega, vehículo o marca que prefiere"></textarea></div>
         <label class="full ok"><input type="checkbox" id="cOk"><span id="cOkT">Autorizo a AD NAT, de Grupo Fanast, a guardar estos datos para preparar la cotización y contactarme.</span></label>
       </fieldset>
-
       <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="full"><p class="err" id="err" role="alert" hidden></p><div class="qn"><button class="btn ghost" type="button" id="qBack" hidden>Atrás</button><button class="btn red" type="submit" id="send">Continuar</button></div></div>
     </form>
+    <aside class="res" id="res" aria-label="Resumen de su cotización">
+      <h2>Resumen</h2>
+      <ul class="mini" id="rL"></ul>
+      <p class="rtot" id="rT"></p>
+      <button type="button" class="lnk" id="rE" hidden>Cambiar productos</button>
+      <p class="rat" id="cAt" role="status"></p>
+      <div class="qnav"><p class="err" id="err" role="alert" hidden></p><div class="qn"><button class="btn ghost" type="button" id="qBack" hidden>Atrás</button><button class="btn red" type="submit" form="qform" id="send">Continuar</button></div></div>
+      <p class="rmail">¿Prefiere escribirnos? <a href="mailto:ventas@fanast.com">ventas@fanast.com</a></p>
+    </aside>
     <div class="qd" id="qdone" hidden><h2 tabindex="-1" id="qdT">Recibimos su solicitud</h2><p id="qdP"></p><a class="btn red" id="qdW" target="_blank" rel="noopener" data-directo>Enviar por WhatsApp</a><button type="button" class="lnk" id="qdV">Vaciar mi lista de productos</button></div>
     <noscript><p>Active JavaScript para usar el formulario o escríbanos a ventas@fanast.com.</p></noscript>
-  </div>
-  <aside>
-    <h2>Contacto directo</h2>
-    <a class="mail" href="mailto:ventas@fanast.com"><small>Correo de ventas</small><span>ventas@fanast.com</span></a>
-    <p>Los números de WhatsApp de cada país están al final de la página.</p>
-  </aside>
-  </div>
 </div></section>
 </main>
 
@@ -106,7 +128,11 @@
 
 <script src="js/config.js?v=d16c13e6"></script>
 <script src="js/comun.js?v=bac0005a"></script>
-<script src="js/cotizacion.js?v=3f20e996"></script>
-<script src="js/cotizar.js?v=88a0915d"></script>
+<script src="js/cotizacion.js?v=c24dc2ca"></script>
+<script src="js/buscar.js?v=17a19163"></script>
+<script src="js/productos-data.js?v=1bfd0da8"></script>
+<script src="js/catalogo.js?v=7e1cd22c"></script>
+<script src="js/elegir.js?v=5a2e8e12"></script>
+<script src="js/cotizar.js?v=76606036"></script>
 </body>
 </html>

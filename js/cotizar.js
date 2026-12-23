@@ -1,9 +1,9 @@
-/* AD NAT · formulario de cotización de cotizar.html: tres pasos, fotos y envío.
-   Los productos vienen de la lista (js/cotizacion.js) o de ?pide=, el texto del botón que trajo al cliente.
+/* AD NAT · cotizar.html: carrito, datos del cliente, fotos y envío, en tres pasos.
+   Los productos vienen de la lista (js/cotizacion.js), se eligen ahí mismo (js/elegir.js) o llegan en ?pide=, el texto del botón que trajo al cliente.
    En los países de CONFIG.registro la solicitud llega por correo y luego se ofrece WhatsApp; en los demás se abre WhatsApp con el resumen.
    En los países de CONFIG.particulares, a quien no cotiza para una empresa lo atiende otro número. */
 {
-const {$, C, esc} = AD, form = $('qform'), pasos = [...form.querySelectorAll('.qp')], CLAVE = 'adnat-cliente', MAX = 4;
+const {$, C, esc} = AD, form = $('qform'), pasos = [...form.querySelectorAll('fieldset')], CLAVE = 'adnat-cliente', MAX = 4;
 /* lugares y documento de cada país: [nombre del documento, ejemplo, revisión, aviso] */
 const PAIS = {
   cr: {lugar: 'Provincia', l: ['San José', 'Alajuela', 'Cartago', 'Heredia', 'Guanacaste', 'Puntarenas', 'Limón'], ciudad: 'Cantón', tel: '8888-8888', doc: ['Cédula jurídica o física', '3-101-123456', /^\d{9,12}$/, 'La cédula jurídica tiene 10 dígitos y la física 9, con los ceros.']},
@@ -20,12 +20,21 @@ const registro = () => CONFIG.registro?.[AD.cty];
 const otro = () => form.elements.tipo.value === 'Particular' && CONFIG.particulares?.[AD.cty];
 
 /* ---------- lo que cambia con el país, la lista o el tipo de cliente ---------- */
+/* el primer paso tiene dos vistas: la lista (carrito) y elegir productos (js/elegir.js) */
+let eligiendo = !COT.ver().length;
+const cuantos = n => n === 1 ? '1 producto' : n + ' productos';
+function vista(elegir, mover) {
+  eligiendo = elegir; limpiar();
+  $('cVer').hidden = elegir; $('cElegir').hidden = !elegir; $('cTit').textContent = elegir ? 'Elija lo que necesita' : 'Productos en su lista';
+  $('res').classList.toggle('junto', !elegir && !paso);
+  botones(); if (mover) { form.scrollIntoView(); $('cTit').focus({preventScroll: true}); }
+}
 function productos() {
-  const l = COT.lineas();
-  $('cList').innerHTML = l.length ? `<ul class="cls1">${l.map(x => `<li><b>${x.cantidad} ×</b> <span>${esc(x.producto)}${x.presentacion ? `, ${esc(x.presentacion)}` : ''}${x.detalle ? ` <small>${esc(x.detalle)}</small>` : ''}</span></li>`).join('')}</ul><div class="qa"><button type="button" class="lnk" id="cEdit">Cambiar cantidades</button><a class="lnk" href="productos.html">Agregar más productos</a></div>`
-    : '<p class="hint">Su lista está vacía. Puede <a href="productos.html">elegir productos</a> o escribir abajo lo que necesita.</p>';
-  $('cPideL').innerHTML = l.length ? '¿Necesita algo más? <i>(opcional)</i>' : '¿Qué productos necesita?';
-  $('cPide').required = !l.length;
+  const l = COT.ver(), u = l.reduce((n, r) => n + r.c, 0);
+  $('rL').innerHTML = l.map(r => `<li><span class="mf">${r.g ? `<img src="img/p/${esc(r.g)}.webp" alt="">` : ''}</span><span>${esc(r.n)}${r.t ? ` <b>${esc(r.t)}</b>` : ''}${r.s ? `<small>${esc(r.s)}</small>` : ''}</span><b>× ${r.c}</b></li>`).join('');
+  $('rT').textContent = l.length ? `${cuantos(l.length)}, ${u === 1 ? '1 unidad' : u + ' unidades'}` : 'Todavía no ha elegido productos.';
+  $('cPideL').textContent = l.length ? '¿Necesita algo que no encontró?' : '¿No lo encuentra? Escríbanos qué necesita';
+  if (!l.length && !eligiendo && !document.querySelector('#cList li, #cList .cotu')) vista(true); else botones();
 }
 function pais() {
   const p = PAIS[AD.cty], v = $('cLug').value;
@@ -36,13 +45,14 @@ function pais() {
   const r = !!registro();
   $('cFotoB').hidden = !r; $('cFotoW').hidden = r; $('cMail').required = r; $('cMailL').innerHTML = r ? 'Correo' : 'Correo <i>(opcional)</i>';
   $('cOkT').textContent = `Autorizo a AD NAT, de Grupo Fanast, a ${r ? 'guardar' : 'usar'} estos datos para preparar la cotización y contactarme.`;
-  if (paso === pasos.length - 1 && !enviando) $('send').textContent = textoEnviar();
   productos(); cliente();
 }
 function cliente() {
   const e = empresa(), o = CONFIG.particulares?.[AD.cty];
   form.querySelectorAll('[data-empresa]').forEach(x => { x.hidden = !e; x.querySelectorAll('[data-req]').forEach(i => { i.required = e; }); });
-  $('cAt').textContent = !o || !form.elements.tipo.value ? '' : e ? `Le atiende AD NAT ${C[AD.cty]}, con venta por mayoreo.` : `Le atiende ${o.nombre}, ${o.detalle}: ${AD.fmt(o.whatsapp)}.`;
+  const ad = `AD NAT ${C[AD.cty]}`;
+  $('cAtE').textContent = `Le atiende ${ad}, con venta por mayoreo.`; $('cAtP').textContent = o ? `Le atiende ${o.nombre}, ${o.detalle}.` : `Le atiende ${ad}.`;
+  $('cAt').innerHTML = !form.elements.tipo.value ? '' : `Le atiende <b>${o && !e ? o.nombre : ad}</b><span>WhatsApp ${AD.fmt(o && !e ? o.whatsapp : AD.num(AD.cty))}</span>`;
 }
 
 /* ---------- fotos: se reducen en el teléfono antes de enviarlas ---------- */
@@ -70,7 +80,11 @@ const limpiar = () => { $('err').hidden = true; form.querySelectorAll('[aria-inv
 function falla(el, msg) { $('err').textContent = msg; $('err').hidden = false; el.setAttribute('aria-invalid', 'true'); el.focus(); return false; }
 function revisar(p) {
   limpiar();
-  if (p === 1 && !form.elements.tipo.value) return falla(form.querySelector('[name=tipo]'), 'Indique si cotiza para una empresa.');
+  if (p === 0) {
+    if (!COT.ver().length && !valor('cPide')) return falla(eligiendo ? $('eQ') : $('cPide'), 'Elija un producto o escriba qué necesita.');
+    const f = COT.ver().find(r => r.falta); if (f) { vista(false); return falla($('cList').querySelector(`li:has(a[href$="p=${CSS.escape(encodeURIComponent(f.i))}"]) select`), `Elija la presentación de ${f.n}.`); }
+  }
+  if (p === 1 && !form.elements.tipo.value) return falla(form.querySelector('[name=tipo]'), 'Indique si cotiza una empresa o una persona.');
   for (const el of pasos[p].querySelectorAll('[required]:not([type=checkbox])'))
     if (!el.value.trim()) return falla(el, 'Falta: ' + form.querySelector(`label[for="${el.id}"]`).textContent.replace(/[¿?]/g, '').trim() + '.');
   if (p === 1) {
@@ -83,10 +97,15 @@ function revisar(p) {
   return true;
 }
 const textoEnviar = () => registro() ? 'Enviar solicitud' : 'Enviar por WhatsApp';
+function botones() {
+  const n = COT.ver().length;
+  $('qBack').hidden = !paso; $('rE').hidden = !paso; if (enviando) return;
+  $('send').textContent = paso === pasos.length - 1 ? textoEnviar() : !paso && eligiendo && n ? `Ver mi lista (${n})` : 'Continuar';
+}
 function ir(p, mover = true) {
   paso = p; limpiar(); pasos.forEach((x, i) => { x.hidden = i !== p; });
   [...$('qs').children].forEach((x, i) => { x.className = i < p ? 'ya' : ''; if (i === p) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current'); });
-  $('qBack').hidden = !p; $('send').textContent = p === pasos.length - 1 ? textoEnviar() : 'Continuar';
+  if (!p) vista(!COT.ver().length); else { $('res').classList.remove('junto'); botones(); }
   if (mover) { form.scrollIntoView(); pasos[p].querySelector('legend').focus({preventScroll: true}); }
 }
 
@@ -106,7 +125,7 @@ function resumen(d) {
 }
 const enlace = d => { const o = otro(); return o ? `https://wa.me/${o.whatsapp}?text=${encodeURIComponent(resumen(d))}` : AD.wa(resumen(d)); };
 function listo(d, porWa, correo) {
-  form.hidden = true; $('qdone').hidden = false;
+  form.hidden = $('res').hidden = $('qs').hidden = true; $('qdone').hidden = false;
   $('qdT').textContent = porWa ? 'Falta un paso: envíe el mensaje' : 'Recibimos su solicitud';
   $('qdP').textContent = porWa ? 'Abrimos WhatsApp con el resumen de su cotización. Presione enviar para que nos llegue.' : `Gracias, ${d.contacto}. Un asesor de ${d.atiende} le contactará.${correo ? ` Le enviamos una confirmación a ${d.correo}; si no la ve, revise el correo no deseado.` : ''} Si tiene prisa, envíe también el resumen por WhatsApp.`;
   $('qdW').innerHTML = AD.WA + (porWa ? 'Abrir WhatsApp de nuevo' : 'Enviar también por WhatsApp'); $('qdW').href = enlace(d); $('qdW').dataset.cliente = d.tipo; $('qdW').dataset.desde = 'Cotización';
@@ -114,7 +133,9 @@ function listo(d, porWa, correo) {
   $('qdone').scrollIntoView({block: 'center'}); $('qdT').focus({preventScroll: true});
 }
 form.addEventListener('submit', async e => {
-  e.preventDefault(); if (enviando || !revisar(paso)) return;
+  e.preventDefault(); if (enviando) return;
+  if (!paso && eligiendo && COT.ver().length) return vista(false, true);
+  if (!revisar(paso)) return;
   if (paso < pasos.length - 1) return ir(paso + 1);
   for (let p = 0; p < paso; p++) if (!revisar(p)) { const m = $('err').textContent; ir(p); $('err').textContent = m; $('err').hidden = false; return; }
   if (cargando) return falla($('cFoto'), 'Espere un momento, las fotos se están preparando.');
@@ -132,7 +153,8 @@ form.addEventListener('submit', async e => {
   } finally { enviando = false; $('send').disabled = $('qBack').disabled = false; $('send').textContent = textoEnviar(); }
 });
 $('qBack').addEventListener('click', () => ir(paso - 1));
-$('cList').addEventListener('click', e => { if (e.target.id === 'cEdit') COT.abrir(); });
+$('cMas').addEventListener('click', () => vista(true, true));
+$('rE').addEventListener('click', () => ir(0));
 $('qdV').addEventListener('click', () => { COT.vaciar(); $('qdV').hidden = true; });
 form.addEventListener('input', limpiar);
 form.addEventListener('change', e => { if (e.target.name === 'tipo') cliente(); });
@@ -145,6 +167,9 @@ try {
   const g = JSON.parse(localStorage.getItem(CLAVE));
   if (g) { GUARDA.forEach(i => { if (typeof g[i] === 'string') $(i).value = g[i]; }); if (['Empresa', 'Particular'].includes(g.tipo)) form.elements.tipo.value = g.tipo; cliente(); }
 } catch (e) {}
-$('cPide').value = (new URLSearchParams(location.search).get('pide') || '').slice(0, 1000);
+COT.montar($('cList'));
 ir(0, false);
+/* lo que pedía el botón de otra página se busca en el catálogo; si no está, queda escrito para el asesor */
+const pide = (new URLSearchParams(location.search).get('pide') || '').trim().slice(0, 1000);
+if (pide) { if (ELEGIR.abrir(pide.replace(/^productos? /i, '').replace(/\.$/, ''))) vista(true); else $('cPide').value = pide; }
 }
