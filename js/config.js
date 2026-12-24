@@ -69,7 +69,7 @@ const MARCAS = {
   castrol: "Castrol", ate: "ATE", gates: "Gates", gabriel: "Gabriel"
 };
 // Marcas con archivo de logo en img/. Las demás se muestran con su nombre; al subir un logo, agregue la marca aquí.
-const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "turmanflex", "powermax", "fullpower", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
+const CON_LOGO = ["dunlop", "falken", "roadx", "aplus", "maxxis", "chaoyang", "bkt", "maxam", "sumitomo", "repsol", "mannol", "pemco", "supers", "turman", "turmanflex", "powermax", "fullpower", "nationwide", "millard", "larsson", "crevon", "cemb", "samoa", "peak", "falko", "jason", "goodyear"];
 // Marcas sin productos en línea en ese país: su logo no lleva a productos.html.
 const SIN_PRODUCTOS = { cr: [], ni: ["larsson"], gt: ["maxam", "turman"], pa: ["roadx", "maxam"] };
 // Búsquedas de ejemplo por país. Las primeras (llanta, aceite, batería) salen también en el inicio.
