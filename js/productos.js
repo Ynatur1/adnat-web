@@ -113,6 +113,15 @@ function otrasMedidas(n) {
 /* ---------- ficha técnica ---------- */
 const DESTACA = {llantas: ['Índice de carga', 'Código de velocidad', 'Capas (PR)', 'Diámetro total aproximado', 'Rin'], lubricantes: ['Viscosidad', 'Grado', 'Tipo', 'API', 'ACEA', 'JASO', 'Base'], baterias: ['Arranque en frío', 'Capacidad', 'Reserva de capacidad', 'Voltaje'], motopartes: ['Dientes', 'Huecos', 'Piñón trasero', 'Piñón delantero', 'Paso', 'Eslabones'], neumaticos: ['Medida', 'Válvula'], filtros: ['Tipo', 'Referencia', 'Aplicación', 'Rosca'], escobillas: ['Largo', 'Posición', 'Referencia'], mangueras: ['Norma', 'Presión máxima', 'Tipo de manguera', 'Forma', 'Material', 'Conexión'], fajas: ['Canales', 'Sección', 'Largo aproximado', 'Largo interior nominal']};
 const partir = v => { const i = v.indexOf(' ('); return i > 0 ? [v.slice(0, i), v.slice(i + 2, -1)] : [v, '']; };
+const tabla = f => `<table>${f.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`;
+/* datos del TDS oficial (Mannol y Pemco): uso, valores típicos, normas y aprobaciones */
+function delFabricante(m) {
+  const t = m.t, normas = [['Aprobado por', t.a], ['Cumple con', t.c], ['Recomendado donde se pide', t.r]].filter(x => x[1]);
+  return `<section class="uso"><h2>Dónde se usa</h2><p>${esc(t.w)}</p>${t.x ? `<h2>Modo de uso</h2><p>${esc(t.x)}</p>` : ''}</section>
+      ${t.q ? `<section><h2>Valores típicos</h2>${tabla(t.q)}</section>` : ''}
+      ${normas.length || t.m ? `<section class="nor"><h2>Normas y aprobaciones</h2>${normas.map(([h, f]) => `<h3>${h}</h3>${tabla(f)}`).join('')}${t.m ? `<h3>También para estas marcas</h3><p>${esc(t.m)}</p>` : ''}${t.z ? '<p>El fabricante publica más normas. Si no ve la suya, consúltenos.</p>' : ''}</section>` : ''}
+      <p class="ofi">Datos de la ficha técnica oficial de ${MARCAS[m.b]}.${t.q ? ' Los valores típicos pueden variar un poco en cada lote.' : ''}</p>`;
+}
 function ficha(p) {
   const m = p.m, n = nombre(m), aqui = p.p.includes(PAIS[AD.cty]), pais = C[AD.cty], tit = n + (p.t ? ' ' + p.t : '');
   const tiles = (DESTACA[m.c] || []).filter(k => p.f[k] && !(k === 'Medida' && p.t)).slice(0, 3);
@@ -140,10 +149,11 @@ function ficha(p) {
         ${aqui ? '' : `<p class="aviso">Este producto no está en ${pais}. Lo vendemos en ${C[otroPais]}.</p>`}
       </div>
     </div>
-    <div class="fg2">
-      ${filas.length ? `<section><h2>Especificaciones</h2><table>${filas.map(([k, v]) => `<tr><th scope="row">${DATO[k]}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>` : ''}
+    <div class="fg2${m.t ? ' tds' : ''}">
+      ${filas.length ? `<section><h2>Especificaciones</h2>${tabla(filas.map(([k, v]) => [DATO[k], v]))}</section>` : ''}
       ${p.f['Vehículos'] ? `<section><h2>Vehículos</h2><dl class="veh">${p.f['Vehículos'].split('; ').map(x => { const [a, b] = x.split(': '); return `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`; }).join('')}</dl></section>` : ''}
       ${m.f ? `<section><h2>Características</h2><ul class="car">${m.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      ${m.t ? delFabricante(m) : ''}
     </div>
     <footer class="fp"><span>Consulte disponibilidad y precio en ${pais}. ${aqui ? 'WhatsApp ' + AD.fmt(AD.num(AD.cty)) + ' · ' : ''}${CONFIG.email}</span><span>Confirme la medida o el grado con el manual de su vehículo.</span></footer>
   </div>

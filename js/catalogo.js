@@ -59,7 +59,7 @@ const paraLista = p => {
   return {i: p.i, n: nombre(p.m), t: p.t || '', d: [d, otro].filter(Boolean).join(' · '), g: p.m.g || '', p: p.p, v: p.v || []};
 };
 // la referencia de un filtro (ML-3614) no se parte en dos renglones
-const entera = t => esc(t).replace(/\bM[A-Z]-[\dA-Z]+/g, '<span class="nb">$&</span>');
+const entera = t => esc(t).replace(/\bM[A-Z]-[\dA-Z]+|\b\d+W-\d+/g, '<span class="nb">$&</span>');
 const orden = a => [...a].sort((x, y) => parseFloat(x) - parseFloat(y) || String(x).localeCompare(y, 'es', {numeric: true}));
 
 /* sin búsqueda ni filtros, primero una medida de cada modelo con foto, para que no salga la misma foto repetida */
